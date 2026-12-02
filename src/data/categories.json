@@ -1,0 +1,121 @@
+[
+  {
+    "slug": "food",
+    "name": "מתחם האוכל",
+    "icon": "cat-food",
+    "subs": [
+      "בתי קפה",
+      "מסעדות",
+      "סיורים קולנריים",
+      "משלוחים עד הבית",
+      "רשתות מזון",
+      "קורסי בישול"
+    ],
+    "counts": {
+      "products": 90,
+      "collections": 0
+    }
+  },
+  {
+    "slug": "mall",
+    "name": "קניון המוצרים",
+    "icon": "cat-mall",
+    "subs": [],
+    "counts": {
+      "products": 0,
+      "collections": 43
+    },
+    "groups": [
+      {
+        "id": "electric",
+        "name": "מוצרי חשמל",
+        "icon": "plug",
+        "sections": [
+          "למטבח",
+          "לבית"
+        ]
+      },
+      {
+        "id": "electronics",
+        "name": "אלקטרוניקה וסלולר",
+        "icon": "smartphone",
+        "sections": [
+          null
+        ]
+      },
+      {
+        "id": "home",
+        "name": "בית ומטבח",
+        "icon": "sofa",
+        "sections": [
+          null
+        ]
+      },
+      {
+        "id": "fashion",
+        "name": "אופנה, טיפוח ומתנות",
+        "icon": "gem",
+        "sections": [
+          null
+        ]
+      },
+      {
+        "id": "kids",
+        "name": "ילדים, פנאי ורכב",
+        "icon": "baby",
+        "sections": [
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shows",
+    "name": "הצגות ומופעים",
+    "icon": "cat-shows",
+    "subs": [
+      "המומלצים",
+      "הצגות ילדים",
+      "מופעים לילדים ונוער",
+      "הופעות",
+      "בידור וסטנד אפ",
+      "הצגות תיאטרון",
+      "מוזיקה קלאסית, ג'אז, בלט ומחול",
+      "הרצאות"
+    ],
+    "counts": {
+      "products": 307,
+      "collections": 0
+    }
+  },
+  {
+    "slug": "leisure",
+    "name": "ספורט בילוי ופנאי",
+    "icon": "cat-leisure",
+    "subs": [],
+    "counts": {
+      "products": 5,
+      "collections": 9
+    }
+  },
+  {
+    "slug": "picks",
+    "name": "המומלצים שלנו",
+    "icon": "cat-picks",
+    "subs": [],
+    "counts": {
+      "products": 7,
+      "collections": 7
+    }
+  },
+  {
+    "slug": "finance",
+    "name": "רכב ביטוח ופיננסיים",
+    "icon": "cat-finance",
+    "subs": [],
+    "counts": {
+      "products": 5,
+      "collections": 10
+    }
+  }
+]

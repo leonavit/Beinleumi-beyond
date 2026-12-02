@@ -1,0 +1,85 @@
+{
+ "currency": "₪",
+ "budgets": [
+  {
+   "id": "b-wallet",
+   "name": "יתרת ארנק",
+   "icon": "wallet",
+   "total": 1200,
+   "used": 319,
+   "validUntil": "31.12.2027",
+   "scope": "כל קטגוריות האתר"
+  },
+  {
+   "id": "b-credit",
+   "name": "זיכויי מועדון",
+   "icon": "gift",
+   "total": 850,
+   "used": 105,
+   "validUntil": "31.03.2027",
+   "scope": "כל קטגוריות האתר"
+  }
+ ],
+ "transactions": [
+  {
+   "id": "t1",
+   "kind": "deposit",
+   "date": "28.11.2026",
+   "title": "הטבת הצטרפות",
+   "budget": "b-credit",
+   "amount": 100,
+   "ref": "DEP-11-26-004",
+   "note": ""
+  },
+  {
+   "id": "t2",
+   "kind": "redeem",
+   "date": "26.11.2026",
+   "title": "WOLT שובר הנחה",
+   "budget": "b-wallet",
+   "amount": -119,
+   "ref": "BY-240117",
+   "note": ""
+  },
+  {
+   "id": "t3",
+   "kind": "redeem",
+   "date": "12.11.2026",
+   "title": "סיור קולינרי בפרדס חנה",
+   "budget": "b-wallet",
+   "amount": -200,
+   "ref": "BY-239950",
+   "note": ""
+  },
+  {
+   "id": "t4",
+   "kind": "redeem",
+   "date": "02.11.2026",
+   "title": "ארוחת בוקר זוגית ברשת קפה גרג",
+   "budget": "b-credit",
+   "amount": -105,
+   "ref": "BY-239882",
+   "note": ""
+  },
+  {
+   "id": "t5",
+   "kind": "deposit",
+   "date": "01.09.2026",
+   "title": "זיכוי מועדון",
+   "budget": "b-credit",
+   "amount": 750,
+   "ref": "DEP-09-26-001",
+   "note": ""
+  },
+  {
+   "id": "t6",
+   "kind": "deposit",
+   "date": "01.01.2026",
+   "title": "טעינת ארנק",
+   "budget": "b-wallet",
+   "amount": 1200,
+   "ref": "DEP-01-26-001",
+   "note": ""
+  }
+ ]
+}

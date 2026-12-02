@@ -1,0 +1,35 @@
+[
+ {
+  "id": "c1",
+  "title": "חנוכה שמח באשמורת",
+  "text": "סופגניות, ארוחות משפחתיות והצגות חנוכה במחירים מיוחדים.",
+  "cta": "למבצעי חנוכה",
+  "href": "#/search?q=חנוכה",
+  "img": "catalog/hero-c1",
+  "imgAlt": "סופגניות טריות",
+  "imgSource": "https://www.rawpixel.com/image/3304135/free-photo-image-bakery-shop-bread",
+  "imgCredit": " · CC0"
+ },
+ {
+  "id": "c2",
+  "title": "קניון המוצרים",
+  "text": "מוצרי חשמל, אלקטרוניקה ובית — במחירי מועדון.",
+  "cta": "לקניון",
+  "href": "#/category/mall",
+  "img": "catalog/hero-c2",
+  "imgAlt": "מטבח מודרני מואר",
+  "imgSource": "https://www.rawpixel.com/image/5924444/photo-image-light-public-domain-shadow",
+  "imgCredit": " · CC0"
+ },
+ {
+  "id": "c3",
+  "title": "מתחם האוכל",
+  "text": "מסעדות, בתי קפה, משלוחים וסיורים קולינריים.",
+  "cta": "למתחם האוכל",
+  "href": "#/category/food",
+  "img": "catalog/hero-c3",
+  "imgAlt": "שולחן במסעדה באור חם",
+  "imgSource": "https://unsplash.com/photos/1414235077428-338989a2e8c0",
+  "imgCredit": "Unsplash"
+ }
+]

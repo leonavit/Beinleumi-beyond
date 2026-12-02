@@ -1,0 +1,102 @@
+// Cards — minimal, following the reference templates. Images come from the real catalogue.
+import { e, ic, money } from '../lib/utils.js';
+import { fromPrice, perfDate } from '../lib/data.js';
+import { brandIcon } from './brandIcons.js';
+
+export const placeholder = (label, { icon = 'image', cls = 'aspect-[4/3]', iconCls = 'size-8' } = {}) => `
+  <div class="ph ${cls}" role="img" aria-label="${e(label)} (תמונה להמחשה)">
+    ${ic(icon, `${iconCls} opacity-60`)}
+    <span class="ph-label">${e(label)}</span>
+  </div>`;
+
+/**
+ * Catalogue image in a fixed square frame — never cropped (object-contain on white).
+ * Shows a shimmering skeleton until the image has loaded (see initImageLoading in lib/ui.js).
+ * Responsive: 400w / 800w WebP, the browser picks by the `sizes` hint.
+ */
+export const pimg = (p, cls = 'aspect-square', sizes = '(min-width: 1536px) 18vw, (min-width: 1024px) 22vw, (min-width: 768px) 30vw, 50vw') => (p?.img
+  ? `<span class="img-frame block ${cls}" data-img-frame>
+      <img src="${p.img}-800.webp" sizes="${sizes}" alt="" loading="lazy" decoding="async" width="400" height="400" class="size-full object-contain" data-img />
+    </span>`
+  : p?.perfs ? eventVisual(p, cls)
+  : p?.category === 'mall' && p.kind === 'product' ? productVisual(p, cls)
+  : placeholder(p?.title || '', { cls }).replace(/<span class="ph-label">.*?<\/span>/, ''));
+
+/** Mall products have no image in the client's sheet: category line-icon + model name, on a soft tile. */
+const modelOf = (t) => (t.match(/[A-Z][A-Z0-9]*(?:[-\s][A-Z0-9]+)*-?[0-9][A-Z0-9-]*/) || [''])[0].trim().replace(/[-\s]+$/, '');
+export const productVisual = (p, cls = 'aspect-square') => {
+  const model = modelOf(p.title);
+  return `<span class="product-visual ${cls} @container flex flex-col items-center justify-center gap-2 text-center" role="img" aria-label="${e(p.title)} (תמונה תתווסף)">
+    <span class="icon-grad grid size-[38%] place-items-center rounded-full bg-white shadow-card">${ic(p.icon || 'package', 'size-1/2')}</span>
+    ${model ? `<span class="max-w-[85%] truncate rounded-full bg-white/80 px-2.5 py-0.5 text-[clamp(.65rem,6cqw,.8rem)] font-semibold text-ink-2" dir="ltr">${e(model)}</span>` : ''}
+  </span>`;
+};
+
+/**
+ * Shows have no images in the client's export, so their visual is the next performance:
+ * weekday, big date, month, city, and how many more dates there are.
+ */
+export const eventVisual = (p, cls = 'aspect-square') => {
+  const pf = p.perfs?.[0];
+  const dt = perfDate(pf?.date);
+  const more = (p.perfs?.length || 0) - 1;
+  return `<span class="event-visual ${cls} @container relative flex flex-col items-center justify-center overflow-hidden text-center text-primary" role="img" aria-label="${dt ? `${e(dt.day)} ${dt.d} ב${e(dt.month)}${pf.city ? `, ${e(pf.city)}` : ''}` : e(p.title)}">
+    ${dt ? `
+      <span class="text-[clamp(.7rem,7cqw,.95rem)] font-medium opacity-80">יום ${e(dt.day)}</span>
+      <span class="brand-text text-[clamp(2.4rem,30cqw,4.5rem)] font-black leading-none">${dt.d}</span>
+      <span class="text-[clamp(.8rem,9cqw,1.15rem)] font-bold">${e(dt.month)}${pf.time ? ` · ${e(pf.time)}` : ''}</span>
+      ${pf.city ? `<span class="mt-1.5 max-w-[90%] truncate text-[clamp(.7rem,7cqw,.9rem)] opacity-80">${ic('map-pin', 'inline size-3.5 align-[-2px]')} ${e(pf.city)}</span>` : ''}
+      ${more > 0 ? `<span class="absolute top-2 start-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] font-semibold shadow-sm">+${more} מופעים</span>` : ''}`
+    : `${ic('ticket', 'size-10 opacity-70')}`}
+  </span>`;
+};
+
+const priceLabel = (p) => {
+  const v = fromPrice(p);
+  if (v == null) return '';
+  return `<span class="font-bold">${p.priceFrom ? `<span class="text-sm font-normal text-ink-3">החל מ-</span>` : ''}${money(v)}</span>`;
+};
+
+/** Homepage / carousel card. Products: image, title, price. Collections: image, title, "לכל המוצרים". */
+export const productCard = (p) => p.kind === 'collection' ? collectionCard(p) : `
+  <a href="#/product/${p.id}" class="card card-hover focus-ring group flex h-full flex-col overflow-hidden">
+    ${pimg(p)}
+    <span class="flex flex-1 flex-col p-4">
+      <span class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug">${e(p.title)}</span>
+      <span class="mt-auto flex items-center justify-between gap-2 pt-3 text-sm">
+        <span class="whitespace-nowrap">${priceLabel(p) || '<span class="text-ink-3">הטבה ללא רכישה</span>'}</span>
+        <span class="hidden items-center gap-0.5 text-ink-3 group-hover:text-primary sm:flex">לפרטים${ic('chevron-left', 'size-4')}</span>
+      </span>
+    </span>
+  </a>`;
+
+/** Sub-category tile (an image tile from the catalogue that opens a collection). */
+export const collectionCard = (p) => `
+  <a href="#/collection/${p.id}" class="card card-hover focus-ring group flex h-full flex-col overflow-hidden">
+    ${pimg(p)}
+    <span class="flex flex-1 items-center justify-between gap-2 px-4 py-3">
+      <span class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug">${e(p.title)}</span>
+      ${ic('chevron-left', 'size-4 shrink-0 text-ink-3 group-hover:text-primary')}
+    </span>
+  </a>`;
+
+/** Category-page product card: image, title, two lines, price and one button. */
+export const listingCard = (p) => p.kind === 'collection' ? collectionCard(p) : `
+  <article class="@container card card-hover group relative flex h-full flex-col overflow-hidden">
+    ${pimg(p)}
+    <div class="flex flex-1 flex-col p-3 @[15rem]:p-4">
+      <h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>
+      <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3">${p.market && p.price ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span> <span class="ms-1 rounded-full bg-success/10 px-1.5 py-px text-xs font-semibold text-success" dir="ltr">-${Math.round((1 - p.price / p.market) * 100)}%</span></span>` : e(p.short || '')}</p>
+      <div class="mt-auto flex flex-col items-stretch gap-2 pt-3 @[15rem]:flex-row @[15rem]:items-center @[15rem]:justify-between @[15rem]:gap-3 @[15rem]:pt-4">
+        ${priceLabel(p) ? `<span class="whitespace-nowrap text-lg">${priceLabel(p)}</span><span class="btn btn-brand btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לרכישה${ic('chevron-left', 'size-4')}</span>`
+          : `<span class="text-sm text-ink-3">${p.ext === 'buy' ? 'מימוש באתר בית העסק' : 'הטבה ללא רכישה'}</span><span class="btn btn-secondary btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לפרטים</span>`}
+      </div>
+    </div>
+  </article>`;
+
+/** Icon tile — categories and shortcuts. */
+export const iconTile = ({ href, icon, label }) => `
+  <a href="${href}" class="card card-hover focus-ring group flex h-full flex-col items-center justify-start gap-2 px-2 pb-3 pt-4 text-center sm:gap-3 sm:pt-5">
+    <span class="icon-grad grid size-14 shrink-0 place-items-center transition-transform duration-200 group-hover:-translate-y-0.5 sm:size-16">${icon.startsWith('cat-') ? brandIcon(icon, 'size-14') : ic(icon, 'size-10 [stroke-width:1.1]')}</span>
+    <span class="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight">${e(label)}</span>
+  </a>`;

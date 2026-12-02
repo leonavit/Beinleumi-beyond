@@ -1,0 +1,145 @@
+// Global shell — modelled on the existing system templates (Bezeq / Sheba / Vaad Darom):
+// a single header bar, a fixed personal menu on the right ("right slot"),
+// and a mobile drawer that reuses the same menu.
+import { user, notifications } from '../lib/data.js';
+import { cartCount, get } from '../lib/state.js';
+import { e, ic, qs } from '../lib/utils.js';
+import { refreshIcons } from '../lib/ui.js';
+
+// Official Beyond logo ("מקבוצת הבינלאומי", updated version supplied by the client 01.12.2026).
+import logoUrl from '../assets/beyond-logo.png';
+import logoWhiteUrl from '../assets/beyond-logo-white.png';
+export const logo = (cls = '', { invert = false } = {}) => `
+  <a href="#/" class="focus-ring flex shrink-0 items-center rounded-md ${cls}" aria-label="Beyond מקבוצת הבינלאומי — לדף הבית">
+    <img src="${invert ? logoWhiteUrl : logoUrl}" alt="Beyond מקבוצת הבינלאומי" class="h-9 w-auto md:h-11" width="835" height="274" />
+  </a>`;
+
+/** Personal menu — the same list in the right column and in the mobile drawer. */
+export const MENU = [
+  ['#/cart', 'shopping-cart', 'עגלת קניות'],
+  ['#/wallet', 'wallet', 'ארנק דיגיטלי'],
+  ['#/orders', 'list', 'היסטוריית הזמנות'],
+  ['#/messages', 'mail', 'ההודעות שלי'],
+  ['#/profile', 'circle-user', 'פרטים אישיים'],
+  ['#/inquiries', 'messages-square', 'הפניות שלי'],
+  ['#/contact', 'headset', 'צור קשר'],
+];
+
+const menuList = (linkAttr = '') => `
+  <ul class="space-y-0.5">
+    ${MENU.map(([h, i, l]) => `<li><a href="${h}" ${linkAttr} data-nav="${h.slice(1)}" class="focus-ring flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${h === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
+    <li><button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken" data-action="sim" data-what="התנתקות">${ic('log-out', 'size-5')}להתנתק</button></li>
+  </ul>`;
+
+const helpCard = () => `
+  <div class="overflow-hidden rounded-lg bg-surface-2 p-5 text-center ring-1 ring-line"><div class="brand-line -mx-5 -mt-5 mb-4"></div>
+    <p class="h3">זקוקים לעזרה?</p>
+    <p class="mt-1 text-sm text-ink-2">נשמח לעמוד לשירותכם</p>
+    <a href="#/contact" class="btn btn-secondary btn-sm mt-3 w-full">צור קשר</a>
+  </div>`;
+
+/** Right slot: greeting + personal menu + help card. */
+export const personalSidebar = () => `
+  <aside class="hidden w-[220px] shrink-0 lg:block" aria-label="תפריט אישי" data-slot="right">
+    <div class="sticky top-[calc(var(--header-h)+1.5rem)] space-y-5">
+      <p class="px-3 text-xl font-semibold">שלום, ${e(user.firstName)}</p>
+      <nav aria-label="תפריט אישי">${menuList()}</nav>
+      ${helpCard()}
+    </div>
+  </aside>`;
+
+function drawer() {
+  return `
+  <div id="drawer" class="fixed inset-0 z-[55] hidden" aria-hidden="true">
+    <div class="drawer-backdrop absolute inset-0 bg-black/45" data-drawer-close></div>
+    <aside class="drawer-panel absolute inset-y-0 start-0 flex w-[min(86vw,320px)] flex-col bg-surface shadow-pop" role="dialog" aria-modal="true" aria-label="תפריט">
+      <div class="flex items-center justify-between border-b border-line px-4 py-3">
+        <p class="text-lg font-bold">שלום, ${e(user.firstName)}</p>
+        <button class="icon-btn" data-drawer-close aria-label="סגירת התפריט">${ic('x')}</button>
+      </div>
+      <nav class="flex-1 overflow-y-auto p-3" aria-label="תפריט ראשי">
+        <a href="#/" data-drawer-link class="focus-ring mb-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] hover:bg-sunken">${ic('house', 'size-5')}דף הבית</a>
+        ${menuList('data-drawer-link')}
+      </nav>
+      <div class="p-4">${helpCard()}</div>
+    </aside>
+  </div>`;
+}
+
+export function renderHeader() {
+  const unread = notifications().filter((n) => !n.read).length;
+  const root = qs('#header-root');
+  const links = [[`#/search?q=${encodeURIComponent('חנוכה')}`, 'מבצעי חנוכה'], ['#/inquiries', 'הפניות שלי'], ['#/contact', 'צור קשר']];
+  root.innerHTML = `
+  <header class="sticky top-0 z-50 bg-surface/95 text-primary backdrop-blur" id="site-header">
+    <div class="container-x flex items-center gap-3 md:gap-6" style="min-height:var(--header-h)">
+      <button class="icon-btn -ms-2 lg:hidden" data-drawer-open aria-label="פתיחת התפריט" aria-controls="drawer">${ic('menu')}</button>
+      ${logo()}
+      <nav class="hidden items-center lg:flex" aria-label="ניווט ראשי">
+        ${links.map(([h, l], i) => `${i ? '<span class="h-5 w-px bg-line-strong"></span>' : ''}<a href="${h}" class="focus-ring rounded-sm px-4 text-[15px] font-medium hover:text-coral">${l}</a>`).join('')}
+      </nav>
+      <form class="relative ms-auto hidden w-full max-w-xs md:block" role="search" data-search-form>
+        <label for="q" class="sr-only">חיפוש</label>
+        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="היי ${e(user.firstName)}, מה לחפש לך?" data-search-input />
+        <button class="absolute inset-y-0 end-1 grid w-9 place-items-center text-ink-2" aria-label="חיפוש">${ic('search', 'size-[18px]')}</button>
+      </form>
+      <div class="ms-auto flex items-center md:ms-0">
+        <a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>
+        <a href="#/messages" class="icon-btn" aria-label="ההודעות שלי">${ic('bell')}<span id="badge-notif" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${unread ? '' : 'hidden'}">${unread}</span></a>
+        <a href="#/cart" class="icon-btn" aria-label="עגלת קניות">${ic('shopping-cart')}<span id="badge-cart" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${cartCount() ? '' : 'hidden'}">${cartCount()}</span></a>
+      </div>
+    </div>
+    <div class="brand-line"></div>
+  </header>
+  ${drawer()}`;
+  refreshIcons(root);
+  bindHeader();
+}
+
+// Mobile drawer: slides in from the right edge (right → left) and out back to the right (left → right).
+let drawerTimer;
+function openDrawer(open) {
+  const d = qs('#drawer');
+  clearTimeout(drawerTimer);
+  d.setAttribute('aria-hidden', String(!open));
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (open) {
+    d.classList.remove('hidden');
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
+    qs('[data-drawer-close].icon-btn', d).focus();
+  } else {
+    d.classList.remove('is-open');
+    drawerTimer = setTimeout(() => d.classList.add('hidden'), 300);
+  }
+}
+
+function bindHeader() {
+  qs('[data-drawer-open]').addEventListener('click', () => openDrawer(true));
+  qs('#drawer').addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-drawer-close]') || ev.target.closest('[data-drawer-link]')) openDrawer(false);
+  });
+  qs('[data-search-form]').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    location.hash = `#/search?q=${encodeURIComponent(qs('[data-search-input]').value.trim())}`;
+  });
+}
+let escBound = false;
+export function bindDrawerEsc() {
+  if (escBound) return; escBound = true;
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !qs('#drawer')?.classList.contains('hidden')) openDrawer(false); });
+}
+
+export function syncHeader(path) {
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    if (path === a.dataset.nav || (a.dataset.nav !== '/' && path.startsWith(a.dataset.nav + '/'))) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  const unread = notifications().filter((n) => !n.read).length;
+  const set = (id, n) => { const b = qs('#' + id); if (b) { b.textContent = n; b.classList.toggle('hidden', !n); } };
+  set('badge-cart', cartCount());
+  set('badge-notif', unread);
+  document.querySelectorAll('[data-msg-count]').forEach((x) => (x.textContent = unread || ''));
+  const q = qs('[data-search-input]');
+  if (q && !path.startsWith('/search')) q.value = '';
+  void get;
+}

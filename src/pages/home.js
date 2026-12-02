@@ -1,0 +1,65 @@
+// Homepage — sections built from the real catalogue.
+import { categories, campaigns, category, productsOf, collectionsOf, inCategory, matching } from '../lib/data.js';
+import { get } from '../lib/state.js';
+import { e, ic } from '../lib/utils.js';
+import { productSection, sectionHeading } from '../components/common.js';
+import { iconTile } from '../components/cards.js';
+import { heroCarousel, leftSlot } from '../components/layout.js';
+
+/**
+ * Mall groups as a bento of full-bleed image blocks (breaks the white-card rhythm of the page):
+ * one large tile + four small ones, a navy wash over the image and light text on top.
+ */
+function mallGroups() {
+  const c = category('mall');
+  const cols = collectionsOf('mall');
+  const tile = (g, i) => {
+    const list = cols.filter((x) => x.group === g.id);
+    const big = i === 0;
+    const img = list[0]?.img;
+    return `<a href="#/category/mall?group=${g.id}" class="focus-ring group relative isolate block overflow-hidden rounded-2xl bg-primary shadow-card ${big ? 'col-span-2 row-span-2 aspect-square md:aspect-auto' : 'aspect-square'}">
+      ${img ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
+        <img src="${img}-800.webp" alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-img />
+      </span>` : ''}
+      <span class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5" aria-hidden="true"></span>
+      <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 text-white ${big ? 'sm:p-6 md:p-8' : ''}">
+        <span class="grid ${big ? 'size-11' : 'size-9'} place-items-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">${ic(g.icon, big ? 'size-6' : 'size-5')}</span>
+        <span class="mt-1 font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
+        <span class="flex items-center gap-1 text-sm text-white/80">${list.length} תתי-קטגוריות ${ic('arrow-left', 'size-4 transition-transform group-hover:-translate-x-1')}</span>
+        ${big ? `<span class="mt-2 hidden flex-wrap gap-1.5 sm:flex">${list.slice(0, 5).map((x) => `<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs ring-1 ring-white/25 backdrop-blur-sm">${e(x.title)}</span>`).join('')}</span>` : ''}
+      </span>
+    </a>`;
+  };
+  return `<div class="grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-4">${c.groups.map(tile).join('')}</div>`;
+}
+
+export function homePage() {
+  const { modules: m, slots } = get().config;
+  const showLeft = slots === 'both' || slots === 'left';
+  const hanukkah = matching('חנוכה');
+  const link = (slug) => `#/category/${slug}`;
+
+  const main = [
+    m.hero && heroCarousel(campaigns),
+    m.categories && `
+      <section class="section-gap" aria-labelledby="sec-cats" data-module="categories">
+        ${sectionHeading({ title: 'קטגוריות BEYOND', id: 'sec-cats' })}
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6">
+          ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name })).join('')}
+        </div>
+      </section>`,
+    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: hanukkah })}</div>`,
+    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: inCategory('picks') }),
+    m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: productsOf('food').slice(0, 16) }),
+    m.mall && `
+      <section class="section-gap" aria-labelledby="sec-mall" data-module="mall">
+        ${sectionHeading({ title: 'קניון המוצרים', href: link('mall'), hrefLabel: 'לכל הקניון', id: 'sec-mall' })}
+        ${mallGroups()}
+      </section>`,
+    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: inCategory('shows') }),
+    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: inCategory('leisure') }),
+    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: inCategory('finance') }),
+  ].filter(Boolean).join('');
+
+  return `<div class="flex gap-8"><div class="min-w-0 flex-1">${main}</div>${showLeft ? leftSlot(hanukkah) : ''}</div>`;
+}

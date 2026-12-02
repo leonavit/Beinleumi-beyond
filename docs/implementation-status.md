@@ -1,0 +1,207 @@
+# Implementation Status — v2 (29.11.2026)
+
+## Change from v1
+Rebuilt to match the reference templates (see reference-audit.md). Removed: utility bar, category bar, mega-menu,
+wallet chip, welcome dashboard, promo band, favorites, badges/discount %, card metadata, filter sidebar,
+account dashboard. Product page now uses the reference price-row model with a sticky total bar.
+
+## Done
+- Shell: header, right personal menu, left promo slot, mobile drawer, footer.
+- Pages: home, category (sort), product, search, cart + checkout, success, wallet, orders, messages, profile, inquiries, info (3 levels), contact, 404.
+- Working: carousels, price rows → total, cart, simulated checkout updating orders & wallet, wallet tabs + search, read/unread, form validation, review toolbar (slots, modules, layout, UI states, reset).
+- Tokens unchanged in `src/styles/main.css` — Phase 2 swaps values only.
+
+## QA
+- `npm run build` passes.
+- 24 routes × 1920/1440/1024/768/390: no horizontal overflow, no console errors, no missing icons.
+- Scripted flows: purchase → wallet/orders update, wallet search, category sort, slot toggles + reset, mobile drawer.
+
+## Not built (population-specific — needs approval)
+Cellcom feed / committee / albums, Leumi button row, app-download QR, donations, B-IN / B-SHOPPING / gallery / credit-card pages, category filter panel (Sheba).
+
+## v2.1 (01.12.2026)
+- Layout is now full width: no max-width wrapper above 1024px (page padding 24px, 40px from 1280px). The old 1520px / 1280px widths remain as options in the review toolbar. Token: `--container-full` in `src/styles/main.css`.
+
+## v3 (01.12.2026) — bank customers, real categories
+- **Audience changed to bank customers.** Removed everything employee/committee related: מידע לעובד (pages, menu, header, footer), "אז מה מגיע לי?", employee number/employer/department, employer subsidy wording, HR content. Wallet budgets renamed to customer terms (יתרת ארנק, זיכויי מועדון).
+- **Real category tree** from the client spreadsheet (6 categories, ~75 sub-categories) — see docs/categories.md. Category pages have sub-category chips (first 10 on desktop + "עוד").
+- Homepage sections now follow the categories: המומלצים שלנו, בלאק פריידי, הצגות ומופעים, קניון המוצרים, מתחם האוכל, רכב ביטוח ופיננסיים.
+- New product kinds: store product (single club-price row) and lead (financial services → "השארת פרטים" form, no cart).
+- Mock catalogue rebuilt: 45 fictional products across the new categories.
+
+## v3.1 (01.12.2026) — product page
+- Quantity uses + n − steppers (plus on the right, per RTL) instead of dropdowns; buttons disable at 0 / max.
+- The full-width fixed "סה״כ לתשלום" bar was replaced by a purchase panel: sticky side column on desktop (≥1280px), placed after the title on smaller screens. Panel: from-price, option rows with steppers, live total + item count, "הוספה לסל" (primary) and "קנייה מהירה" (secondary), disabled until a quantity is chosen.
+- Mobile: a slim bottom bar (total + "הוספה לסל") slides in only after a selection and only while the panel's own button is off-screen.
+- Fact chips (location, dates, chains, delivery), breadcrumb category › sub-category, 4-image gallery.
+- Lead items keep the same panel slot with the "השארת פרטים" form.
+
+## v4 (01.12.2026) — preliminary Beyond brand alignment
+Per the client's request (Lior, marketing): align with the look of bynd.co.il. Graphics/banners will be designed by the client's marketing team; this version sets the **design tokens only**.
+- Palette from bynd.co.il: navy `#18285f` (text, primary), gold `#fbbc2c` (main CTA, badges), brand gradient gold → coral `#ef917b` → mauve `#8a4d77` → navy (header line, footer line, logo stand-in, card CTA pills). White background, soft navy-tinted shadows, 12–16px radius, pill buttons.
+- Font: **Rubik** (Google Fonts) as a stand-in — replace with the brand-book font.
+- Header: white, navy links, gradient hairline. **Home icon removed** from the top bar.
+- Logo: typographic stand-in "BEYOND / מקבוצת הבינלאומי" (`logo()` in components/header.js, marked `data-logo-placeholder`). **The updated official logo file was not attached** — replace with the SVG when received.
+- Hero placeholders tinted with the brand gradient; product images remain neutral placeholders for the marketing team's artwork.
+- All values live in `src/styles/main.css` (`@theme` + `--brand-gradient*`).
+
+## v4.1 (01.12.2026)
+- Official updated logo ("Beyond מקבוצת הבינלאומי") supplied by the client is in place: `src/assets/beyond-logo.png` (transparent, header) and `beyond-logo-white.png` (footer, on navy). A vector (SVG) version is still preferred for production.
+
+## v4.2 (01.12.2026) — category icons
+- Six original category icons in the Beyond icon language (thin rounded outline, gold → coral → mauve → navy gradient stroke), following the reference sheet supplied by the client: מתחם האוכל (cloche), רכב ביטוח ופיננסיים (car + shield), קניון המוצרים (bag), הצגות ומופעים (stage curtains), ספורט בילוי ופנאי (bicycle), המומלצים שלנו (rosette).
+- Source: `src/components/brandIcons.js`. Standalone SVGs for the design team: `docs/icons/*.svg` (regenerate with `npm run icons:export`).
+- Secondary line icons (e.g. the financial sub-category tiles) get the same gradient via `.icon-grad` and a shared `#brand-stroke-24` gradient in index.html.
+
+## v5 (01.12.2026) — real catalogue + consolidated mall
+- **Real items imported** from the client's catalogue export: 187 entries with their images, titles, descriptions and prices, assigned to the 6 categories and their sub-categories (see docs/categories.md). Mock products removed. Re-import: `python3 scripts/import_catalog.py <export.html>`.
+- **Mall UX:** the 43 sub-category chips were replaced by 5 groups (מוצרי חשמל · אלקטרוניקה וסלולר · בית ומטבח · אופנה, טיפוח ומתנות · ילדים, פנאי ורכב) with icon tabs; overview = one carousel row per group; group page = image tiles, electrical split into למטבח / לבית. Homepage shows the 5 groups as image tiles.
+- Sub-category tiles (collections) open a sub-category page with banner, sibling tiles and an explicit note that their products load from the live system (not in the export).
+- Product page: real image + full description (collapsible when long); price panel for priced items; "הטבה ללא רכישה" panel for non-purchase offers.
+- Homepage sections from real data: מבצעי חנוכה (items with "חנוכה"), המומלצים שלנו, מתחם האוכל, קניון המוצרים, הצגות ומופעים, ספורט בילוי ופנאי, רכב ביטוח ופיננסיים. Header link: מבצעי חנוכה.
+- Mock orders/wallet now reference real items.
+
+## v5.1 (01.12.2026) — image loading
+- Images are never cropped: square frame with `object-contain` on white (all catalogue images are square).
+- Skeleton shimmer in every image frame until the image has loaded, then a short fade-in; failed images fall back to a neutral block.
+- Responsive WebP: each catalogue image in 400w (~16 KB avg) and 800w; `srcset`/`sizes` let the browser pick (cards ≈ 400w, retina/product page 800w). Previously 720px JPEG (~43 KB avg). Lazy-loaded and async-decoded.
+- Build: `python3 scripts/build_images.py <originals-dir>` then `python3 scripts/import_catalog.py <export.html>`.
+
+## v5.2 (01.12.2026)
+- Carousels never show partially visible cards: slides are exact fractions of the row (2 per view on mobile, then 3/4/5). Prev/next arrows now also on mobile.
+- Mobile card footer and section headers no longer wrap. Note: some catalogue images contain white bands in the original artwork (e.g. WayToGo) — that is the source image, not cropping. Original images are ~500px; higher-resolution originals would sharpen the 800w versions.
+
+## v5.3 — Mobile hero, GSAP skeleton, equal heights, load performance
+- **Mobile hero:** under 768px there are no arrows. The title, description and a full-width CTA sit under the image; navigation is by swipe and dots.
+- **Skeleton via GSAP** (`src/lib/skeleton.js`). GSAP has no dedicated skeleton plugin; this uses GSAP core: a light band sweeps across each frame that is in view and still loading, then fades out while the image fades in with a slight scale. Tweens run only while the frame is in the viewport and are killed on load. `prefers-reduced-motion` is respected. The product description has a text skeleton while it loads.
+- **Equal heights:** category tiles are `h-full` with labels at `min-h` for 2 lines; card titles are `min-h` for 2 lines. Verified at 390: tiles are all 129px, and the cards in each carousel are all the same height.
+- **Lighter JS:** product descriptions (~200KB) moved out of the bundle to `data/descriptions.json`, loaded once on the first product-page visit. Main JS: 96KB gz → 83KB gz (GSAP included).
+- **Load test** (4G, 1440, food page): LCP 4.6s → 1.2s; all visible images loaded at 4.7s → 1.5s. Mobile LCP is 0.65–1.1s on 4G and 1.0–1.6s on Fast 3G.
+- Libraries: Vite 6, Tailwind CSS v4, vanilla ES modules, Embla Carousel, Lucide, GSAP 3.
+
+## v5.4
+- **Sticky header fix:** the header had `sticky` but sat inside `#header-root`, so it scrolled away. The sticky category filter bar still kept a 68px gap for it, and content showed through that gap. Now `#header-root { display: contents }` keeps the header pinned on every screen. The filter bar's offset is measured from the header's real height (`--header-offset`, via ResizeObserver).
+- **Framed mobile hero:** under 768px the hero is a card with a thin border (`ring-line`) and a soft shadow, holding the image, text, CTA and dots together.
+
+## v5.5
+- **Listing card buttons were clipped on mobile:** the price ("החל מ-₪116") and the purchase button did not fit side by side in a ~170px card, so the button was clipped. The card is now a container query (`@container`): below 15rem of card width the price sits above a full-width button; in wider cards they stay side by side. The two-line description always reserves its space, so rows stay even. Checked from 360 to 1920px: 0 clipped buttons, 0 uneven rows.
+
+## v5.6 — Real purchase options
+- Imported the client's export "מוצרים עם יותר מאופציה אחת" (55 items): `scripts/import_options.py scripts/options-source.txt`. All 55 matched the catalogue by item number (`ite`).
+- Each item has variants, and each variant can have **מחיר מועדון** (club price) and **מחיר מוזל** (reduced price). Variant labels are tidied: a long prefix shared by all variants is dropped (e.g. Chromebook → "ירוק-אפרפר (Grey Green)"), a label that only repeats the title is dropped, and bare numbers become "N מגשים".
+- Product page: one row with a stepper per variant × price type, grouped under the variant name. The header shows the lowest club price; "החל מ-" appears only when the club prices actually differ. Cards follow the same rule.
+- Cart and orders store the option as "variant · price type".
+- The other 28 priced products have one price ("מחיר להזמנה").
+
+## v5.7
+- Category order: רכב ביטוח ופיננסיים moved to last (tiles, menu, drawer, footer). The order comes from categories.json.
+
+## v5.8 — Responsive cart
+- The cart grid had no defined column on mobile, so a line stretched past the screen. It now uses `grid-cols-[minmax(0,1fr)]` plus `min-w-0`.
+- Each line on mobile: real product image, title (2 lines), option name, unit price; below that, quantity, line total and delete. From `sm` up it is a single row.
+- The generic "מחיר להזמנה" label is hidden. The stepper order matches the product page (+ before −).
+- Checked at 360/390/768/1440: no horizontal overflow on the cart, orders, wallet, profile, messages, inquiries or contact pages.
+
+## v5.9 — Opt-in wallet use
+- Cart: wallet use is a switch, **off by default**. When it is on, an amount field appears (default: the maximum allowed), plus a "מקסימום" button. The amount is capped at min(order total, wallet balance).
+- Totals and the checkout amount update live. The choice survives quantity changes. The confirmation modal shows the wallet line only when wallet use is above 0.
+- Native number spinners are hidden.
+
+## v6.0 — Shows catalogue + mall bento
+**הצגות ומופעים** (`scripts/import_shows.py scripts/source/shows.txt`)
+- Imported 307 shows from the client's export, replacing the 11 old sub-category tiles. Two entries that only redirect to category pages were dropped ("חורף חם באשמורת", "יום המורה - הופעות").
+- 8 sub-categories are filters on the category page; a show can sit in several of them.
+- 494 performances (date, time, city, venue), sorted by date. Each performance has its own ticket options (variant × מחיר מועדון / מחיר מוזל).
+- Scraped option rows come in several formats ("רמה 1 – מועדון", "כרטיס – לא מסומנים - מחיר מוזל", "כרטיס – 16" for club / "כרטיס – 16 -" for reduced). All are normalised, and "הערות" rows are dropped.
+- **89 performances** had "אפשרויות לא נטענו" in the export. They reuse the prices of the same show's first loaded performance (flag `est: true` in the data).
+- **13 shows have no prices.** Those with dates show "הכרטיסים יעלו למכירה בקרוב" and the date list.
+- The export has no images. Show cards use an event visual instead: weekday, big date, month and time, city, and a "+N מופעים" badge.
+- Product page: a performance picker (date cards); switching performance clears quantities picked for another date. Cart lines read "07.12 · 17:30 · עיר · מחיר מועדון".
+- New sort on the category page: "המופע הקרוב".
+- Bundle: the performance data adds ~25KB gz to the main JS (85 → 110KB gz). It can be moved to a lazily loaded JSON like the descriptions if needed.
+
+**Home — קניון המוצרים**
+- Bento of full-bleed image blocks (one 2×2 tile + four small ones), with a navy gradient wash and light text. The large tile also shows sub-category chips. It replaces the white image+title cards to break up the template rhythm.
+
+## v6.1 — Trial: stock images for shows
+- Two shows use free-license Unsplash photos picked by genre (no identifiable people). The images are centre-cropped to a square and saved as 400/800 WebP; the data records `imgStock: true` and `imgSource`. SOLSTARS → arena with confetti; אלאדין → stage curtain with silhouettes.
+- These are illustrative images, not the shows' own. Replace them with the client's images (tmuracdn) when they are exported.
+
+## v6.2 — Images for every show; illustrative external links
+- **Images for all 307 shows:** `scripts/assign_stock_images.py`. 67 open-licence photos from Openverse (CC0 / CC BY), picked by hand per genre with no identifiable people or brands: concerts, stand-up, theatre, children, classical/ballet, lectures, and Hanukkah for titles with "חנוכ". They are assigned in rotation within each sub-category so neighbouring cards differ. Centre-cropped square, 400/800 WebP. The product page shows the caption "תמונה להמחשה · creator · licence". Full credits are in `docs/image-credits.md`. A client image always takes precedence.
+- **"יש להיכנס לקישור המופיע מטה":** `scripts/flag_links.py` flags 40 items (17 with no on-site purchase → `ext: 'buy'`, 23 with a secondary link → `ext: 'info'`). They get a designed link card, navy with a globe icon and a placeholder address. It appears in the purchase panel of no-purchase items and under the description. It is for illustration only: no real URL, and clicking shows a toast. Listing cards for these items read "מימוש באתר בית העסק".
+
+## v6.3 — Mall products from the sheet (trial: גרילים וטאבונים)
+- `scripts/import_mall.py "<sheet sub-category>" …` (no args = all). It reads `scripts/source/mall.xlsx` (1,461 rows, 1,446 SKUs, 39 sub-categories) and maps each sheet sub-category to the existing mall tile through `SHEET2TILE` (for example "כביסה" → "מכונות כביסה, מייבשים ומדחי כלים"). Products get ids `mp-<sku>` and link to their tile through `coll`.
+- Sub-category pages (`#/collection/<tile>`) now show a sortable product grid instead of the "ייטענו מהמערכת" empty state. Breadcrumbs: קניון המוצרים › group › tile.
+- Multi-line "מחיר/ים" cells become selectable options. "שווי שוק" in the description becomes `market`: the card shows the struck-through value plus a −% badge, and the product page shows "חיסכון X%".
+- The sheet has no images, so a product visual is used instead: a line icon per tile (flame for grills, fridge, TV…) plus the model name taken from the title.
+- Tiles with no sheet rows (NK COLLECTION, CORELLE, עוברים דירה, Food Appeal) keep the empty state.
+
+## v6.4 — Product images for גרילים וטאבונים (8 of 12)
+- Images are taken from public Israeli price-comparison and retail pages for the exact model: Zap (img.zap.co.il) for PARILLA-28K/48K/75K, FIAMMA-16, FIORNO-13, Smarter R16G and Smarter XN16P; cwc.co.il for Char Grill KYQ-6SA. Each is padded onto a white square (never cropped) and saved as 400/800 WebP (`catalog/prod-<id>`). `imgSource` records the page, and the product page shows "מקור התמונה: <domain>".
+- No image was found on an accessible source for Char Grill KYQ-6S, Master Oven 807326, PIZZA KIT-13PRO or PIZZA KIT. These keep the icon + model visual. sel.co.il, lastprice and citydeal block automated access.
+- These are placeholders: replace them with the client's own CDN images (tmuracdn) when they are exported.
+- **Hosting limit:** the claude.ai artifact holds at most 512 files and now holds 504. Images for the full mall (~1,450 products × 2 sizes) need other hosting, such as GitHub Pages (the brief's target) or an external image host, or a single size per image.
+
+## v6.5 — Mall: 4 products per sub-category; max 10 per sub-category
+- `scripts/import_mall.py --limit 4 --except "גרילים וטאבונים"` imported 148 products, 4 per sub-category (the vacuum cleaner and grooming sub-categories have only 2 in the sheet). The mall now has 158 products across 39 of its 43 tiles. Tiles with no sheet rows: CORELLE, עוברים דירה, Food Appeal, NK COLLECTION.
+- `scripts/cap_items.py 10 food shows mall` keeps at most 10 products per sub-category (293 removed). Priority: referenced by orders/wallet/notifications → has image → has price → original order. Removed items' descriptions are pruned too.
+- Unused images were removed: the artifact went from 504 to 398 files, leaving ~110 free (~55 more images at two sizes, or ~110 at one size).
+- The new mall products use the icon + model visual. Images for them have not been added yet.
+
+## v6.6 — Filling empty sub-categories
+- **רכב ביטוח ופיננסיים** (`scripts/import_finance.py`): items imported from the client export into the existing tiles. The site navigation that came with the descriptions is stripped. The 3 single-benefit tiles (כלל ביטוח דירה / רכב, הפניקס smart) became products under ביטוח. The 5 older items were assigned to tiles. Capped at 10 per tile. Result: 36 benefits, and all 7 tiles have items.
+- **Theme tiles** (`scripts/link_collections.py` + `collectionItems()` in lib/data.js) show matching products from elsewhere in the catalogue, max 10 per tile. The heading reads "הטבות מכל האתר".
+  - סיורי אוכל → food tours.
+  - ילדים ונוער → children's shows.
+  - קורסי העשרה → lectures + cooking courses.
+  - הנחות במעמד החיוב → titles containing "במעמד החיוב".
+  - מסורת באשמורת → Hanukkah items.
+  - תכשיטים, DELI VINO, סלולר / Partner / eSIM → the matching mall tiles.
+  - עוברים דירה → furniture / home / bedding.
+  - NK → mall grooming.
+- CORELLE: its one item in the mall sheet was added to the CORELLE tile.
+- **Still empty (no source data):** ספורט בילוי ופנאי → קוראים ונהנים, ספרים וכתבי עת, אתרים ופארקים, פינוק וספא, מוזיאונים; קניון → Food Appeal.
+- Product image for חנוכה במאפה נאמן replaced with the image supplied by the client.
+
+## v6.7 — Hero banners in the Beyond (bynd.co.il) style
+- Three banners, each built from a warm-graded photo plus live HTML text (selectable, accessible and editable in `campaigns.json`). The style follows bynd.co.il banners: navy black-weight title, navy price pill, coral→navy gradient CTA, and a round seal with the brand-gradient ring.
+- Desktop: a white wash from the right keeps the text readable over the photo. Mobile: photo on top with the seal, text below.
+- Price pills use real catalogue figures: Hanukkah "סופגניות החל מ-15₪" (lowest Hanukkah price), mall "חיסכון של עד 78%" (largest saving against market value), food "הטבות החל מ-15₪".
+- Photos (placeholders until marketing supplies the final ones): sufganiyot (Openverse, CC0), kitchen (Openverse, CC0), restaurant table (Unsplash). Files: `catalog/hero-c{1,2,3}-{800,1600}.webp`. Sources are recorded in campaigns.json.
+
+## v6.8
+- Hero: the round seal and the navy price pill were removed at the client's request. The elements are back to exactly the previous set (title, text, gold CTA). The photos and the white wash on desktop stay.
+
+## v6.9
+- Ne'eman image: it was 1170×1079 on a light-grey gradient, and padding it to a square with the corner colour created visible bands. It is now centre-cropped to a square with no padding, under a new file name (`up2-`) so caches refresh.
+- Description toggle: the chevron rotates up on "הצגת פחות".
+
+## v6.10 — הסרת פסים לבנים מתמונות חתוכות
+- 8 תמונות קטלוג עם פסים לבנים אפויים: זוהה תוכן, נחתך לריבוע, שמות חדשים `<hash>s-400/800.webp`.
+
+## v6.11 — הנפשת תפריט מובייל + כותרת קטגוריות
+- מגירת המובייל נכנסת מימין לשמאל ויוצאת משמאל לימין (transform 300ms), הרקע נכנס ויוצא בעמעום, ונשמרת הגדרת prefers-reduced-motion.
+- הכותרת "לפי קטגוריות" בעמוד הבית שונתה ל"קטגוריות BEYOND".
+
+## v6.12 — קישור לבית העסק פעם אחת
+- בהטבות שהרכישה בהן מתבצעת באתר בית העסק, הקישור מופיע רק בכרטיס הרכישה ולא שוב בתחתית התיאור. בהטבות מידע (info) הקישור נשאר בתיאור.
+
+## v6.13 — תמונות לתקשורת וסלולר + הסרת טריוויה
+- 12 מוצרי "תקשורת וסלולר" קיבלו תמונות: 8 מוצרים מ-Zap ומבאג (רקע לבן, ריבוע), ו-4 כרטיסי eSIM עם צילומי יעד מ-Flickr ברישיון CC.
+- הוסר המוצר "טריוויה חנוכה" (mp-263177), שלא הייתה לו תמונה. האתר מכיל 430 קבצים.
+
+## v6.14 — תמונות לתכשיטים
+- 4 זוגות עגילי חישוק משובצים (גדול/קטן, זהב/רודיום) קיבלו תמונות מוצר מ-jewelryshopping.com, להמחשה. האתר מכיל 438 קבצים.
+
+## v6.15 — תמונות למארזי יין
+- 4 מוצרים במארזי יין, קוקטיילים ושוקולדים: שני בקבוקי טפרברג מגנום (תמונות מוצר מ-areleskosherwine.com), חביות (Flickr, Penningtron, CC BY), ויין ושוקולד (Flickr, Dani and Rob, CC BY). האתר מכיל 446 קבצים.
+
+## v6.16 — תמונה לכל פריט + גודל תמונה אחד
+- כל 158 הפריטים שלא הייתה להם תמונה (מוצרי הקניון ורכב/ביטוח/פיננסים) קיבלו תמונת המחשה מ-Unsplash, חתוכה לריבוע. כתובת המקור נשמרת ב-imgSource. אין עוד פריטים בלי תמונה.
+- כדי להישאר מתחת למגבלת 512 הקבצים: תמונות הקטלוג נשמרות עכשיו בגודל אחד (800px), וגרסאות ה-400 הוסרו. הכרטיסים ועמוד הבית משתמשים ב-800. תמונות הבאנר הראשי נשארו בגדלים 800/1600.
+- האתר מכיל 387 קבצים.
+
+## v6.17 — באנר פרסומי בעמודה השמאלית
+- המקום השמור לבאנר בעמודה השמאלית של עמוד הבית (מוצג ממסך xl ומעלה) הוחלף בבאנר "מבצעי חנוכה ב-BEYOND": צילום חנוכייה, שכבה כהה בצבע הכחול של המותג, פס מותג עליון, תגית, כותרת, טקסט וכפתור זהב "לכל ההטבות" שמוביל לחיפוש "חנוכה". לא נוספו קבצים.

@@ -1,0 +1,4 @@
+node_modules
+dist
+# Client reference screenshots are private — never commit or publish them.
+references/
