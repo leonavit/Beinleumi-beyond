@@ -7,6 +7,7 @@ import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
 import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initReview } from './components/reviewToolbar.js';
+import { initThemeOptions, containerCss } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
 import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage } from './pages/account.js';
@@ -163,7 +164,7 @@ function onAction(ev) {
 
 /* ---------------- Boot ---------------- */
 function applyContainer() {
-  document.documentElement.style.setProperty('--container', { standard: 'var(--container-standard)', wide: 'var(--container-wide)' }[get().config.container] || 'var(--container-full)');
+  document.documentElement.style.setProperty('--container', containerCss());
 }
 
 function boot() {
@@ -173,6 +174,7 @@ function boot() {
   qs('#footer-root').innerHTML = footer();
   refreshIcons(qs('#footer-root'));
   initGlobalUI();
+  initThemeOptions();
   initSkeletons();
   watchHeader();
   document.addEventListener('click', onAction);

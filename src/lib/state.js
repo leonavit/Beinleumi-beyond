@@ -18,7 +18,7 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'both',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
-    container: 'full',      // full (fluid above 1024px) | wide | standard
+    container: 'full',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
     uiState: 'normal',      // normal | loading | empty | error
   },
 });

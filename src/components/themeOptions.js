@@ -1,0 +1,132 @@
+// Theme options — a floating gear that opens a side panel, like WordPress "Theme Options" on demo themes.
+// Settings are grouped into blocks. To add a setting: add a block to BLOCKS (render + bind) and its default to THEME_DEFAULTS.
+import { get, set } from '../lib/state.js';
+import { ic, qs } from '../lib/utils.js';
+import { refreshIcons, toast } from '../lib/ui.js';
+
+export const THEME_DEFAULTS = { container: 'full' };
+
+/* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
+export const LAYOUTS = [
+  { id: 'full', label: 'רוחב מלא', note: 'ברירת מחדל · fullwidth page', css: 'var(--container-full)', bar: 100 },
+  { id: '1600', label: '1600px', note: 'תוכן ממורכז עד 1600 פיקסל', css: 'var(--container-1600)', bar: 84 },
+  { id: '1440', label: '1440px', note: 'תוכן ממורכז עד 1440 פיקסל', css: 'var(--container-1440)', bar: 72 },
+];
+/* Older saved values from the review toolbar (wide/standard) fall back to the nearest option. */
+const LEGACY = { wide: '1600', standard: '1440' };
+export const layoutId = () => { const v = get().config.container; return LAYOUTS.some((l) => l.id === v) ? v : LEGACY[v] || 'full'; };
+export const containerCss = () => LAYOUTS.find((l) => l.id === layoutId()).css;
+
+/* A mini page wireframe: the coloured bar shows how much of the screen the content takes. */
+const preview = (bar) => `
+  <span class="theme-preview" aria-hidden="true">
+    <span class="theme-preview__screen">
+      <span class="theme-preview__page" style="width:${bar}%">
+        <span class="theme-preview__head"></span>
+        <span class="theme-preview__row"><span></span><span></span><span></span></span>
+        <span class="theme-preview__row"><span></span><span></span><span></span></span>
+      </span>
+    </span>
+  </span>`;
+
+const BLOCKS = [
+  {
+    id: 'layout',
+    icon: 'layout-template',
+    title: 'הגדרות פריסה',
+    desc: 'רוחב התוכן המרבי באתר — חל על הכותרת, כל העמודים והפוטר.',
+    render: () => `
+      <fieldset class="space-y-2">
+        <legend class="sr-only">רוחב תוכן מרבי</legend>
+        ${LAYOUTS.map((l) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-container" value="${l.id}" class="sr-only" data-theme="container" ${layoutId() === l.id ? 'checked' : ''}>
+            ${preview(l.bar)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${l.label}</span>
+              <span class="block text-sm text-ink-2">${l.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}ההבדל נראה במסכים רחבים מהרוחב שנבחר. במסך צר יותר התוכן תמיד ממלא את המסך.</p>`,
+  },
+];
+
+let lastFocus = null;
+let timer;
+
+export function initThemeOptions() {
+  const root = qs('#theme-root');
+  root.innerHTML = `
+    <button type="button" class="theme-gear" data-theme-open aria-label="הגדרות תבנית" aria-expanded="false" aria-controls="theme-panel">${ic('settings', 'size-6')}</button>
+    <div id="theme-panel" class="theme-panel hidden" aria-hidden="true">
+      <div class="theme-panel__backdrop" data-theme-close></div>
+      <aside class="theme-panel__sheet" role="dialog" aria-modal="true" aria-labelledby="theme-title">
+        <header class="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
+          <div>
+            <p id="theme-title" class="flex items-center gap-2 text-lg font-black">${ic('settings', 'size-5')}הגדרות תבנית</p>
+            <p class="mt-0.5 text-sm text-ink-2">Theme Options · שינויים נשמרים בדפדפן הזה</p>
+          </div>
+          <button type="button" class="icon-btn" data-theme-close aria-label="סגירה">${ic('x')}</button>
+        </header>
+        <div class="flex-1 space-y-3 overflow-y-auto px-5 py-4" data-theme-body></div>
+        <footer class="border-t border-line px-5 py-3">
+          <button type="button" class="btn-navy inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm" data-theme-reset>${ic('rotate-ccw', 'size-4')}איפוס להגדרות ברירת המחדל</button>
+        </footer>
+      </aside>
+    </div>`;
+  renderBlocks();
+
+  root.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-theme-open]')) openPanel(true);
+    else if (ev.target.closest('[data-theme-close]')) openPanel(false);
+    else if (ev.target.closest('[data-theme-reset]')) {
+      set((s) => { Object.assign(s.config, THEME_DEFAULTS); }, 'config');
+      renderBlocks(); toast('הגדרות התבנית אופסו');
+    }
+  });
+  root.addEventListener('change', (ev) => {
+    const key = ev.target.dataset.theme;
+    if (!key) return;
+    set((s) => { s.config[key] = ev.target.value; }, 'config');
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !qs('#theme-panel').classList.contains('hidden')) openPanel(false);
+  });
+  refreshIcons(root);
+}
+
+function renderBlocks() {
+  const body = qs('[data-theme-body]');
+  body.innerHTML = BLOCKS.map((b, i) => `
+    <details class="theme-block" ${i === 0 ? 'open' : ''} data-block="${b.id}">
+      <summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
+        <span class="grid size-9 shrink-0 place-items-center rounded-md bg-sunken text-primary">${ic(b.icon, 'size-5')}</span>
+        <span class="min-w-0 flex-1"><span class="block font-bold">${b.title}</span><span class="block text-xs text-ink-2">${b.desc}</span></span>
+        <span class="theme-block__chev">${ic('chevron-down', 'size-4')}</span>
+      </summary>
+      <div class="border-t border-line px-4 py-4">${b.render()}</div>
+    </details>`).join('');
+  refreshIcons(body);
+}
+
+/* Open slides the sheet in from the left edge; close slides it back out. */
+function openPanel(open) {
+  const panel = qs('#theme-panel');
+  const gear = qs('[data-theme-open]');
+  clearTimeout(timer);
+  panel.setAttribute('aria-hidden', String(!open));
+  gear.setAttribute('aria-expanded', String(open));
+  if (open) {
+    lastFocus = document.activeElement;
+    renderBlocks();
+    panel.classList.remove('hidden');
+    requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-open')));
+    qs('.theme-panel__sheet [data-theme-close]').focus();
+  } else {
+    panel.classList.remove('is-open');
+    timer = setTimeout(() => panel.classList.add('hidden'), 300);
+    (lastFocus || gear).focus?.();
+  }
+}

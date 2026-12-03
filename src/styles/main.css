@@ -65,11 +65,13 @@
   --brand-gradient: linear-gradient(to left, #22285e, #8a4d77 32%, #ef917b 66%, #fbbc2c);
   --brand-gradient-btn: linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f);
   /* Container widths */
+  --container-1600: 1600px;
+  --container-1440: 1440px;
   --container-wide: 1520px;
   --container-standard: 1280px;
   --container-narrow: 960px;
   --container-full: 100%;   /* default: fluid, no max-width above 1024px */
-  --container: var(--container-full); /* switchable from the review toolbar */
+  --container: var(--container-full); /* switchable from Theme Options (gear) */
   --gutter: 1rem;
   /* Grid gaps */
   --gap-grid: 1rem;
@@ -216,3 +218,53 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 #drawer.is-open .drawer-panel { transform: translateX(0); }
 #drawer.is-open .drawer-backdrop { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #drawer .drawer-panel, #drawer .drawer-backdrop { transition: none; } }
+
+/* ---------- Theme options (floating gear + side panel) ---------- */
+.theme-gear {
+  position: fixed; inset-inline-end: 0; top: 50%; z-index: 60; transform: translateY(-50%);
+  display: grid; place-items: center; width: 3rem; height: 3rem;
+  border-start-start-radius: .75rem; border-end-start-radius: .75rem;
+  background: var(--color-primary); color: #fff; box-shadow: 0 6px 20px rgb(24 40 95 / .28);
+  transition: width .2s ease, background-color .2s ease;
+}
+.theme-gear:hover, .theme-gear:focus-visible { width: 3.5rem; background: var(--color-primary-hover); }
+.theme-gear svg { animation: theme-spin 6s linear infinite; }
+.theme-gear:hover svg { animation-duration: 1.6s; }
+@keyframes theme-spin { to { transform: rotate(360deg); } }
+@media (max-width: 767px) { .theme-gear { width: 2.5rem; height: 2.5rem; top: auto; bottom: 6rem; transform: none; } .theme-gear svg { width: 1.25rem; height: 1.25rem; } }
+
+.theme-panel { position: fixed; inset: 0; z-index: 70; }
+.theme-panel__backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / .4); opacity: 0; transition: opacity .3s ease; }
+.theme-panel__sheet {
+  position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; flex-direction: column;
+  width: min(92vw, 380px); background: var(--color-surface); box-shadow: var(--shadow-pop);
+  transform: translateX(-100%); transition: transform .3s cubic-bezier(.22,.8,.3,1);
+}
+.theme-panel.is-open .theme-panel__backdrop { opacity: 1; }
+.theme-panel.is-open .theme-panel__sheet { transform: translateX(0); }
+
+.theme-block { border: 1px solid var(--color-line); border-radius: .75rem; background: var(--color-surface); overflow: hidden; }
+.theme-block[open] { box-shadow: 0 1px 0 var(--color-line); }
+.theme-block summary::-webkit-details-marker { display: none; }
+.theme-block__chev { transition: transform .2s ease; color: var(--color-ink-3); }
+.theme-block[open] .theme-block__chev { transform: rotate(180deg); }
+
+.theme-option {
+  display: flex; align-items: center; gap: .75rem; padding: .625rem .75rem; cursor: pointer;
+  border: 1.5px solid var(--color-line); border-radius: .625rem; transition: border-color .15s, background-color .15s;
+}
+.theme-option:hover { border-color: var(--color-line-strong); }
+.theme-option:has(input:checked) { border-color: var(--color-primary); background: var(--color-sunken); }
+.theme-option:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.theme-option__check { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; border: 1.5px solid var(--color-line-strong); color: transparent; }
+.theme-option:has(input:checked) .theme-option__check { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+.theme-preview__screen { display: flex; justify-content: center; width: 4.5rem; height: 3rem; padding: .25rem; border-radius: .375rem; background: #e7e9f2; }
+.theme-preview__page { display: flex; flex-direction: column; gap: 3px; padding: 3px; border-radius: 3px; background: #fff; }
+.theme-preview__head { height: 4px; border-radius: 2px; background: var(--color-primary); }
+.theme-preview__row { display: flex; gap: 3px; flex: 1; }
+.theme-preview__row span { flex: 1; border-radius: 2px; background: #c9cde0; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-gear svg { animation: none; }
+  .theme-panel__sheet, .theme-panel__backdrop { transition: none; }
+}
