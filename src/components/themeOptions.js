@@ -4,17 +4,17 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: 'full', slots: 'both', nav: 'default', corners: 'rounded', radius: 'lg', headings: 'start' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
-  { id: 'full', label: 'רוחב מלא', note: 'ברירת מחדל · fullwidth page', css: 'var(--container-full)', bar: 100 },
-  { id: '1600', label: '1600px', note: 'תוכן ממורכז עד 1600 פיקסל', css: 'var(--container-1600)', bar: 84 },
+  { id: 'full', label: 'רוחב מלא', note: 'fullwidth page · התוכן ממלא את המסך', css: 'var(--container-full)', bar: 100 },
+  { id: '1600', label: '1600px', note: 'ברירת מחדל · תוכן ממורכז עד 1600 פיקסל', css: 'var(--container-1600)', bar: 84 },
   { id: '1440', label: '1440px', note: 'תוכן ממורכז עד 1440 פיקסל', css: 'var(--container-1440)', bar: 72 },
 ];
 /* Older saved values from the review toolbar (wide/standard) fall back to the nearest option. */
 const LEGACY = { wide: '1600', standard: '1440' };
-export const layoutId = () => { const v = get().config.container; return LAYOUTS.some((l) => l.id === v) ? v : LEGACY[v] || 'full'; };
+export const layoutId = () => { const v = get().config.container; return LAYOUTS.some((l) => l.id === v) ? v : LEGACY[v] || '1600'; };
 export const containerCss = () => LAYOUTS.find((l) => l.id === layoutId()).css;
 
 /* Page structures offered in the layout block. Stored in config.slots (shared with the review toolbar). */
@@ -45,8 +45,8 @@ export const CORNERS = [
 ];
 /* Border-radius scale (design block). 'lg' is the original scale; md/sm shrink every --radius-* token. */
 export const RADII = [
-  { id: 'lg', label: 'גדול', note: 'ברירת מחדל · כרטיסים 16px', px: 7 },
-  { id: 'md', label: 'בינוני', note: 'כרטיסים 10px · שדות 8px', px: 4 },
+  { id: 'lg', label: 'גדול', note: 'כרטיסים 16px · שדות 12px', px: 7 },
+  { id: 'md', label: 'בינוני', note: 'ברירת מחדל · כרטיסים 10px · שדות 8px', px: 4 },
   { id: 'sm', label: 'קטן', note: 'כרטיסים 6px · שדות 4px', px: 2 },
 ];
 /* Carousel heading alignment (design block). */
@@ -60,7 +60,7 @@ const headingPreview = (id) => `
     <span class="theme-preview__heading" style="justify-content:${id === 'center' ? 'center' : 'flex-start'}"><span></span></span>
     <span class="theme-preview__cols" style="flex:0 0 16px"><span class="theme-preview__main" style="grid-template-columns:repeat(3,1fr)"><span></span><span></span><span></span></span></span>
   </span></span>`;
-export const radiusMode = () => (RADII.some((r) => r.id === get().config.radius) ? get().config.radius : 'lg');
+export const radiusMode = () => (RADII.some((r) => r.id === get().config.radius) ? get().config.radius : 'md');
 export const cornerMode = () => (get().config.corners === 'square' ? 'square' : 'rounded');
 const cornerPreview = (id) => `
   <span class="theme-preview" aria-hidden="true">
@@ -72,8 +72,8 @@ const cornerPreview = (id) => `
 
 /* Home hero slider modes. */
 export const SLIDERS = [
-  { id: 'default', label: 'ברירת מחדל', note: 'הסליידר בתוך עמודת התוכן, עם פינות ומרווחים' },
-  { id: 'full', label: 'V2 · Full width slider', note: 'מלא מקצה לקצה, ללא ריווחים, מתחת לכותרת' },
+  { id: 'default', label: 'קלאסי', note: 'הסליידר בתוך עמודת התוכן, עם פינות ומרווחים' },
+  { id: 'full', label: 'Full width slider', note: 'ברירת מחדל · מלא מקצה לקצה, ללא ריווחים, מתחת לכותרת' },
 ];
 const sliderPreview = (id) => `
   <span class="theme-preview" aria-hidden="true">
@@ -86,9 +86,9 @@ const sliderPreview = (id) => `
 
 /* Navigation modes. */
 export const NAVS = [
-  { id: 'default', label: 'ברירת מחדל', note: 'כל הקישורים בתפריט הצד' },
+  { id: 'default', label: 'קלאסי', note: 'כל הקישורים בתפריט הצד' },
   { id: 'v2', label: 'V2 · חלוקה בין אישי לכללי', note: 'אייקון משתמש ליד החיפוש עם תפריט אישי. בתפריט הצד נשארים הקישורים הכלליים' },
-  { id: 'v3', label: 'V3 · ניווט עליון', note: 'בלי המבורגר. ליד הלוגו: דף הבית, קטגוריות, צור קשר. התפריט האישי באייקון המשתמש' },
+  { id: 'v3', label: 'V3 · ניווט עליון', note: 'ברירת מחדל · בלי המבורגר. ליד הלוגו: דף הבית, קטגוריות, צור קשר. התפריט האישי באייקון המשתמש' },
 ];
 const navPreview = (id) => `
   <span class="theme-preview" aria-hidden="true">

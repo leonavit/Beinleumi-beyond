@@ -18,12 +18,13 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'both',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
-    container: 'full',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
-    slider: 'default',      // default | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
-    nav: 'default',
+    container: '1600',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
+    slider: 'full',      // default | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
+    nav: 'v3',
     corners: 'rounded',
-    radius: 'lg',
+    radius: 'md',
     headings: 'start',      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
+    themeVer: 2,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -37,6 +38,11 @@ function load() {
     if (!raw) return defaults();
     const d = defaults();
     const s = JSON.parse(raw);
+    // Theme defaults v2 (03.12.2026): full-width slider, 1600px, nav V3, medium radius.
+    // Saved settings from before this change are moved to the new defaults once.
+    if (s.config && (s.config.themeVer || 1) < 2) {
+      Object.assign(s.config, { slider: 'full', container: '1600', nav: 'v3', radius: 'md', themeVer: 2 });
+    }
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
