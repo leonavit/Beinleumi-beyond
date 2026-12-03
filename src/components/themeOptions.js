@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { container: 'full', slots: 'both' };
+export const THEME_DEFAULTS = { container: 'full', slots: 'both', nav: 'default' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -35,6 +35,23 @@ const structurePreview = (id) => `
         <span class="theme-preview__main"><span></span><span></span><span></span><span></span></span>
         ${id === 'both' ? '<span class="theme-preview__side"></span>' : ''}
       </span>
+    </span>
+  </span>`;
+
+/* Navigation modes. */
+export const NAVS = [
+  { id: 'default', label: 'ברירת מחדל', note: 'כל הקישורים בתפריט הצד' },
+  { id: 'v2', label: 'V2 · חלוקה בין אישי לכללי', note: 'אייקון משתמש ליד החיפוש עם תפריט אישי. בתפריט הצד נשארים הקישורים הכלליים' },
+];
+const navPreview = (id) => `
+  <span class="theme-preview" aria-hidden="true">
+    <span class="theme-preview__screen theme-preview__screen--col">
+      <span class="theme-preview__topbar"><span class="theme-preview__logo"></span><span class="flex-1"></span>${id === 'v2' ? '<span class="theme-preview__user"></span>' : ''}</span>
+      <span class="theme-preview__cols">
+        <span class="theme-preview__side theme-preview__side--list"><span></span><span></span>${id === 'v2' ? '' : '<span></span><span></span><span></span>'}</span>
+        <span class="theme-preview__main"><span></span><span></span></span>
+      </span>
+      ${id === 'v2' ? '<span class="theme-preview__dropdown"><span></span><span></span><span></span></span>' : ''}
     </span>
   </span>`;
 
@@ -94,6 +111,29 @@ const BLOCKS = [
           </label>`).join('')}
       </fieldset>
       ${cur ? '' : `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}בכלי הסקירה נבחר מבנה חלקי (בר צד אחד).</p>`}`;
+    },
+  },
+  {
+    id: 'navigation',
+    icon: 'menu',
+    title: 'הגדרות ניווט',
+    desc: 'איך מתחלקים הקישורים בין התפריט האישי לתפריט הכללי.',
+    render: () => {
+      const cur = get().config.nav === 'v2' ? 'v2' : 'default';
+      return `
+      <fieldset class="space-y-2">
+        <legend class="sr-only">מבנה הניווט</legend>
+        ${NAVS.map((n) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-nav" value="${n.id}" class="sr-only" data-theme="nav" ${cur === n.id ? 'checked' : ''}>
+            ${navPreview(n.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${n.label}</span>
+              <span class="block text-sm text-ink-2">${n.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>`;
     },
   },
 ];

@@ -180,9 +180,10 @@ function boot() {
   watchHeader();
   document.addEventListener('click', onAction);
   window.addEventListener('hashchange', () => render());
+  let nav = get().config.nav;
   subscribe((type) => {
     if (type === 'config' || type === 'reset') { applyContainer(); render({ keepScroll: true }); }
-    if (type === 'reset') { renderHeader(); watchHeader(); }
+    if (type === 'reset' || get().config.nav !== nav) { nav = get().config.nav; renderHeader(); watchHeader(); }
     syncHeader(parseHash().path);
   });
   initReview();

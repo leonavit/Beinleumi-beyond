@@ -25,11 +25,45 @@ export const MENU = [
   ['#/contact', 'headset', 'צור קשר'],
 ];
 
+/* Navigation V2 (Theme Options → הגדרות ניווט): personal links move to the user menu in the header;
+   the side menus keep only the general links. */
+const PERSONAL = ['#/wallet', '#/orders', '#/messages', '#/profile'];
+const navV2 = () => get().config.nav === 'v2';
+const sideMenu = () => (navV2() ? MENU.filter(([h]) => !PERSONAL.includes(h)) : MENU);
+const logoutBtn = (cls) => `<button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken ${cls}" data-action="sim" data-what="התנתקות">${ic('log-out', 'size-5')}להתנתק</button>`;
+
 const menuList = (linkAttr = '') => `
   <ul class="space-y-0.5">
-    ${MENU.map(([h, i, l]) => `<li><a href="${h}" ${linkAttr} data-nav="${h.slice(1)}" class="focus-ring flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${h === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
-    <li><button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken" data-action="sim" data-what="התנתקות">${ic('log-out', 'size-5')}להתנתק</button></li>
+    ${sideMenu().map(([h, i, l]) => `<li><a href="${h}" ${linkAttr} data-nav="${h.slice(1)}" class="focus-ring flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${h === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
+    ${navV2() ? '' : `<li>${logoutBtn('')}</li>`}
   </ul>`;
+
+/* Header user menu (navigation V2) — a small account dropdown, as on e-commerce sites. */
+const userMenu = () => {
+  const items = MENU.filter(([h]) => PERSONAL.includes(h));
+  return `
+  <div class="relative" data-user-menu>
+    <button type="button" class="icon-btn" aria-label="החשבון שלי" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-user-toggle>${ic('circle-user-round')}</button>
+    <div id="user-menu" class="user-menu hidden" role="menu" aria-label="החשבון שלי">
+      <div class="flex items-center gap-3 border-b border-line px-4 py-3">
+        <span class="grid size-10 place-items-center rounded-full bg-sunken font-bold text-primary">${e(user.firstName.slice(0, 1))}</span>
+        <span class="min-w-0"><span class="block font-bold">שלום, ${e(user.firstName)}</span><span class="block text-xs text-ink-3">החשבון שלי</span></span>
+      </div>
+      <ul class="p-2">
+        ${items.map(([href, i, l]) => `<li><a role="menuitem" href="${href}" data-nav="${href.slice(1)}" data-user-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${href === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
+      </ul>
+      <div class="border-t border-line p-2">${logoutBtn('').replace('<button', '<button role="menuitem" data-user-link')}</div>
+    </div>
+  </div>`;
+};
+
+function openUserMenu(open) {
+  const m = qs('#user-menu'); const t = qs('[data-user-toggle]');
+  if (!m) return;
+  m.classList.toggle('hidden', !open);
+  t.setAttribute('aria-expanded', String(open));
+  if (open) qs('[role="menuitem"]', m)?.focus();
+}
 
 const helpCard = () => `
   <div class="overflow-hidden rounded-lg bg-surface-2 p-5 text-center ring-1 ring-line"><div class="brand-line -mx-5 -mt-5 mb-4"></div>
@@ -85,6 +119,7 @@ export function renderHeader() {
       </form>
       <div class="ms-auto flex items-center md:ms-0">
         <a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>
+        ${navV2() ? userMenu() : ''}
         <a href="#/messages" class="icon-btn" aria-label="ההודעות שלי">${ic('bell')}<span id="badge-notif" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${unread ? '' : 'hidden'}">${unread}</span></a>
         <a href="#/cart" class="icon-btn" aria-label="עגלת קניות">${ic('shopping-cart')}<span id="badge-cart" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${cartCount() ? '' : 'hidden'}">${cartCount()}</span></a>
       </div>
@@ -115,6 +150,15 @@ function openDrawer(open) {
 
 function bindHeader() {
   qs('[data-drawer-open]').addEventListener('click', () => openDrawer(true));
+  const um = qs('[data-user-menu]');
+  if (um) {
+    um.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-user-toggle]')) openUserMenu(qs('#user-menu').classList.contains('hidden'));
+      else if (ev.target.closest('[data-user-link]')) openUserMenu(false);
+    });
+    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-user-menu]')) openUserMenu(false); });
+    um.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { openUserMenu(false); qs('[data-user-toggle]').focus(); } });
+  }
   qs('#drawer').addEventListener('click', (ev) => {
     if (ev.target.closest('[data-drawer-close]') || ev.target.closest('[data-drawer-link]')) openDrawer(false);
   });
