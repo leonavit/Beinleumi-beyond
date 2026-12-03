@@ -353,3 +353,7 @@ html[data-headings="center"] .section-heading--carousel .section-heading__action
 }
 .theme-preview__heading { display: flex; height: 6px; margin-bottom: 3px; }
 .theme-preview__heading span { width: 24px; border-radius: 2px; background: var(--color-primary); }
+
+/* Home page section headings (categories, carousels, mall): 32px on desktop, 26px on mobile. */
+[data-module] > .section-heading .h2, [data-module] .section-heading .h2 { font-size: 26px; line-height: 1.2; }
+@media (min-width: 768px) { [data-module] .section-heading .h2 { font-size: 32px; } }

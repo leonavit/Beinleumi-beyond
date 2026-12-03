@@ -246,6 +246,7 @@ const BLOCKS = [
       </fieldset>
       ${cornerMode() === 'square' ? `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כשנבחר "ללא פינות מעוגלות" הרדיוס לא חל.</p>` : ''}
       <p class="mb-2 mt-5 text-sm font-bold">יישור כותרות קרוסלות</p>
+      <p class="-mt-1 mb-2 text-xs text-ink-3">כולל "קטגוריות BEYOND" בדף הבית</p>
       <fieldset class="space-y-2">
         <legend class="sr-only">יישור כותרות קרוסלות</legend>
         ${HEADINGS.map((o) => `
