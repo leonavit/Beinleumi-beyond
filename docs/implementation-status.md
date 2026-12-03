@@ -253,3 +253,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - גדול: הסקאלה הקיימת (sm 8 / md 12 / lg 16 / xl 22). בינוני: 5 / 8 / 10 / 14. קטן: 3 / 4 / 6 / 8.
 - ההגדרה מוחלת דרך `html[data-radius]`, שמעדכן את כל הטוקנים `--radius-*`. "ללא פינות מעוגלות" גובר עליה.
 - הבחירה נשמרת ב-config.radius.
+
+## v6.28 — צל ההובר בקרוסלות
+- הצל וההרמה של כרטיס במעבר עכבר נחתכו למעלה ולמטה, כי לאזור הקרוסלה היה overflow:hidden. התיקון: הקרוסלות של המוצרים חותכות עכשיו רק לרוחב (`.embla--lift { overflow-x: clip; overflow-y: visible }`), כך שהצל מוצג במלואו. הסליידר הראשי לא שונה.

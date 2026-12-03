@@ -23,7 +23,7 @@ export const productGrid = (items, cols = 'grid-cols-2 md:grid-cols-3 lg:grid-co
   `<div class="grid ${cols} grid-gap">${items.map((p) => productCard(p)).join('')}</div>`;
 
 export const productCarousel = (items) => `
-  <div class="embla -m-1 p-1">
+  <div class="embla embla--lift -m-1 p-1">
     <div class="embla__container -ms-[var(--gap-grid)]">
       ${items.map((p) => `<div class="embla__slide ps-[var(--gap-grid)] ${items.every((x) => x.kind === 'collection')
         ? 'w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/5 2xl:w-1/6'

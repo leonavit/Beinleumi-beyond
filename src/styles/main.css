@@ -337,3 +337,6 @@ html[data-corners="square"] .rounded { border-radius: 0; }
 .hero-full [data-embla-prev] { inset-inline-start: 1.25rem; }
 .hero-full [data-embla-next] { inset-inline-end: 1.25rem; }
 .theme-preview__hero { height: 12px; border-radius: 2px; background: linear-gradient(90deg, #f6c66b, #e9a07f); }
+
+/* Product carousels: clip only horizontally so the card hover lift + shadow is not cut off above and below. */
+.embla.embla--lift { overflow: visible; overflow-x: clip; }
