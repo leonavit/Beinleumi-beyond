@@ -19,7 +19,8 @@ const defaults = () => ({
     slots: 'both',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
     container: 'full',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
-    nav: 'default',         // default | v2 (personal links in a header user menu) — Theme Options
+    nav: 'default',
+    corners: 'rounded',     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
     uiState: 'normal',      // normal | loading | empty | error
   },
 });

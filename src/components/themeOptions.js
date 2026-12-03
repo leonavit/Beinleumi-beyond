@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { container: 'full', slots: 'both', nav: 'default' };
+export const THEME_DEFAULTS = { container: 'full', slots: 'both', nav: 'default', corners: 'rounded' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -35,6 +35,20 @@ const structurePreview = (id) => `
         <span class="theme-preview__main"><span></span><span></span><span></span><span></span></span>
         ${id === 'both' ? '<span class="theme-preview__side"></span>' : ''}
       </span>
+    </span>
+  </span>`;
+
+/* Block corner styles (design block). V2 sets every --radius-* token to 0; pills (rounded-full) keep their shape. */
+export const CORNERS = [
+  { id: 'rounded', label: 'ברירת מחדל', note: 'פינות מעוגלות לכרטיסים, באנרים ושדות' },
+  { id: 'square', label: 'V2 · ללא פינות מעוגלות', note: 'כרטיסים, באנרים, תמונות ושדות בפינות ישרות' },
+];
+export const cornerMode = () => (get().config.corners === 'square' ? 'square' : 'rounded');
+const cornerPreview = (id) => `
+  <span class="theme-preview" aria-hidden="true">
+    <span class="theme-preview__screen theme-preview__cards">
+      <span class="theme-preview__card" style="border-radius:${id === 'square' ? 0 : 5}px"><span style="border-radius:${id === 'square' ? 0 : 3}px"></span></span>
+      <span class="theme-preview__card" style="border-radius:${id === 'square' ? 0 : 5}px"><span style="border-radius:${id === 'square' ? 0 : 3}px"></span></span>
     </span>
   </span>`;
 
@@ -135,6 +149,28 @@ const BLOCKS = [
           </label>`).join('')}
       </fieldset>`;
     },
+  },
+  {
+    id: 'design',
+    icon: 'palette',
+    title: 'הגדרות עיצוב',
+    desc: 'מראה הרכיבים באתר.',
+    render: () => `
+      <p class="mb-2 text-sm font-bold">הגדרת בלוקים</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">פינות הבלוקים</legend>
+        ${CORNERS.map((c) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-corners" value="${c.id}" class="sr-only" data-theme="corners" ${cornerMode() === c.id ? 'checked' : ''}>
+            ${cornerPreview(c.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${c.label}</span>
+              <span class="block text-sm text-ink-2">${c.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כפתורים, תגיות ועיגולים נשארים בצורתם.</p>`,
   },
 ];
 

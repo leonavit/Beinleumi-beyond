@@ -284,7 +284,7 @@ html[data-layout="v2"] #site-header [data-drawer-open] { display: inline-flex; }
 /* Header user menu (Theme Options → הגדרות ניווט → V2) */
 .user-menu {
   position: absolute; inset-inline-end: 0; top: calc(100% + .5rem); z-index: 60; width: 15rem;
-  border: 1px solid var(--color-line); border-radius: .75rem; background: var(--color-surface); box-shadow: var(--shadow-pop);
+  border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-pop);
   color: var(--color-ink);
 }
 .user-menu::before { content: ""; position: absolute; top: -6px; inset-inline-end: 1rem; width: 10px; height: 10px; rotate: 45deg;
@@ -296,3 +296,12 @@ html[data-layout="v2"] #site-header [data-drawer-open] { display: inline-flex; }
 .theme-preview__dropdown { position: absolute; top: 9px; left: 4px; display: flex; flex-direction: column; gap: 2px; width: 18px; padding: 2px;
   border-radius: 2px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
 .theme-preview__dropdown span { height: 2px; border-radius: 1px; background: var(--color-primary); }
+
+/* Design V2 (Theme Options → הגדרות עיצוב → הגדרת בלוקים): square corners. Pills (rounded-full) are untouched. */
+html[data-corners="square"] {
+  --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px; --radius-2xl: 0px; --radius-3xl: 0px; --radius: 0px;
+}
+html[data-corners="square"] .rounded { border-radius: 0; }
+.theme-preview__cards { gap: 4px; align-items: center; }
+.theme-preview__card { display: flex; flex-direction: column; justify-content: flex-start; width: 26px; height: 32px; padding: 2px; background: #fff; border: 1px solid #c9cde0; }
+.theme-preview__card span { height: 14px; background: #c9cde0; }
