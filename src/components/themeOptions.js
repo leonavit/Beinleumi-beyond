@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -54,6 +54,15 @@ export const HEADINGS = [
   { id: 'start', label: 'ימין', note: 'ברירת מחדל · כותרת מימין, קישור וחיצים משמאל' },
   { id: 'center', label: 'מרכז', note: 'כותרת במרכז, קישור וחיצים משמאל (במובייל מתחת)' },
 ];
+/* Home category icons (design block): static brand drawings, or Lottie animations that play on hover. */
+export const CAT_ICONS = [
+  { id: 'static', label: 'סטטיים', note: 'ברירת מחדל · אייקוני קו בגרדיאנט המותג' },
+  { id: 'lottie', label: 'מונפשים', note: 'אנימציית Lottie במעבר עכבר או בפוקוס מקלדת' },
+];
+const catIconPreview = (id) => `
+  <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;place-items:center">
+    ${ic(id === 'lottie' ? 'sparkles' : 'shapes', 'size-6 text-ink-2')}
+  </span></span>`;
 /* Carousel card style (design block): same component as the category grid, compact or full variant. */
 export const CARDS = [
   { id: 'compact', label: 'קומפקטי', note: 'ברירת מחדל · תמונה, כותרת, מחיר ו"לפרטים"' },
@@ -254,6 +263,21 @@ const BLOCKS = [
           </label>`).join('')}
       </fieldset>
       ${cornerMode() === 'square' ? `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כשנבחר "ללא פינות מעוגלות" הרדיוס לא חל.</p>` : ''}
+      <p class="mb-2 mt-5 text-sm font-bold">אייקוני קטגוריות</p>
+      <p class="-mt-1 mb-2 text-xs text-ink-3">"קטגוריות BEYOND" בדף הבית, מתחת לסליידר</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">אייקוני קטגוריות</legend>
+        ${CAT_ICONS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-caticons" value="${o.id}" class="sr-only" data-theme="catIcons" ${(get().config.catIcons === 'lottie' ? 'lottie' : 'static') === o.id ? 'checked' : ''}>
+            ${catIconPreview(o.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
       <p class="mb-2 mt-5 text-sm font-bold">סגנון כרטיס בקרוסלות</p>
       <p class="-mt-1 mb-2 text-xs text-ink-3">דף הבית ו"מוצרים נוספים". בעמודי קטגוריה הכרטיס תמיד מלא.</p>
       <fieldset class="space-y-2">

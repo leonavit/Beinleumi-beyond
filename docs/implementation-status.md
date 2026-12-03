@@ -294,3 +294,9 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - משותף לשתי התצורות: מבנה (article עם קישור על כל הכרטיס), ריווח p-4, מחיר בגודל 18px, שווי שוק מחוק עם תג אחוז, וטקסט אחיד לפריט בלי מחיר ("מימוש באתר בית העסק" או "הטבה ללא רכישה").
 - התצורות נבדלות בשני דברים בלבד. קומפקטי: "לפרטים" שקט וללא תיאור. מלא: שתי שורות תיאור וכפתור "לרכישה" או "לפרטים".
 - הגדרות עיצוב, "סגנון כרטיס בקרוסלות": קומפקטי (ברירת מחדל) או מלא, כמו בעמוד קטגוריה. נשמר ב-config.homeCard. בעמודי קטגוריה הכרטיס תמיד מלא.
+
+## v6.36 — Animated category icons (Lottie)
+- Theme Options → הגדרות עיצוב → **אייקוני קטגוריות**: סטטיים (default) / מונפשים. Stored in `config.catIcons` (`static | lottie`).
+- Animated mode applies to the 6 "קטגוריות BEYOND" tiles on the home page. The hover segment (`default:hover-…` marker) plays on mouse enter or keyboard focus, then returns to the resting frame. Respects `prefers-reduced-motion`.
+- `src/lib/lottieIcons.js` loads `lottie-web` (SVG player, ~65KB gzip) on demand, only when the option is on; the static icon is shown until the animation is ready and stays if loading fails.
+- Files: `public/lottie/cat-*.json` — Lordicon "wired-gradient", recoloured to Beyond gold `#fbbc2c` → navy `#18285f`. Mapping: food=fastfood, mall=shopping-bag-online, shows=spotlight, leisure=bicycle, picks=badge-ribbon-star, finance=sport-car. Not used: food-tray, food-take-away, shopping-bag.

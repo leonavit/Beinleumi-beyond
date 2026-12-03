@@ -81,3 +81,6 @@ Jewelry (hoop earrings): product photos from jewelryshopping.com, for illustrati
 Wine boxes: Teperberg magnum product photos from areleskosherwine.com (illustration); barrels — Penningtron (CC BY 2.0); wine & chocolate — Dani and Rob (CC BY 2.0).
 
 All remaining catalogue items (158): stock photos from Unsplash (Unsplash License), for illustration only. Source URL stored per item in products.json (imgSource).
+
+## Animated category icons (Lottie)
+Lordicon — "wired-gradient" set (fastfood, shopping-bag-online, spotlight, bicycle, badge-ribbon-star, sport-car), supplied by the client, recoloured to the Beyond palette. Lordicon's free licence requires attribution (or a paid licence) for production use — https://lordicon.com/licenses

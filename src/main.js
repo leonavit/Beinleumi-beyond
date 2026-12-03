@@ -2,6 +2,7 @@ import './styles/main.css';
 import { get, set, subscribe } from './lib/state.js';
 import { byId, budgets, orders, optionById } from './lib/data.js';
 import { e, ic, money, qs, qsa } from './lib/utils.js';
+import { initLottieIcons } from './lib/lottieIcons.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
 import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
@@ -70,6 +71,7 @@ function render({ keepScroll = false } = {}) {
   refreshIcons(main);
   initCarousels(main);
   attachSkeletons(main);
+  initLottieIcons(main);
   out.after?.();
   syncHeader(path);
   closePopovers();

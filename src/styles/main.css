@@ -184,6 +184,9 @@ h3:has([aria-expanded="true"]) + .acc-panel, [aria-expanded="true"] + .acc-panel
 
 /* Line icons in the brand language: gradient stroke */
 .icon-grad svg:not([stroke^="url"]) { stroke: url(#brand-stroke-24); }
+/* Animated category icons (Lottie) — Theme Options → אייקוני קטגוריות → מונפשים */
+.lottie-icon > svg { width: 100% !important; height: 100% !important; }
+.lottie-icon[data-lottie-ready] { transform: scale(1.08); }
 
 /* Catalogue images — skeleton base (static). The shimmer and the fade-in are animated with GSAP (lib/skeleton.js). */
 .img-frame { position: relative; overflow: hidden; background: #fff; }

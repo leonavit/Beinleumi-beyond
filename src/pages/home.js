@@ -46,7 +46,7 @@ export function homePage() {
       <section class="section-gap" aria-labelledby="sec-cats" data-module="categories">
         ${sectionHeading({ title: 'קטגוריות BEYOND', id: 'sec-cats', cls: 'section-heading--carousel' })}
         <div class="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6">
-          ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name })).join('')}
+          ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie' })).join('')}
         </div>
       </section>`,
     m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: hanukkah })}</div>`,

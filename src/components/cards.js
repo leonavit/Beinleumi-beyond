@@ -3,6 +3,7 @@ import { e, ic, money } from '../lib/utils.js';
 import { fromPrice, perfDate } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { brandIcon } from './brandIcons.js';
+import { LOTTIE_ICONS } from '../lib/lottieIcons.js';
 
 export const placeholder = (label, { icon = 'image', cls = 'aspect-[4/3]', iconCls = 'size-8' } = {}) => `
   <div class="ph ${cls}" role="img" aria-label="${e(label)} (תמונה להמחשה)">
@@ -116,8 +117,10 @@ export const productCard = (p) => itemCard(p, get().config.homeCard === 'full' ?
 export const listingCard = (p) => itemCard(p, 'full');
 
 /** Icon tile — categories and shortcuts. */
-export const iconTile = ({ href, icon, label }) => `
+export const iconTile = ({ href, icon, label, animated = false }) => `
   <a href="${href}" class="card card-hover focus-ring group flex h-full flex-col items-center justify-start gap-2 px-2 pb-3 pt-4 text-center sm:gap-3 sm:pt-5">
-    <span class="icon-grad grid size-[70px] shrink-0 place-items-center transition-transform duration-200 group-hover:-translate-y-0.5 sm:size-20">${icon.startsWith('cat-') ? brandIcon(icon, 'size-[70px]') : ic(icon, 'size-[50px] [stroke-width:1.1]')}</span>
+    ${animated && LOTTIE_ICONS.includes(icon)
+    ? `<span class="lottie-icon grid size-[70px] shrink-0 place-items-center sm:size-20" data-lottie="${icon}"><span class="icon-grad grid place-items-center">${brandIcon(icon, 'size-[70px]')}</span></span>`
+    : `<span class="icon-grad grid size-[70px] shrink-0 place-items-center transition-transform duration-200 group-hover:-translate-y-0.5 sm:size-20">${icon.startsWith('cat-') ? brandIcon(icon, 'size-[70px]') : ic(icon, 'size-[50px] [stroke-width:1.1]')}</span>`}
     <span class="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight">${e(label)}</span>
   </a>`;
