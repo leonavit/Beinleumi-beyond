@@ -78,7 +78,7 @@ export function initCarousels(root = document) {
   emblas = [];
   qsa('[data-embla]', root).forEach((el) => {
     const viewport = qs('.embla', el);
-    const api = EmblaCarousel(viewport, { direction: 'rtl', align: 'start', loop: el.dataset.loop === 'true', containScroll: 'trimSnaps', slidesToScroll: 'auto' });
+    const api = EmblaCarousel(viewport, { direction: 'rtl', align: 'start', loop: el.dataset.loop !== 'false' /* every carousel is infinite; opt out with data-loop="false" */, containScroll: 'trimSnaps', slidesToScroll: 'auto' });
     const prev = qs('[data-embla-prev]', el);
     const next = qs('[data-embla-next]', el);
     const dots = qs('[data-embla-dots]', el);

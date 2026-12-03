@@ -318,3 +318,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.40 — Home carousels: item cards only
 - Home carousels (מבצעי חנוכה, המומלצים שלנו, הצגות ומופעים, ספורט בילוי ופנאי, רכב ביטוח ופיננסיים) now use `productsOf()` instead of `inCategory()`, so collection tiles (which link to a category/collection page and render as a different, priceless card) no longer appear among item cards. Collections stay in the category pages.
 - Counts after the change: picks 7, leisure 5, finance 36, hanukkah 6.
+
+## v6.41 — Infinite carousels
+- Every Embla carousel now loops (`loop: true` by default in `initCarousels`; opt out per carousel with `data-loop="false"`). Prev/next arrows are always active and wrap around. When a carousel has too few slides to fill its viewport, Embla turns the loop off on its own (e.g. a short list that fits on screen).
