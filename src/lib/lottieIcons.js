@@ -33,13 +33,15 @@ export async function initLottieIcons(root = document) {
     el.replaceChildren();
     const anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: false, autoplay: false, animationData: data,
       rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true } });
+    // Lock the player to the hover segment once: frame 0 is the segment's first (resting) frame, so every
+    // play starts there and always returns there when it completes — the loop closes on the first frame.
     const [from, to] = hoverSegment(data);
-    anim.addEventListener('DOMLoaded', () => anim.goToAndStop(from, true));
+    anim.addEventListener('DOMLoaded', () => { anim.setSegment(from, to); anim.goToAndStop(0, true); });
     if (reduce) return;
     const host = el.closest('a, button') || el;
     let playing = false;
-    const play = () => { if (playing) return; playing = true; anim.playSegments([from, to], true); };
-    anim.addEventListener('complete', () => { playing = false; anim.goToAndStop(from, true); });
+    const play = () => { if (playing) return; playing = true; anim.goToAndPlay(0, true); };
+    anim.addEventListener('complete', () => { playing = false; anim.goToAndStop(0, true); });
     host.addEventListener('mouseenter', play);
     host.addEventListener('focus', play);
   }));
