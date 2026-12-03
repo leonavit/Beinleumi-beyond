@@ -36,7 +36,7 @@ export function footer() {
  * Hero: desktop (≥768px) — text over the image with prev/next arrows.
  * Mobile — image on top, title / text / CTA below it, no arrows (swipe + dots).
  */
-export const heroCarousel = (campaigns) => `
+export const heroCarousel = (campaigns, { full = false } = {}) => `
   <section class="relative max-md:overflow-hidden max-md:rounded-2xl max-md:bg-surface max-md:pb-3 max-md:shadow-card max-md:ring-1 max-md:ring-line" data-embla data-loop="true" aria-roledescription="carousel" aria-label="באנרים" data-module="hero">
     <div class="embla overflow-hidden md:rounded-2xl">
       <div class="embla__container">
@@ -48,9 +48,9 @@ export const heroCarousel = (campaigns) => `
           return `
           <div class="embla__slide w-full" role="group" aria-roledescription="slide" aria-label="${i + 1} מתוך ${campaigns.length}">
             <div class="relative aspect-[16/9] overflow-hidden bg-sunken md:aspect-[21/7] md:rounded-2xl">
-              ${c.img ? `<img src="${c.img}-1600.webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="(min-width: 1024px) 75vw, 100vw" alt="${e(c.imgAlt || '')}" class="absolute inset-0 size-full object-cover" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />` : ''}
+              ${c.img ? `<img src="${c.img}-1600.webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="${full ? '100vw' : '(min-width: 1024px) 75vw, 100vw'}" alt="${e(c.imgAlt || '')}" class="absolute inset-0 size-full object-cover" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />` : ''}
               <div class="absolute inset-0 hidden bg-gradient-to-l from-white via-white/85 via-35% to-transparent to-65% md:block" aria-hidden="true"></div>
-              <div class="relative z-[1] hidden h-full max-w-xl flex-col justify-center px-14 md:flex">${text('mt-4')}</div>
+              <div class="relative z-[1] hidden h-full flex-col justify-center md:flex ${full ? 'container-x' : 'max-w-xl px-14'}"><div class="${full ? 'max-w-xl ps-14' : ''}">${text('mt-4')}</div></div>
             </div>
             <div class="px-4 pt-4 md:hidden">${text('mt-3 w-full')}</div>
           </div>`;

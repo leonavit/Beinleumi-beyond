@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { container: 'full', slots: 'both', nav: 'default', corners: 'rounded' };
+export const THEME_DEFAULTS = { slider: 'default', container: 'full', slots: 'both', nav: 'default', corners: 'rounded' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -52,6 +52,20 @@ const cornerPreview = (id) => `
     </span>
   </span>`;
 
+/* Home hero slider modes. */
+export const SLIDERS = [
+  { id: 'default', label: 'ברירת מחדל', note: 'הסליידר בתוך עמודת התוכן, עם פינות ומרווחים' },
+  { id: 'full', label: 'V2 · Full width slider', note: 'מלא מקצה לקצה, ללא ריווחים, מתחת לכותרת' },
+];
+const sliderPreview = (id) => `
+  <span class="theme-preview" aria-hidden="true">
+    <span class="theme-preview__screen theme-preview__screen--col" style="padding:${id === 'full' ? '3px 0' : '3px'}">
+      <span class="theme-preview__topbar" style="${id === 'full' ? 'margin-inline:3px' : ''}"><span class="theme-preview__logo"></span></span>
+      <span class="theme-preview__hero" style="${id === 'full' ? 'border-radius:0' : 'margin-inline:6px'}"></span>
+      <span class="theme-preview__cols" style="${id === 'full' ? 'margin-inline:3px' : ''}"><span class="theme-preview__main"><span></span><span></span></span></span>
+    </span>
+  </span>`;
+
 /* Navigation modes. */
 export const NAVS = [
   { id: 'default', label: 'ברירת מחדל', note: 'כל הקישורים בתפריט הצד' },
@@ -83,6 +97,29 @@ const preview = (bar) => `
   </span>`;
 
 const BLOCKS = [
+  {
+    id: 'slider',
+    icon: 'gallery-horizontal',
+    title: 'הגדרות סליידר',
+    desc: 'הבאנר הראשי בדף הבית.',
+    render: () => {
+      const cur = get().config.slider === 'full' ? 'full' : 'default';
+      return `
+      <fieldset class="space-y-2">
+        <legend class="sr-only">תצוגת הסליידר</legend>
+        ${SLIDERS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-slider" value="${o.id}" class="sr-only" data-theme="slider" ${cur === o.id ? 'checked' : ''}>
+            ${sliderPreview(o.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>`;
+    },
+  },
   {
     id: 'layout',
     icon: 'layout-template',
@@ -221,8 +258,8 @@ export function initThemeOptions() {
 
 function renderBlocks() {
   const body = qs('[data-theme-body]');
-  body.innerHTML = BLOCKS.map((b, i) => `
-    <details class="theme-block" ${i === 0 ? 'open' : ''} data-block="${b.id}">
+  body.innerHTML = BLOCKS.map((b) => `
+    <details class="theme-block" data-block="${b.id}">
       <summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
         <span class="grid size-9 shrink-0 place-items-center rounded-md bg-sunken text-primary">${ic(b.icon, 'size-5')}</span>
         <span class="min-w-0 flex-1"><span class="block font-bold">${b.title}</span><span class="block text-xs text-ink-2">${b.desc}</span></span>

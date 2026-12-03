@@ -39,8 +39,9 @@ export function homePage() {
   const hanukkah = matching('חנוכה');
   const link = (slug) => `#/category/${slug}`;
 
+  const fullSlider = get().config.slider === 'full'; // Theme Options → הגדרות סליידר → V2
   const main = [
-    m.hero && heroCarousel(campaigns),
+    m.hero && !fullSlider && heroCarousel(campaigns),
     m.categories && `
       <section class="section-gap" aria-labelledby="sec-cats" data-module="categories">
         ${sectionHeading({ title: 'קטגוריות BEYOND', id: 'sec-cats' })}
@@ -61,5 +62,6 @@ export function homePage() {
     m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: inCategory('finance') }),
   ].filter(Boolean).join('');
 
-  return `<div class="flex gap-8"><div class="min-w-0 flex-1">${main}</div>${showLeft ? leftSlot(hanukkah) : ''}</div>`;
+  const html = `<div class="flex gap-8"><div class="min-w-0 flex-1">${main}</div>${showLeft ? leftSlot(hanukkah) : ''}</div>`;
+  return fullSlider && m.hero ? { html, top: `<div class="hero-full">${heroCarousel(campaigns, { full: true })}</div>` } : html;
 }

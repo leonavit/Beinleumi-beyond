@@ -65,7 +65,7 @@ function render({ keepScroll = false } = {}) {
   const showRight = slots === 'both' || slots === 'right';
   const main = qs('#main');
   const y = window.scrollY;
-  main.innerHTML = `<div class="container-x flex gap-8 py-6 md:py-8">${showRight ? personalSidebar() : ''}<div class="min-w-0 flex-1">${out.html}</div></div>`;
+  main.innerHTML = `${out.top || ''}<div class="container-x flex gap-8 py-6 md:py-8">${showRight ? personalSidebar() : ''}<div class="min-w-0 flex-1">${out.html}</div></div>`;
   document.title = `${title} · Beyond`;
   refreshIcons(main);
   initCarousels(main);

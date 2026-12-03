@@ -323,3 +323,13 @@ html[data-corners="square"] .rounded { border-radius: 0; }
 }
 .theme-preview__links { display: flex; gap: 2px; margin-inline-start: 3px; }
 .theme-preview__links span { width: 5px; height: 2px; border-radius: 1px; background: var(--color-primary); }
+
+/* Slider V2 (Theme Options → הגדרות סליידר): edge-to-edge hero directly under the header, no gaps or corners. */
+.hero-full [data-module="hero"] { border-radius: 0; box-shadow: none; --tw-ring-shadow: 0 0 #0000; }
+.hero-full .embla, .hero-full .embla__slide > div:first-child { border-radius: 0 !important; }
+.hero-full .embla__slide > div:first-child { aspect-ratio: 16 / 9; }
+@media (min-width: 768px) { .hero-full .embla__slide > div:first-child { aspect-ratio: auto; height: clamp(320px, 32vw, 560px); } }
+.hero-full [data-embla-dots] { margin-top: .75rem; }
+.hero-full [data-embla-prev] { inset-inline-start: 1.25rem; }
+.hero-full [data-embla-next] { inset-inline-end: 1.25rem; }
+.theme-preview__hero { height: 12px; border-radius: 2px; background: linear-gradient(90deg, #f6c66b, #e9a07f); }
