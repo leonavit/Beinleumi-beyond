@@ -56,16 +56,17 @@ const cornerPreview = (id) => `
 export const NAVS = [
   { id: 'default', label: 'ברירת מחדל', note: 'כל הקישורים בתפריט הצד' },
   { id: 'v2', label: 'V2 · חלוקה בין אישי לכללי', note: 'אייקון משתמש ליד החיפוש עם תפריט אישי. בתפריט הצד נשארים הקישורים הכלליים' },
+  { id: 'v3', label: 'V3 · ניווט עליון', note: 'בלי המבורגר. ליד הלוגו: דף הבית, קטגוריות, צור קשר. התפריט האישי באייקון המשתמש' },
 ];
 const navPreview = (id) => `
   <span class="theme-preview" aria-hidden="true">
     <span class="theme-preview__screen theme-preview__screen--col">
-      <span class="theme-preview__topbar"><span class="theme-preview__logo"></span><span class="flex-1"></span>${id === 'v2' ? '<span class="theme-preview__user"></span>' : ''}</span>
+      <span class="theme-preview__topbar"><span class="theme-preview__logo"></span>${id === 'v3' ? '<span class="theme-preview__links"><span></span><span></span><span></span></span>' : ''}<span class="flex-1"></span>${id !== 'default' ? '<span class="theme-preview__user"></span>' : ''}</span>
       <span class="theme-preview__cols">
-        <span class="theme-preview__side theme-preview__side--list"><span></span><span></span>${id === 'v2' ? '' : '<span></span><span></span><span></span>'}</span>
+        <span class="theme-preview__side theme-preview__side--list"><span></span><span></span>${id === 'default' ? '<span></span><span></span><span></span>' : ''}</span>
         <span class="theme-preview__main"><span></span><span></span></span>
       </span>
-      ${id === 'v2' ? '<span class="theme-preview__dropdown"><span></span><span></span><span></span></span>' : ''}
+      ${id !== 'default' ? '<span class="theme-preview__dropdown"><span></span><span></span><span></span></span>' : ''}
     </span>
   </span>`;
 
@@ -133,7 +134,7 @@ const BLOCKS = [
     title: 'הגדרות ניווט',
     desc: 'איך מתחלקים הקישורים בין התפריט האישי לתפריט הכללי.',
     render: () => {
-      const cur = get().config.nav === 'v2' ? 'v2' : 'default';
+      const cur = NAVS.some((n) => n.id === get().config.nav) ? get().config.nav : 'default';
       return `
       <fieldset class="space-y-2">
         <legend class="sr-only">מבנה הניווט</legend>

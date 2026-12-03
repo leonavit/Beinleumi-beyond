@@ -1,7 +1,7 @@
 // Global shell — modelled on the existing system templates (Bezeq / Sheba / Vaad Darom):
 // a single header bar, a fixed personal menu on the right ("right slot"),
 // and a mobile drawer that reuses the same menu.
-import { user, notifications } from '../lib/data.js';
+import { user, notifications, categories } from '../lib/data.js';
 import { cartCount, get } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons } from '../lib/ui.js';
@@ -28,7 +28,21 @@ export const MENU = [
 /* Navigation V2 (Theme Options → הגדרות ניווט): personal links move to the user menu in the header;
    the side menus keep only the general links. */
 const PERSONAL = ['#/wallet', '#/orders', '#/messages', '#/profile'];
-const navV2 = () => get().config.nav === 'v2';
+const navV2 = () => ['v2', 'v3'].includes(get().config.nav); // V3 keeps V2's personal/general split
+const navV3 = () => get().config.nav === 'v3';
+
+/* Navigation V3: a primary nav beside the logo (home · categories ▾ · contact), no hamburger. */
+const primaryNav = () => `
+  <nav class="primary-nav" aria-label="ניווט ראשי">
+    <a href="#/" data-nav="/" class="primary-nav__link">דף הבית</a>
+    <div class="relative" data-cat-menu>
+      <button type="button" class="primary-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu" data-cat-toggle>קטגוריות${ic('chevron-down', 'size-4 transition-transform')}</button>
+      <div id="cat-menu" class="nav-dropdown hidden">
+        <ul class="p-2">${categories.map((c) => `<li><a href="#/category/${c.slug}" data-nav="/category/${c.slug}" data-cat-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${e(c.name)}</a></li>`).join('')}</ul>
+      </div>
+    </div>
+    <a href="#/contact" data-nav="/contact" class="primary-nav__link">צור קשר</a>
+  </nav>`;
 const sideMenu = () => (navV2() ? MENU.filter(([h]) => !PERSONAL.includes(h)) : MENU);
 const logoutBtn = (cls) => `<button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken ${cls}" data-action="sim" data-what="התנתקות">${ic('log-out', 'size-5')}להתנתק</button>`;
 
@@ -107,11 +121,11 @@ export function renderHeader() {
   root.innerHTML = `
   <header class="sticky top-0 z-50 bg-surface/95 text-primary backdrop-blur" id="site-header">
     <div class="container-x flex items-center gap-3 md:gap-6" style="min-height:var(--header-h)">
-      <button class="icon-btn -ms-2 lg:hidden" data-drawer-open aria-label="פתיחת התפריט" aria-controls="drawer">${ic('menu')}</button>
+      ${navV3() ? '' : `<button class="icon-btn -ms-2 lg:hidden" data-drawer-open aria-label="פתיחת התפריט" aria-controls="drawer">${ic('menu')}</button>`}
       ${logo()}
-      <nav class="hidden items-center lg:flex" aria-label="ניווט ראשי">
+      ${navV3() ? primaryNav() : `<nav class="hidden items-center lg:flex" aria-label="ניווט ראשי">
         ${links.map(([h, l], i) => `${i ? '<span class="h-5 w-px bg-line-strong"></span>' : ''}<a href="${h}" class="focus-ring rounded-sm px-4 text-[15px] font-medium hover:text-coral">${l}</a>`).join('')}
-      </nav>
+      </nav>`}
       <form class="relative ms-auto hidden w-full max-w-xs md:block" role="search" data-search-form>
         <label for="q" class="sr-only">חיפוש</label>
         <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="היי ${e(user.firstName)}, מה לחפש לך?" data-search-input />
@@ -149,7 +163,17 @@ function openDrawer(open) {
 }
 
 function bindHeader() {
-  qs('[data-drawer-open]').addEventListener('click', () => openDrawer(true));
+  qs('[data-drawer-open]')?.addEventListener('click', () => openDrawer(true));
+  const cm = qs('[data-cat-menu]');
+  if (cm) {
+    const toggle = (open) => { qs('#cat-menu').classList.toggle('hidden', !open); const b = qs('[data-cat-toggle]'); b.setAttribute('aria-expanded', String(open)); qs('svg, i', b)?.classList.toggle('rotate-180', open); };
+    cm.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-cat-toggle]')) toggle(qs('#cat-menu').classList.contains('hidden'));
+      else if (ev.target.closest('[data-cat-link]')) toggle(false);
+    });
+    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-cat-menu]')) toggle(false); });
+    cm.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { toggle(false); qs('[data-cat-toggle]').focus(); } });
+  }
   const um = qs('[data-user-menu]');
   if (um) {
     um.addEventListener('click', (ev) => {
