@@ -14,7 +14,12 @@ const backTitle = (title, sub = '', icon = '') => `
     <div><h1 class="h1">${title}</h1>${sub ? `<p class="mt-0.5 text-ink-2">${sub}</p>` : ''}</div>
   </div>`;
 
-const SORTS = [['recommended', 'מומלץ'], ['price-asc', 'מחיר: מהנמוך לגבוה'], ['price-desc', 'מחיר: מהגבוה לנמוך'], ['new', 'חדש ביותר']];
+const SORTS = [['recommended', 'מומלץ'], ['price-asc', 'מחיר: מהנמוך לגבוה'], ['price-desc', 'מחיר: מהגבוה לנמוך'], ['new', 'חדש ביותר'], ['buy', 'לרכישה'], ['nobuy', 'הטבה ללא רכישה']];
+/* 'לרכישה' puts priced items first; 'הטבה ללא רכישה' puts benefits without a price first. Ties keep the recommended order. */
+const isBuy = (p) => p.kind !== 'collection' && fromPrice(p) != null;
+const isNoBuy = (p) => p.kind !== 'collection' && fromPrice(p) == null; // no purchase on BEYOND (incl. redeemed on the business site)
+/* Collections (sub-category tiles) go after the items in both sorts. */
+const rank = (p, first) => (first(p) ? 0 : p.kind === 'collection' ? 2 : 1);
 const priceKey = (p, dir) => (fromPrice(p) ?? (dir > 0 ? Infinity : -Infinity));
 const sortItems = (items, k) => [...items].sort({
   recommended: (a, b) => a.order - b.order,
@@ -22,7 +27,9 @@ const sortItems = (items, k) => [...items].sort({
   'price-desc': (a, b) => priceKey(b, -1) - priceKey(a, -1),
   new: (a, b) => b.ite - a.ite,
   date: (a, b) => (a.perfs?.[0]?.date || '9999').localeCompare(b.perfs?.[0]?.date || '9999'),
-}[k]);
+  buy: (a, b) => rank(a, isBuy) - rank(b, isBuy) || a.order - b.order,
+  nobuy: (a, b) => rank(a, isNoBuy) - rank(b, isNoBuy) || a.order - b.order,
+}[k] || ((a, b) => a.order - b.order));
 
 const GRID = 'grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
 const TILE_GRID = 'grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6';
