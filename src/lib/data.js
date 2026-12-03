@@ -63,6 +63,11 @@ export function perfDate(iso) {
 }
 export const perfLabel = (pf) => [perfDate(pf.date)?.short, pf.time, pf.city].filter(Boolean).join(' · ');
 
+/** Safeguard for option labels from the source system: drops internal IDs (GUIDs) and barcodes in parentheses. */
+export const cleanLabel = (s = '') => String(s)
+  .replace(/\s*-?\s*[0-9a-f]{6,}(?:-[0-9a-f]{3,}){2,}\s*/gi, ' ')
+  .replace(/\s*\(\s*\d{8,}\s*\)/g, '')
+  .replace(/\s{2,}/g, ' ').replace(/[\s\-–·]+$/, '').trim();
 export function options(p) {
   if (p.kind !== 'product' || p.price == null) return [];
   // Shows: options belong to a performance; ids are "<perf>.<option>".
@@ -72,7 +77,7 @@ export function options(p) {
       id: `${pf.id}.${o.id}`,
       perf: pf.id,
       tierLabel: TIER_LABEL[o.tier] || '',
-      name: [perfLabel(pf), o.variant, TIER_LABEL[o.tier]].filter(Boolean).join(' · '),
+      name: [perfLabel(pf), cleanLabel(o.variant), TIER_LABEL[o.tier]].filter(Boolean).join(' · '),
       max: (o.tier === 'club' && p.clubMax) || p.maxQty || 6,
     })));
   }
@@ -80,7 +85,7 @@ export function options(p) {
   return p.opts.map((o) => ({
     ...o,
     tierLabel: TIER_LABEL[o.tier] || '',
-    name: [o.variant, TIER_LABEL[o.tier]].filter(Boolean).join(' · ') || 'מחיר להזמנה',
+    name: [cleanLabel(o.variant), TIER_LABEL[o.tier]].filter(Boolean).join(' · ') || 'מחיר להזמנה',
     max: 6,
   }));
 }

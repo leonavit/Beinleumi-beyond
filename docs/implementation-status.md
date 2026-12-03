@@ -321,3 +321,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.41 — Infinite carousels
 - Every Embla carousel now loops (`loop: true` by default in `initCarousels`; opt out per carousel with `data-loop="false"`). Prev/next arrows are always active and wrap around. When a carousel has too few slides to fill its viewport, Embla turns the loop off on its own (e.g. a short list that fits on screen).
+
+## v6.43 — Clean option labels
+- Source data had system IDs inside option names: GUIDs in 14 eSIM packages (mp-264348, mp-265080, mp-269400, mp-269401) and barcodes in parentheses in 4 options (mp-270562 coffee machine, mp-271869 towel warmer). Removed from products.json, plus a dash stuck to the preceding word normalised ("מ\"ל- " → "מ\"ל - ") and a typo (אוטמטית → אוטומטית). Model numbers and ranges (BJ0758-F00, 37.5-40) are left as is.
+- Safeguard: `cleanLabel()` in lib/data.js strips GUID-like IDs and parenthesised barcodes from every option name at render time (options() and the variant headings in the purchase panel), so new data with IDs will not show them.
+- QA: all 120 products with options rendered; no IDs in any purchase panel.

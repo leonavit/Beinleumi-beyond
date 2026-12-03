@@ -1,5 +1,5 @@
 // Category, collection, product and search pages.
-import { category, inCategory, productsOf, collectionsOf, inSub, byId, search, options, fromPrice, perfDate, collectionItems } from '../lib/data.js';
+import { category, inCategory, productsOf, collectionsOf, inSub, byId, search, options, fromPrice, perfDate, collectionItems, cleanLabel } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { toast } from '../lib/ui.js';
 import { e, ic, money } from '../lib/utils.js';
@@ -183,7 +183,7 @@ const extLink = (p, cls = 'mt-4') => `
 const optionList = (list) => `
     <ul class="divide-y divide-line">
       ${groups(list).map(([variant, rows]) => `<li class="px-5 py-4">
-        ${variant ? `<p class="mb-2 font-semibold leading-snug">${e(variant)}</p>` : ''}
+        ${variant ? `<p class="mb-2 font-semibold leading-snug">${e(cleanLabel(variant))}</p>` : ''}
         <ul class="space-y-2">
           ${rows.map((o) => `<li class="flex items-center gap-3">
             <p class="min-w-0 flex-1 text-sm ${variant ? 'text-ink-2' : 'font-semibold text-ink'}">${e(o.tierLabel || (variant ? 'מחיר' : 'מחיר להזמנה'))}
