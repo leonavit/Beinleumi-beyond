@@ -1,7 +1,7 @@
 // Animated category icons (Lottie). Theme Options → הגדרות עיצוב → אייקוני קטגוריות → מונפשים.
 // Each tile renders the static brand icon first; the Lottie player (loaded on demand) swaps it for
 // the animation's resting frame and plays the "default:hover-…" segment on hover / keyboard focus.
-// Source animations: Lordicon "wired-gradient", recoloured to the Beyond gold → navy gradient.
+// Source animations: Lordicon "wired-gradient", with the static icons' brand linear gradient (gold → coral → mauve → navy).
 export const LOTTIE_ICONS = ['cat-food', 'cat-mall', 'cat-shows', 'cat-leisure', 'cat-picks', 'cat-finance'];
 
 let player;

@@ -299,7 +299,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Theme Options → הגדרות עיצוב → **אייקוני קטגוריות**: סטטיים (default) / מונפשים. Stored in `config.catIcons` (`static | lottie`).
 - Animated mode applies to the 6 "קטגוריות BEYOND" tiles on the home page. The hover segment (`default:hover-…` marker) plays on mouse enter or keyboard focus, then returns to the resting frame. Respects `prefers-reduced-motion`.
 - `src/lib/lottieIcons.js` loads `lottie-web` (SVG player, ~65KB gzip) on demand, only when the option is on; the static icon is shown until the animation is ready and stays if loading fails.
-- Files: `public/lottie/cat-*.json` — Lordicon "wired-gradient", recoloured to Beyond gold `#fbbc2c` → navy `#18285f`. Mapping: food=fastfood, mall=shopping-bag-online, shows=spotlight, leisure=bicycle, picks=badge-ribbon-star, finance=sport-car. Not used: food-tray, food-take-away, shopping-bag.
+- Files: `public/lottie/cat-*.json` — Lordicon "wired-gradient"; the blurred rotating gradient layer is replaced with the brand linear gradient of the static icons (gold `#fbbc2c` → coral `#ef917b` → mauve `#8a4d77` → navy `#18285f`, bottom-left → top-right). Mapping: food=fastfood, mall=shopping-bag-online, shows=spotlight, leisure=bicycle, picks=badge-ribbon-star, finance=sport-car. Not used: food-tray, food-take-away, shopping-bag.
 
 ## v6.37 — Product page: related carousels in a light band
 - Theme Options → new block **הגדרות עמוד מוצר**: ברירת מחדל (inline, as before) / V2 · רצועת רקע בהירה. Stored in `config.related` (`inline | band`).
