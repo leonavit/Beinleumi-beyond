@@ -24,6 +24,7 @@ const defaults = () => ({
     corners: 'rounded',
     radius: 'md',
     headings: 'start',
+    navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'static',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'compact',    // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options

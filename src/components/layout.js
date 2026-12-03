@@ -1,22 +1,17 @@
 // Footer, hero carousel and the left promo slot — kept as simple as the reference templates.
-import { categories, collectionsOf } from '../lib/data.js';
+import { categories } from '../lib/data.js';
 import { e, ic } from '../lib/utils.js';
 import { placeholder, pimg } from './cards.js';
-import { logo } from './header.js';
+import { logo, subLinks } from './header.js';
 
 /* Footer sub-links per category: named subs (food, shows), mall groups, or the category's collections. Max 5. */
-const footerLinks = (c) => {
-  if (c.subs?.length) return c.subs.map((sub) => [`#/category/${c.slug}?sub=${encodeURIComponent(sub)}`, sub]);
-  if (c.groups?.length) return c.groups.map((g) => [`#/category/${c.slug}?group=${g.id}`, g.name]);
-  return collectionsOf(c.slug).map((x) => [`#/collection/${x.id}`, x.title]);
-};
 
 export function footer() {
   const col = (c) => `
     <div>
       <h2 class="text-lg font-semibold"><a href="#/category/${c.slug}" class="focus-ring rounded-sm hover:underline">${e(c.name)}</a></h2>
       <span class="mt-3 block h-0.5 w-8 bg-white/50"></span>
-      <ul class="mt-4 space-y-3 text-sm text-white/80">${footerLinks(c).slice(0, 5).map(([h, l]) => `<li><a href="${h}" class="focus-ring flex items-start gap-1.5 rounded-sm hover:text-white">${ic('chevron-left', 'mt-0.5 size-4 shrink-0')}<span>${e(l)}</span></a></li>`).join('')}</ul>
+      <ul class="mt-4 space-y-3 text-sm text-white/80">${subLinks(c).slice(0, 5).map(([h, l]) => `<li><a href="${h}" class="focus-ring flex items-start gap-1.5 rounded-sm hover:text-white">${ic('chevron-left', 'mt-0.5 size-4 shrink-0')}<span>${e(l)}</span></a></li>`).join('')}</ul>
     </div>`;
   return `
   <footer class="mt-16 bg-primary text-ink-inverse">

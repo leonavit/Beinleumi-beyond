@@ -309,3 +309,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.38 — Animated icons: brand gradient + loop fix
 - Lottie gradient layer replaced with the static icons' brand linear gradient (gold → coral → mauve → navy).
 - Fix: after a hover play the icon stopped mid-animation (goToAndStop used an absolute frame while the segment was active). The player is now locked to the hover segment with `setSegment` once; every play starts at segment frame 0 and returns to it on `complete`, so the animation always closes on its first frame.
+
+## v6.39 — Categories menu: icons + sub-category hierarchy
+- V3 "קטגוריות" dropdown: every main category shows its small brand icon at the inline-start (right) of the name.
+- Theme Options → הגדרות ניווט → checkbox **הצג תתי קטגוריות** (`config.navSubs`: `off` default / `on`). When on, each category gets a chevron button that expands its second level (sub-categories, mall groups, or collections — same source as the footer via `subLinks()`), up to 8 links plus "לכל …" when there are more. Multiple categories can be open; the dropdown widens to 18rem and scrolls.
+- Change handler in Theme Options now supports checkboxes (`on`/`off`). The header re-renders when `nav` or `navSubs` changes.

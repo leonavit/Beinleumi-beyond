@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -251,7 +251,14 @@ const BLOCKS = [
             </span>
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
-      </fieldset>`;
+      </fieldset>
+      <label class="theme-check mt-4">
+        <input type="checkbox" class="check" data-theme="navSubs" ${get().config.navSubs === 'on' ? 'checked' : ''}>
+        <span class="min-w-0 flex-1">
+          <span class="block font-bold">הצג תתי קטגוריות</span>
+          <span class="block text-sm text-ink-2">חץ ליד כל קטגוריה בתפריט "קטגוריות" פותח את תתי הקטגוריות שלה (ניווט V3)</span>
+        </span>
+      </label>`;
     },
   },
   {
@@ -377,7 +384,8 @@ export function initThemeOptions() {
   root.addEventListener('change', (ev) => {
     const key = ev.target.dataset.theme;
     if (!key) return;
-    set((s) => { s.config[key] = ev.target.value; }, 'config');
+    const val = ev.target.type === 'checkbox' ? (ev.target.checked ? 'on' : 'off') : ev.target.value;
+    set((s) => { s.config[key] = val; }, 'config');
     if (key === 'corners') { const open = [...document.querySelectorAll('.theme-block[open]')].map((d) => d.dataset.block); renderBlocks(open); }
   });
   document.addEventListener('keydown', (ev) => {

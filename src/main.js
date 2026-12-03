@@ -185,10 +185,11 @@ function boot() {
   watchHeader();
   document.addEventListener('click', onAction);
   window.addEventListener('hashchange', () => render());
-  let nav = get().config.nav;
+  const navKey = () => `${get().config.nav}|${get().config.navSubs}`; // header re-renders when either changes
+  let nav = navKey();
   subscribe((type) => {
     if (type === 'config' || type === 'reset') { applyContainer(); render({ keepScroll: true }); }
-    if (type === 'reset' || get().config.nav !== nav) { nav = get().config.nav; renderHeader(); watchHeader(); }
+    if (type === 'reset' || navKey() !== nav) { nav = navKey(); renderHeader(); watchHeader(); }
     syncHeader(parseHash().path);
   });
   initReview();

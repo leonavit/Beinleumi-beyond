@@ -368,3 +368,19 @@ html[data-headings="center"] .section-heading--carousel .section-heading__action
 /* Product page — related carousels in a full-width light band (Theme Options → הגדרות עמוד מוצר → V2) */
 .related-band { background: var(--color-surface-2); border-top: 1px solid var(--color-line); }
 body:has(.related-band) #footer-root footer { margin-top: 0; }
+
+/* V3 categories menu — category icon, optional sub-category hierarchy (Theme Options → הגדרות ניווט) */
+.cat-menu__link { display: flex; flex: 1; min-width: 0; align-items: center; gap: .625rem; padding: .5rem .75rem; border-radius: var(--radius-sm);
+  font-size: 15px; color: var(--color-ink-2); }
+.cat-menu__link:hover, .cat-menu__link[aria-current="page"] { background: var(--color-sunken); color: var(--color-primary); }
+.cat-menu__link[aria-current="page"] { font-weight: 600; }
+.cat-menu__toggle { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--radius-sm); color: var(--color-ink-3); }
+.cat-menu__toggle:hover, .cat-menu__toggle[aria-expanded="true"] { background: var(--color-sunken); color: var(--color-primary); }
+.cat-menu__subs { margin: .125rem 0 .375rem; margin-inline-start: 1.75rem; padding-inline-start: .75rem; border-inline-start: 1px solid var(--color-line); }
+.cat-menu__sub { display: flex; align-items: center; gap: .25rem; padding: .375rem .5rem; border-radius: var(--radius-sm); font-size: 14px; color: var(--color-ink-2); }
+.cat-menu__sub:hover { background: var(--color-sunken); color: var(--color-primary); }
+.cat-menu__all { font-weight: 600; color: var(--color-primary); }
+.nav-dropdown--subs { width: 18rem; max-height: min(70vh, 34rem); overflow-y: auto; }
+.theme-check { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem; border: 1px solid var(--color-line); border-radius: .625rem; cursor: pointer; }
+.theme-check:has(input:checked) { border-color: var(--color-primary); background: var(--color-sunken); }
+.theme-check .check { margin-top: .125rem; }

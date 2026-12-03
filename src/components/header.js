@@ -1,7 +1,8 @@
 // Global shell — modelled on the existing system templates (Bezeq / Sheba / Vaad Darom):
 // a single header bar, a fixed personal menu on the right ("right slot"),
 // and a mobile drawer that reuses the same menu.
-import { user, notifications, categories } from '../lib/data.js';
+import { user, notifications, categories, collectionsOf } from '../lib/data.js';
+import { brandIcon } from './brandIcons.js';
 import { cartCount, get } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons } from '../lib/ui.js';
@@ -31,14 +32,37 @@ const PERSONAL = ['#/wallet', '#/orders', '#/messages', '#/profile'];
 const navV2 = () => ['v2', 'v3'].includes(get().config.nav); // V3 keeps V2's personal/general split
 const navV3 = () => get().config.nav === 'v3';
 
+/** Second level of a category: sub-categories, groups (mall) or collections. Shared with the footer. */
+export const subLinks = (c) => {
+  if (c.subs?.length) return c.subs.map((sub) => [`#/category/${c.slug}?sub=${encodeURIComponent(sub)}`, sub]);
+  if (c.groups?.length) return c.groups.map((g) => [`#/category/${c.slug}?group=${g.id}`, g.name]);
+  return collectionsOf(c.slug).map((x) => [`#/collection/${x.id}`, x.title]);
+};
+const SUB_MAX = 8;
+/* Theme Options → הגדרות ניווט → "הצג תתי קטגוריות": an arrow beside each category opens its sub-categories. */
+const showSubs = () => get().config.navSubs === 'on';
+const catItem = (c) => {
+  const subs = showSubs() ? subLinks(c) : [];
+  const link = `<a href="#/category/${c.slug}" data-nav="/category/${c.slug}" data-cat-link class="cat-menu__link focus-ring">${brandIcon(c.icon, 'size-6 shrink-0')}<span class="min-w-0 flex-1">${e(c.name)}</span></a>`;
+  if (!subs.length) return `<li>${link}</li>`;
+  const id = `cat-sub-${c.slug}`;
+  return `<li>
+    <div class="flex items-center gap-1">${link}<button type="button" class="cat-menu__toggle focus-ring" aria-expanded="false" aria-controls="${id}" aria-label="תתי קטגוריות: ${e(c.name)}" data-sub-toggle>${ic('chevron-down', 'size-4 transition-transform')}</button></div>
+    <ul id="${id}" class="cat-menu__subs hidden">
+      ${subs.slice(0, SUB_MAX).map(([h, l]) => `<li><a href="${h}" data-cat-link class="cat-menu__sub focus-ring">${e(l)}</a></li>`).join('')}
+      ${subs.length > SUB_MAX ? `<li><a href="#/category/${c.slug}" data-cat-link class="cat-menu__sub cat-menu__all focus-ring">לכל ${e(c.name)}${ic('chevron-left', 'size-3.5')}</a></li>` : ''}
+    </ul>
+  </li>`;
+};
+
 /* Navigation V3: a primary nav beside the logo (home · categories ▾ · contact), no hamburger. */
 const primaryNav = () => `
   <nav class="primary-nav" aria-label="ניווט ראשי">
     <a href="#/" data-nav="/" class="primary-nav__link">דף הבית</a>
     <div class="relative" data-cat-menu>
       <button type="button" class="primary-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu" data-cat-toggle>קטגוריות${ic('chevron-down', 'size-4 transition-transform')}</button>
-      <div id="cat-menu" class="nav-dropdown hidden">
-        <ul class="p-2">${categories.map((c) => `<li><a href="#/category/${c.slug}" data-nav="/category/${c.slug}" data-cat-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${e(c.name)}</a></li>`).join('')}</ul>
+      <div id="cat-menu" class="nav-dropdown ${showSubs() ? 'nav-dropdown--subs' : ''} hidden">
+        <ul class="p-2">${categories.map(catItem).join('')}</ul>
       </div>
     </div>
     <a href="#/contact" data-nav="/contact" class="primary-nav__link">צור קשר</a>
@@ -168,6 +192,14 @@ function bindHeader() {
   if (cm) {
     const toggle = (open) => { qs('#cat-menu').classList.toggle('hidden', !open); const b = qs('[data-cat-toggle]'); b.setAttribute('aria-expanded', String(open)); qs('svg, i', b)?.classList.toggle('rotate-180', open); };
     cm.addEventListener('click', (ev) => {
+      const sub = ev.target.closest('[data-sub-toggle]');
+      if (sub) {
+        const open = sub.getAttribute('aria-expanded') !== 'true';
+        sub.setAttribute('aria-expanded', String(open));
+        qs(`#${sub.getAttribute('aria-controls')}`).classList.toggle('hidden', !open);
+        qs('svg, i', sub)?.classList.toggle('rotate-180', open);
+        return;
+      }
       if (ev.target.closest('[data-cat-toggle]')) toggle(qs('#cat-menu').classList.contains('hidden'));
       else if (ev.target.closest('[data-cat-link]')) toggle(false);
     });
