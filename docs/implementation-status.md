@@ -303,7 +303,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.37 — Product page: related carousels in a light band
 - Theme Options → new block **הגדרות עמוד מוצר**: ברירת מחדל (inline, as before) / V2 · רצועת רקע בהירה. Stored in `config.related` (`inline | band`).
-- V2 moves the "עוד ב…" carousel out of the content column into a full-width band (`.related-band`, `--color-surface-2` + top border) under the product, sitting directly on the footer.
+- V2 moves the "עוד ב…" carousel out of the content column into a full-width band (`.related-band`, `--color-surface-2`, no border) under the product, sitting directly on the footer.
 - `render()` in main.js now supports `out.bottom` — full-width markup rendered after the page container.
 
 ## v6.38 — Animated icons: brand gradient + loop fix
