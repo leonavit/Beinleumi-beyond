@@ -297,6 +297,9 @@ export function productPage({ params }) {
   const opts = options(p);
   const related = productsOf(p.category).filter((x) => x.id !== p.id && (!p.subs[0] || x.subs.includes(p.subs[0]))).slice(0, 12);
   const longDesc = p.dl > 700;
+  // Theme Options → הגדרות עמוד מוצר → V2: related carousels move to a full-width light band under the page.
+  const band = get().config.related === 'band';
+  const relatedHtml = related.length ? `<section class="${band ? '' : 'section-gap'}" data-embla aria-labelledby="rel">${sectionHeading({ title: p.subs[0] ? `עוד ב${p.subs[0]}` : `עוד ב${c.name}`, href: `#/category/${c.slug}${p.subs[0] ? `?sub=${encodeURIComponent(p.subs[0])}` : ''}`, controls: true, id: 'rel' })}${productCarousel(related)}</section>` : '';
   const html = `
     <nav class="mb-4 text-meta text-ink-3" aria-label="פירורי לחם"><ol class="flex flex-wrap items-center gap-1">
       <li><a href="#/category/${c.slug}" class="focus-ring rounded-sm hover:text-ink hover:underline">${e(c.name)}</a></li>
@@ -332,7 +335,7 @@ export function productPage({ params }) {
       </div>
     </div>
 
-    ${related.length ? `<section class="section-gap" data-embla aria-labelledby="rel">${sectionHeading({ title: p.subs[0] ? `עוד ב${p.subs[0]}` : `עוד ב${c.name}`, href: `#/category/${c.slug}${p.subs[0] ? `?sub=${encodeURIComponent(p.subs[0])}` : ''}`, controls: true, id: 'rel' })}${productCarousel(related)}</section>` : ''}
+    ${band ? '' : relatedHtml}
 
     ${opts.length ? `
     <div class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-surface/95 px-4 py-3 shadow-pop backdrop-blur transition-transform duration-200 xl:hidden" data-mini-bar aria-hidden="true">
@@ -341,7 +344,7 @@ export function productPage({ params }) {
         <button class="btn btn-primary px-6" data-action="add-cart" data-id="${p.id}" data-buy tabindex="-1">הוספה לסל</button>
       </div>
     </div>` : ''}`;
-  return { html, after: () => { bindProduct(p); fillDesc(p); } };
+  return { html, bottom: band && relatedHtml ? `<div class="related-band"><div class="container-x py-8 md:py-10">${relatedHtml}</div></div>` : '', after: () => { bindProduct(p); fillDesc(p); } };
 }
 
 function bindProduct() {

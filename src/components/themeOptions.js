@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -62,6 +62,16 @@ export const CAT_ICONS = [
 const catIconPreview = (id) => `
   <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;place-items:center">
     ${ic(id === 'lottie' ? 'sparkles' : 'shapes', 'size-6 text-ink-2')}
+  </span></span>`;
+/* Product page — related carousels (product block). 'band' moves them into a full-width light strip under the product. */
+export const RELATED = [
+  { id: 'inline', label: 'ברירת מחדל', note: 'הקרוסלות ממשיכות את עמוד המוצר, על אותו רקע' },
+  { id: 'band', label: 'V2 · רצועת רקע בהירה', note: 'הקרוסלות ברצועה ברוחב מלא ברקע בהיר עדין — הפרדה בין המוצר להמלצות' },
+];
+const relatedPreview = (id) => `
+  <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__screen--col" style="padding:0;overflow:hidden">
+    <span style="flex:1;display:flex;gap:3px;padding:4px"><span style="flex:0 0 22px;border-radius:2px;background:var(--color-line-strong,#c9cede)"></span><span style="flex:1;display:grid;gap:2px;align-content:start"><i style="height:3px;background:var(--color-line-strong,#c9cede);border-radius:1px"></i><i style="height:3px;width:60%;background:var(--color-line,#dfe2ea);border-radius:1px"></i></span></span>
+    <span style="flex:0 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px 4px;background:${id === 'band' ? '#e4e8f2' : 'transparent'};${id === 'band' ? '' : 'border-top:1px dashed #dfe2ea'}"><span style="background:#fff;border-radius:2px;box-shadow:0 0 0 1px #dfe2ea"></span><span style="background:#fff;border-radius:2px;box-shadow:0 0 0 1px #dfe2ea"></span><span style="background:#fff;border-radius:2px;box-shadow:0 0 0 1px #dfe2ea"></span></span>
   </span></span>`;
 /* Carousel card style (design block): same component as the category grid, compact or full variant. */
 export const CARDS = [
@@ -200,6 +210,26 @@ const BLOCKS = [
       </fieldset>
       ${cur ? '' : `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}בכלי הסקירה נבחר מבנה חלקי (בר צד אחד).</p>`}`;
     },
+  },
+  {
+    id: 'product',
+    icon: 'package',
+    title: 'הגדרות עמוד מוצר',
+    desc: 'הפרדה ויזואלית בין המוצר לקרוסלות ההמלצה שמתחתיו.',
+    render: () => `
+      <fieldset class="space-y-2">
+        <legend class="sr-only">קרוסלות בתחתית עמוד המוצר</legend>
+        ${RELATED.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-related" value="${o.id}" class="sr-only" data-theme="related" ${(get().config.related === 'band' ? 'band' : 'inline') === o.id ? 'checked' : ''}>
+            ${relatedPreview(o.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>`,
   },
   {
     id: 'navigation',

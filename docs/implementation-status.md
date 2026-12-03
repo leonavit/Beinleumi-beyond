@@ -300,3 +300,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Animated mode applies to the 6 "קטגוריות BEYOND" tiles on the home page. The hover segment (`default:hover-…` marker) plays on mouse enter or keyboard focus, then returns to the resting frame. Respects `prefers-reduced-motion`.
 - `src/lib/lottieIcons.js` loads `lottie-web` (SVG player, ~65KB gzip) on demand, only when the option is on; the static icon is shown until the animation is ready and stays if loading fails.
 - Files: `public/lottie/cat-*.json` — Lordicon "wired-gradient", recoloured to Beyond gold `#fbbc2c` → navy `#18285f`. Mapping: food=fastfood, mall=shopping-bag-online, shows=spotlight, leisure=bicycle, picks=badge-ribbon-star, finance=sport-car. Not used: food-tray, food-take-away, shopping-bag.
+
+## v6.37 — Product page: related carousels in a light band
+- Theme Options → new block **הגדרות עמוד מוצר**: ברירת מחדל (inline, as before) / V2 · רצועת רקע בהירה. Stored in `config.related` (`inline | band`).
+- V2 moves the "עוד ב…" carousel out of the content column into a full-width band (`.related-band`, `--color-surface-2` + top border) under the product, sitting directly on the footer.
+- `render()` in main.js now supports `out.bottom` — full-width markup rendered after the page container.
