@@ -97,6 +97,6 @@ export const listingCard = (p) => p.kind === 'collection' ? collectionCard(p) : 
 /** Icon tile — categories and shortcuts. */
 export const iconTile = ({ href, icon, label }) => `
   <a href="${href}" class="card card-hover focus-ring group flex h-full flex-col items-center justify-start gap-2 px-2 pb-3 pt-4 text-center sm:gap-3 sm:pt-5">
-    <span class="icon-grad grid size-14 shrink-0 place-items-center transition-transform duration-200 group-hover:-translate-y-0.5 sm:size-16">${icon.startsWith('cat-') ? brandIcon(icon, 'size-14') : ic(icon, 'size-10 [stroke-width:1.1]')}</span>
+    <span class="icon-grad grid size-[70px] shrink-0 place-items-center transition-transform duration-200 group-hover:-translate-y-0.5 sm:size-20">${icon.startsWith('cat-') ? brandIcon(icon, 'size-[70px]') : ic(icon, 'size-[50px] [stroke-width:1.1]')}</span>
     <span class="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight">${e(label)}</span>
   </a>`;
