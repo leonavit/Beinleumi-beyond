@@ -21,7 +21,8 @@ const defaults = () => ({
     container: 'full',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
     slider: 'default',      // default | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
     nav: 'default',
-    corners: 'rounded',     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
+    corners: 'rounded',
+    radius: 'lg',           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
     uiState: 'normal',      // normal | loading | empty | error
   },
 });

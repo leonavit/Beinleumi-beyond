@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: 'full', slots: 'both', nav: 'default', corners: 'rounded' };
+export const THEME_DEFAULTS = { slider: 'default', container: 'full', slots: 'both', nav: 'default', corners: 'rounded', radius: 'lg' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -43,6 +43,13 @@ export const CORNERS = [
   { id: 'rounded', label: 'ברירת מחדל', note: 'פינות מעוגלות לכרטיסים, באנרים ושדות' },
   { id: 'square', label: 'V2 · ללא פינות מעוגלות', note: 'כרטיסים, באנרים, תמונות ושדות בפינות ישרות' },
 ];
+/* Border-radius scale (design block). 'lg' is the original scale; md/sm shrink every --radius-* token. */
+export const RADII = [
+  { id: 'lg', label: 'גדול', note: 'ברירת מחדל · כרטיסים 16px', px: 7 },
+  { id: 'md', label: 'בינוני', note: 'כרטיסים 10px · שדות 8px', px: 4 },
+  { id: 'sm', label: 'קטן', note: 'כרטיסים 6px · שדות 4px', px: 2 },
+];
+export const radiusMode = () => (RADII.some((r) => r.id === get().config.radius) ? get().config.radius : 'lg');
 export const cornerMode = () => (get().config.corners === 'square' ? 'square' : 'rounded');
 const cornerPreview = (id) => `
   <span class="theme-preview" aria-hidden="true">
@@ -208,7 +215,25 @@ const BLOCKS = [
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
       </fieldset>
-      <p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כפתורים, תגיות ועיגולים נשארים בצורתם.</p>`,
+      <p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כפתורים, תגיות ועיגולים נשארים בצורתם.</p>
+      <p class="mb-2 mt-5 text-sm font-bold">בורדר רדיוס</p>
+      <fieldset class="space-y-2 ${cornerMode() === 'square' ? 'opacity-50' : ''}">
+        <legend class="sr-only">גודל עיגול הפינות</legend>
+        ${RADII.map((r) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-radius" value="${r.id}" class="sr-only" data-theme="radius" ${radiusMode() === r.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
+              <span class="theme-preview__card" style="border-radius:${r.px}px"><span style="border-radius:${Math.max(1, r.px - 2)}px"></span></span>
+              <span class="theme-preview__card" style="border-radius:${r.px}px"><span style="border-radius:${Math.max(1, r.px - 2)}px"></span></span>
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${r.label}</span>
+              <span class="block text-sm text-ink-2">${r.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      ${cornerMode() === 'square' ? `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כשנבחר "ללא פינות מעוגלות" הרדיוס לא חל.</p>` : ''}`,
   },
 ];
 
@@ -249,6 +274,7 @@ export function initThemeOptions() {
     const key = ev.target.dataset.theme;
     if (!key) return;
     set((s) => { s.config[key] = ev.target.value; }, 'config');
+    if (key === 'corners') { const open = [...document.querySelectorAll('.theme-block[open]')].map((d) => d.dataset.block); renderBlocks(open); }
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && !qs('#theme-panel').classList.contains('hidden')) openPanel(false);
@@ -256,10 +282,10 @@ export function initThemeOptions() {
   refreshIcons(root);
 }
 
-function renderBlocks() {
+function renderBlocks(open = []) {
   const body = qs('[data-theme-body]');
   body.innerHTML = BLOCKS.map((b) => `
-    <details class="theme-block" data-block="${b.id}">
+    <details class="theme-block" data-block="${b.id}" ${open.includes(b.id) ? 'open' : ''}>
       <summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3">
         <span class="grid size-9 shrink-0 place-items-center rounded-md bg-sunken text-primary">${ic(b.icon, 'size-5')}</span>
         <span class="min-w-0 flex-1"><span class="block font-bold">${b.title}</span><span class="block text-xs text-ink-2">${b.desc}</span></span>
