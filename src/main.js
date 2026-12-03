@@ -7,7 +7,7 @@ import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
 import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initReview } from './components/reviewToolbar.js';
-import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode } from './components/themeOptions.js';
+import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
 import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage } from './pages/account.js';
@@ -168,6 +168,7 @@ function applyContainer() {
   document.documentElement.dataset.layout = layoutMode();
   document.documentElement.dataset.corners = cornerMode();
   document.documentElement.dataset.radius = radiusMode();
+  document.documentElement.dataset.headings = headingMode();
 }
 
 function boot() {

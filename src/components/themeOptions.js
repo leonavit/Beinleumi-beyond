@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: 'full', slots: 'both', nav: 'default', corners: 'rounded', radius: 'lg' };
+export const THEME_DEFAULTS = { slider: 'default', container: 'full', slots: 'both', nav: 'default', corners: 'rounded', radius: 'lg', headings: 'start' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -49,6 +49,17 @@ export const RADII = [
   { id: 'md', label: 'בינוני', note: 'כרטיסים 10px · שדות 8px', px: 4 },
   { id: 'sm', label: 'קטן', note: 'כרטיסים 6px · שדות 4px', px: 2 },
 ];
+/* Carousel heading alignment (design block). */
+export const HEADINGS = [
+  { id: 'start', label: 'ימין', note: 'ברירת מחדל · כותרת מימין, קישור וחיצים משמאל' },
+  { id: 'center', label: 'מרכז', note: 'כותרת במרכז, קישור וחיצים משמאל (במובייל מתחת)' },
+];
+export const headingMode = () => (get().config.headings === 'center' ? 'center' : 'start');
+const headingPreview = (id) => `
+  <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__screen--col" style="justify-content:center">
+    <span class="theme-preview__heading" style="justify-content:${id === 'center' ? 'center' : 'flex-start'}"><span></span></span>
+    <span class="theme-preview__cols" style="flex:0 0 16px"><span class="theme-preview__main" style="grid-template-columns:repeat(3,1fr)"><span></span><span></span><span></span></span></span>
+  </span></span>`;
 export const radiusMode = () => (RADII.some((r) => r.id === get().config.radius) ? get().config.radius : 'lg');
 export const cornerMode = () => (get().config.corners === 'square' ? 'square' : 'rounded');
 const cornerPreview = (id) => `
@@ -233,7 +244,21 @@ const BLOCKS = [
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
       </fieldset>
-      ${cornerMode() === 'square' ? `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כשנבחר "ללא פינות מעוגלות" הרדיוס לא חל.</p>` : ''}`,
+      ${cornerMode() === 'square' ? `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כשנבחר "ללא פינות מעוגלות" הרדיוס לא חל.</p>` : ''}
+      <p class="mb-2 mt-5 text-sm font-bold">יישור כותרות קרוסלות</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">יישור כותרות קרוסלות</legend>
+        ${HEADINGS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-headings" value="${o.id}" class="sr-only" data-theme="headings" ${headingMode() === o.id ? 'checked' : ''}>
+            ${headingPreview(o.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>`,
   },
 ];
 

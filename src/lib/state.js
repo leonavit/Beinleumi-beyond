@@ -22,7 +22,8 @@ const defaults = () => ({
     slider: 'default',      // default | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
     nav: 'default',
     corners: 'rounded',
-    radius: 'lg',           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
+    radius: 'lg',
+    headings: 'start',      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
     uiState: 'normal',      // normal | loading | empty | error
   },
 });

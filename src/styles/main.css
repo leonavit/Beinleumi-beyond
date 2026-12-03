@@ -340,3 +340,16 @@ html[data-corners="square"] .rounded { border-radius: 0; }
 
 /* Product carousels: clip only horizontally so the card hover lift + shadow is not cut off above and below. */
 .embla.embla--lift { overflow: visible; overflow-x: clip; }
+
+/* Carousel headings centred (Theme Options → הגדרות עיצוב → יישור כותרות קרוסלות). */
+html[data-headings="center"] .section-heading--carousel { display: grid; grid-template-columns: 1fr auto 1fr; }
+html[data-headings="center"] .section-heading--carousel::before { content: ""; }
+html[data-headings="center"] .section-heading--carousel .section-heading__title { text-align: center; }
+html[data-headings="center"] .section-heading--carousel .section-heading__actions { justify-self: end; }
+@media (max-width: 639px) {
+  html[data-headings="center"] .section-heading--carousel { grid-template-columns: 1fr; row-gap: .5rem; }
+  html[data-headings="center"] .section-heading--carousel::before { display: none; }
+  html[data-headings="center"] .section-heading--carousel .section-heading__actions { justify-self: center; }
+}
+.theme-preview__heading { display: flex; height: 6px; margin-bottom: 3px; }
+.theme-preview__heading span { width: 24px; border-radius: 2px; background: var(--color-primary); }

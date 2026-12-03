@@ -4,13 +4,13 @@ import { e, ic } from '../lib/utils.js';
 import { get } from '../lib/state.js';
 import { productCard } from './cards.js';
 
-export const sectionHeading = ({ title, desc = '', href = '', hrefLabel = 'לכל ההטבות', controls = false, id = '' }) => `
-  <div class="mb-5 flex items-center justify-between gap-3">
-    <div class="min-w-0">
+export const sectionHeading = ({ title, desc = '', href = '', hrefLabel = 'לכל ההטבות', controls = false, id = '', cls = '' }) => `
+  <div class="section-heading mb-5 flex items-center justify-between gap-3 ${cls}">
+    <div class="section-heading__title min-w-0">
       <h2 class="h2" ${id ? `id="${id}"` : ''}>${e(title)}</h2>
       ${desc ? `<p class="mt-1 text-ink-2">${e(desc)}</p>` : ''}
     </div>
-    <div class="flex shrink-0 items-center gap-2">
+    <div class="section-heading__actions flex shrink-0 items-center gap-2">
       ${href ? `<a href="${href}" class="btn-link whitespace-nowrap text-sm">${e(hrefLabel)}${ic('arrow-left', 'size-4')}</a>` : ''}
       ${controls ? `<span class="ms-1 flex gap-1">
         <button type="button" class="icon-btn !size-9 border border-line bg-surface disabled:opacity-35 sm:!size-11" data-embla-prev aria-label="הקודם">${ic('chevron-right')}</button>
@@ -44,7 +44,7 @@ export function productSection({ key, title, desc, href, items, layout }) {
   const carousel = mode === 'carousel' && state === 'normal' && items.length;
   return `
   <section class="section-gap" aria-labelledby="${id}" ${carousel ? 'data-embla' : ''} data-module="${key}">
-    ${sectionHeading({ title, desc, href, controls: carousel, id })}
+    ${sectionHeading({ title, desc, href, controls: carousel, id, cls: 'section-heading--carousel' })}
     ${body}
   </section>`;
 }
