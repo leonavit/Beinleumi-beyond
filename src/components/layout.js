@@ -1,25 +1,30 @@
 // Footer, hero carousel and the left promo slot — kept as simple as the reference templates.
-import { categories } from '../lib/data.js';
+import { categories, collectionsOf } from '../lib/data.js';
 import { e, ic } from '../lib/utils.js';
 import { placeholder, pimg } from './cards.js';
 import { logo } from './header.js';
 
+/* Footer sub-links per category: named subs (food, shows), mall groups, or the category's collections. Max 5. */
+const footerLinks = (c) => {
+  if (c.subs?.length) return c.subs.map((sub) => [`#/category/${c.slug}?sub=${encodeURIComponent(sub)}`, sub]);
+  if (c.groups?.length) return c.groups.map((g) => [`#/category/${c.slug}?group=${g.id}`, g.name]);
+  return collectionsOf(c.slug).map((x) => [`#/collection/${x.id}`, x.title]);
+};
+
 export function footer() {
-  const col = (title, icon, links) => `
+  const col = (c) => `
     <div>
-      <h2 class="flex items-center gap-2 text-lg font-semibold">${ic(icon, 'size-5')}${title}</h2>
+      <h2 class="text-lg font-semibold"><a href="#/category/${c.slug}" class="focus-ring rounded-sm hover:underline">${e(c.name)}</a></h2>
       <span class="mt-3 block h-0.5 w-8 bg-white/50"></span>
-      <ul class="mt-4 space-y-3 text-sm text-white/80">${links.map(([h, l]) => `<li><a href="${h}" class="focus-ring flex items-center gap-2 rounded-sm hover:text-white">${ic('chevron-left', 'size-4')}${l}</a></li>`).join('')}</ul>
+      <ul class="mt-4 space-y-3 text-sm text-white/80">${footerLinks(c).slice(0, 5).map(([h, l]) => `<li><a href="${h}" class="focus-ring flex items-start gap-1.5 rounded-sm hover:text-white">${ic('chevron-left', 'mt-0.5 size-4 shrink-0')}<span>${e(l)}</span></a></li>`).join('')}</ul>
     </div>`;
   return `
   <footer class="mt-16 bg-primary text-ink-inverse">
     <div class="brand-line"></div>
     <div class="container-x pt-10">${logo('', { invert: true })}</div>
-    <div class="container-x grid gap-10 pb-12 pt-8 sm:grid-cols-3">
-      ${col('קטגוריות', 'tag', categories.slice(0, 3).map((c) => [`#/category/${c.slug}`, c.name]))}
-      ${col('עוד קטגוריות', 'layout-grid', categories.slice(3).map((c) => [`#/category/${c.slug}`, c.name]))}
-      ${col('החשבון שלי', 'circle-user', [['#/orders', 'היסטוריית הזמנות'], ['#/wallet', 'ארנק דיגיטלי'], ['#/profile', 'פרטים אישיים'], ['#/cart', 'עגלת קניות'], ['#/contact', 'צור קשר']])}
-    </div>
+    <nav class="container-x grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-8 sm:grid-cols-3 lg:grid-cols-6" aria-label="קטגוריות BEYOND">
+      ${categories.map(col).join('')}
+    </nav>
     <div class="border-t border-white/15">
       <div class="container-x flex flex-col gap-3 py-5 text-meta text-white/60 md:flex-row md:items-center md:justify-between">
         <p>© 2026 Beyond · אבטיפוס Greybox — כל הנתונים פיקטיביים</p>
