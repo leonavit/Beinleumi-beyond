@@ -36,7 +36,7 @@ function mallGroups() {
 export function homePage() {
   const { modules: m, slots } = get().config;
   const showLeft = slots === 'both' || slots === 'left';
-  const hanukkah = matching('חנוכה');
+  const hanukkah = matching('חנוכה').filter((p) => p.kind === 'product'); // carousels show item cards only — collections (category tiles) stay in the category pages
   const link = (slug) => `#/category/${slug}`;
 
   const fullSlider = get().config.slider === 'full'; // Theme Options → הגדרות סליידר → V2
@@ -50,16 +50,16 @@ export function homePage() {
         </div>
       </section>`,
     m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: hanukkah })}</div>`,
-    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: inCategory('picks') }),
+    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: productsOf('picks') }),
     m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: productsOf('food').slice(0, 16) }),
     m.mall && `
       <section class="section-gap" aria-labelledby="sec-mall" data-module="mall">
         ${sectionHeading({ title: 'קניון המוצרים', href: link('mall'), hrefLabel: 'לכל הקניון', id: 'sec-mall' })}
         ${mallGroups()}
       </section>`,
-    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: inCategory('shows') }),
-    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: inCategory('leisure') }),
-    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: inCategory('finance') }),
+    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: productsOf('shows') }),
+    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: productsOf('leisure') }),
+    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: productsOf('finance') }),
   ].filter(Boolean).join('');
 
   const html = `<div class="flex gap-8"><div class="min-w-0 flex-1">${main}</div>${showLeft ? leftSlot(hanukkah) : ''}</div>`;

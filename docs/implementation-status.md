@@ -314,3 +314,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - V3 "קטגוריות" dropdown: every main category shows its small brand icon at the inline-start (right) of the name.
 - Theme Options → הגדרות ניווט → checkbox **הצג תתי קטגוריות** (`config.navSubs`: `off` default / `on`). When on, each category gets a chevron button that expands its second level (sub-categories, mall groups, or collections — same source as the footer via `subLinks()`), up to 8 links plus "לכל …" when there are more. Multiple categories can be open; the dropdown widens to 18rem and scrolls.
 - Change handler in Theme Options now supports checkboxes (`on`/`off`). The header re-renders when `nav` or `navSubs` changes.
+
+## v6.40 — Home carousels: item cards only
+- Home carousels (מבצעי חנוכה, המומלצים שלנו, הצגות ומופעים, ספורט בילוי ופנאי, רכב ביטוח ופיננסיים) now use `productsOf()` instead of `inCategory()`, so collection tiles (which link to a category/collection page and render as a different, priceless card) no longer appear among item cards. Collections stay in the category pages.
+- Counts after the change: picks 7, leisure 5, finance 36, hanukkah 6.
