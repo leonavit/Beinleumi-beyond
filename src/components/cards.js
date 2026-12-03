@@ -1,6 +1,7 @@
 // Cards — minimal, following the reference templates. Images come from the real catalogue.
 import { e, ic, money } from '../lib/utils.js';
 import { fromPrice, perfDate } from '../lib/data.js';
+import { get } from '../lib/state.js';
 import { brandIcon } from './brandIcons.js';
 
 export const placeholder = (label, { icon = 'image', cls = 'aspect-[4/3]', iconCls = 'size-8' } = {}) => `
@@ -57,19 +58,6 @@ const priceLabel = (p) => {
   return `<span class="font-bold">${p.priceFrom ? `<span class="text-sm font-normal text-ink-3">החל מ-</span>` : ''}${money(v)}</span>`;
 };
 
-/** Homepage / carousel card. Products: image, title, price. Collections: image, title, "לכל המוצרים". */
-export const productCard = (p) => p.kind === 'collection' ? collectionCard(p) : `
-  <a href="#/product/${p.id}" class="card card-hover focus-ring group flex h-full flex-col overflow-hidden">
-    ${pimg(p)}
-    <span class="flex flex-1 flex-col p-4">
-      <span class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug">${e(p.title)}</span>
-      <span class="mt-auto flex items-center justify-between gap-2 pt-3 text-sm">
-        <span class="whitespace-nowrap">${priceLabel(p) || '<span class="text-ink-3">הטבה ללא רכישה</span>'}</span>
-        <span class="hidden items-center gap-0.5 text-ink-3 group-hover:text-primary sm:flex">לפרטים${ic('chevron-left', 'size-4')}</span>
-      </span>
-    </span>
-  </a>`;
-
 /** Sub-category tile (an image tile from the catalogue that opens a collection). */
 export const collectionCard = (p) => `
   <a href="#/collection/${p.id}" class="card card-hover focus-ring group flex h-full flex-col overflow-hidden">
@@ -80,19 +68,52 @@ export const collectionCard = (p) => `
     </span>
   </a>`;
 
-/** Category-page product card: image, title, two lines, price and one button. */
-export const listingCard = (p) => p.kind === 'collection' ? collectionCard(p) : `
-  <article class="@container card card-hover group relative flex h-full flex-col overflow-hidden">
+/* ---------- Item card: one component, two variants ----------
+   Shared by both: image, title, price scale, market value, the no-price wording and spacing.
+   compact — carousels (home, related): browsing; whole card is one link, quiet "לפרטים".
+   full    — category / collection grids: deciding; two lines of text and a clear call to action. */
+const noPriceText = (p) => (p.ext === 'buy' ? 'מימוש באתר בית העסק' : 'הטבה ללא רכישה');
+const marketBadge = (p) => `<span class="ms-1 rounded-full bg-success/10 px-1.5 py-px text-xs font-semibold text-success" dir="ltr">-${Math.round((1 - p.price / p.market) * 100)}%</span>`;
+const hasMarket = (p) => p.market && p.price && p.market > p.price;
+
+export const itemCard = (p, variant = 'full') => {
+  if (p.kind === 'collection') return collectionCard(p);
+  const price = priceLabel(p);
+  const title = `<h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>`;
+  const priceEl = price ? `<span class="whitespace-nowrap text-lg">${price}</span>` : `<span class="text-sm text-ink-3">${noPriceText(p)}</span>`;
+  if (variant === 'compact') {
+    return `
+  <article class="card card-hover group relative flex h-full flex-col overflow-hidden">
     ${pimg(p)}
-    <div class="flex flex-1 flex-col p-3 @[15rem]:p-4">
-      <h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>
-      <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3">${p.market && p.price ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span> <span class="ms-1 rounded-full bg-success/10 px-1.5 py-px text-xs font-semibold text-success" dir="ltr">-${Math.round((1 - p.price / p.market) * 100)}%</span></span>` : e(p.short || '')}</p>
-      <div class="mt-auto flex flex-col items-stretch gap-2 pt-3 @[15rem]:flex-row @[15rem]:items-center @[15rem]:justify-between @[15rem]:gap-3 @[15rem]:pt-4">
-        ${priceLabel(p) ? `<span class="whitespace-nowrap text-lg">${priceLabel(p)}</span><span class="btn btn-brand btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לרכישה${ic('chevron-left', 'size-4')}</span>`
-          : `<span class="text-sm text-ink-3">${p.ext === 'buy' ? 'מימוש באתר בית העסק' : 'הטבה ללא רכישה'}</span><span class="btn btn-secondary btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לפרטים</span>`}
+    <div class="flex flex-1 flex-col p-4">
+      ${title}
+      ${hasMarket(p) ? `<p class="mt-1 text-sm text-ink-3"><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</p>` : ''}
+      <div class="mt-auto flex items-center justify-between gap-2 pt-3">
+        ${priceEl}
+        <span class="hidden items-center gap-0.5 text-sm text-ink-3 group-hover:text-primary sm:flex" aria-hidden="true">לפרטים${ic('chevron-left', 'size-4')}</span>
       </div>
     </div>
   </article>`;
+  }
+  return `
+  <article class="@container card card-hover group relative flex h-full flex-col overflow-hidden">
+    ${pimg(p)}
+    <div class="flex flex-1 flex-col p-4">
+      ${title}
+      <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3">${hasMarket(p) ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</span>` : e(p.short || '')}</p>
+      <div class="mt-auto flex flex-col items-stretch gap-2 pt-3 @[15rem]:flex-row @[15rem]:items-center @[15rem]:justify-between @[15rem]:gap-3">
+        ${priceEl}
+        ${price ? `<span class="btn btn-brand btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לרכישה${ic('chevron-left', 'size-4')}</span>`
+          : `<span class="btn btn-secondary btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לפרטים</span>`}
+      </div>
+    </div>
+  </article>`;
+};
+
+/** Carousel card — compact by default; Theme Options → הגדרות עיצוב → סגנון כרטיס בקרוסלות can switch it to full. */
+export const productCard = (p) => itemCard(p, get().config.homeCard === 'full' ? 'full' : 'compact');
+/** Category / collection grid card — always full. */
+export const listingCard = (p) => itemCard(p, 'full');
 
 /** Icon tile — categories and shortcuts. */
 export const iconTile = ({ href, icon, label }) => `

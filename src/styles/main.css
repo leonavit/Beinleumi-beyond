@@ -357,3 +357,7 @@ html[data-headings="center"] .section-heading--carousel .section-heading__action
 /* Home page section headings (categories, carousels, mall): 32px on desktop, 26px on mobile. */
 [data-module] > .section-heading .h2, [data-module] .section-heading .h2 { font-size: 26px; line-height: 1.2; }
 @media (min-width: 768px) { [data-module] .section-heading .h2 { font-size: 32px; } }
+
+.theme-preview__card--item { gap: 2px; }
+.theme-preview__card--item i { display: block; height: 2px; border-radius: 1px; background: #9aa1c3; }
+.theme-preview__card--item b { display: block; height: 4px; margin-top: auto; border-radius: 2px; background: var(--color-accent); }

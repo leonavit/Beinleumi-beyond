@@ -9,8 +9,8 @@
 | Hero carousel | components/layout.js `heroCarousel` | all |
 | Footer | components/layout.js `footer` | Bezeq |
 | Icon tile (categories, financial shortcuts) | components/cards.js `iconTile` | Bezeq |
-| Product card (home) | components/cards.js `productCard` | Bezeq |
-| Listing card (category) | components/cards.js `listingCard` | Bezeq |
+| Item card — compact (carousels) | components/cards.js `itemCard(p, 'compact')` via `productCard` | Bezeq |
+| Item card — full (category grids) | components/cards.js `itemCard(p, 'full')` via `listingCard` | Bezeq |
 | Section heading + carousel/grid | components/common.js | Bezeq |
 | Price-option rows + sticky total bar | pages/catalog.js `productPage` + lib/data.js `options()` | Bezeq |
 | Accordion | components/common.js | Bezeq product page |
