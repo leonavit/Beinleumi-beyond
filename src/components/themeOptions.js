@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { container: 'full' };
+export const THEME_DEFAULTS = { container: 'full', slots: 'both' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -16,6 +16,27 @@ export const LAYOUTS = [
 const LEGACY = { wide: '1600', standard: '1440' };
 export const layoutId = () => { const v = get().config.container; return LAYOUTS.some((l) => l.id === v) ? v : LEGACY[v] || 'full'; };
 export const containerCss = () => LAYOUTS.find((l) => l.id === layoutId()).css;
+
+/* Page structures offered in the layout block. Stored in config.slots (shared with the review toolbar). */
+export const STRUCTURES = [
+  { id: 'both', label: 'ברירת מחדל', note: 'סיידבר ימני · תוכן באמצע · בר שמאלי' },
+  { id: 'none', label: 'V2 · תוכן בלבד', note: 'בלי ברי צד. הניווט נפתח מכפתור המבורגר ליד הלוגו' },
+];
+/* V2 (no side bars) shows the hamburger on every screen size — see html[data-layout="v2"] in main.css. */
+export const layoutMode = () => (get().config.slots === 'none' ? 'v2' : 'default');
+
+/* Mini wireframes of the page structure. */
+const structurePreview = (id) => `
+  <span class="theme-preview" aria-hidden="true">
+    <span class="theme-preview__screen theme-preview__screen--col">
+      <span class="theme-preview__topbar">${id === 'none' ? '<span class="theme-preview__burger"></span>' : ''}<span class="theme-preview__logo"></span></span>
+      <span class="theme-preview__cols">
+        ${id === 'both' ? '<span class="theme-preview__side"></span>' : ''}
+        <span class="theme-preview__main"><span></span><span></span><span></span><span></span></span>
+        ${id === 'both' ? '<span class="theme-preview__side"></span>' : ''}
+      </span>
+    </span>
+  </span>`;
 
 /* A mini page wireframe: the coloured bar shows how much of the screen the content takes. */
 const preview = (bar) => `
@@ -33,7 +54,7 @@ const BLOCKS = [
   {
     id: 'layout',
     icon: 'layout-template',
-    title: 'הגדרות פריסה',
+    title: 'הגדרות רוחב',
     desc: 'רוחב התוכן המרבי באתר — חל על הכותרת, כל העמודים והפוטר.',
     render: () => `
       <fieldset class="space-y-2">
@@ -50,6 +71,30 @@ const BLOCKS = [
           </label>`).join('')}
       </fieldset>
       <p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}ההבדל נראה במסכים רחבים מהרוחב שנבחר. במסך צר יותר התוכן תמיד ממלא את המסך.</p>`,
+  },
+  {
+    id: 'structure',
+    icon: 'columns-3',
+    title: 'הגדרות פריסה',
+    desc: 'מבנה העמוד — ברי צד ומיקום הניווט.',
+    render: () => {
+      const cur = STRUCTURES.some((s) => s.id === get().config.slots) ? get().config.slots : null;
+      return `
+      <fieldset class="space-y-2">
+        <legend class="sr-only">מבנה העמוד</legend>
+        ${STRUCTURES.map((s) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-slots" value="${s.id}" class="sr-only" data-theme="slots" ${cur === s.id ? 'checked' : ''}>
+            ${structurePreview(s.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${s.label}</span>
+              <span class="block text-sm text-ink-2">${s.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      ${cur ? '' : `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}בכלי הסקירה נבחר מבנה חלקי (בר צד אחד).</p>`}`;
+    },
   },
 ];
 

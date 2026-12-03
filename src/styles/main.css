@@ -268,3 +268,15 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   .theme-gear svg { animation: none; }
   .theme-panel__sheet, .theme-panel__backdrop { transition: none; }
 }
+
+/* Layout V2 (Theme Options → הגדרות פריסה): no side bars; hamburger beside the logo on every screen size. */
+html[data-layout="v2"] #site-header [data-drawer-open] { display: inline-flex; }
+
+.theme-preview__screen--col { flex-direction: column; justify-content: flex-start; gap: 3px; }
+.theme-preview__topbar { display: flex; align-items: center; gap: 3px; height: 6px; padding-inline: 2px; border-radius: 2px; background: #fff; }
+.theme-preview__logo { width: 12px; height: 3px; border-radius: 2px; background: var(--color-primary); }
+.theme-preview__burger { width: 5px; height: 4px; border-block: 1.5px solid var(--color-accent); }
+.theme-preview__cols { display: flex; gap: 3px; flex: 1; }
+.theme-preview__side { width: 10px; border-radius: 2px; background: #9aa1c3; }
+.theme-preview__main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: 2px; background: #fff; }
+.theme-preview__main span { border-radius: 1px; background: #c9cde0; }
