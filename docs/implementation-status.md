@@ -227,3 +227,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.22 — קו ההפרדה של הכותרת
 - הקו הגרדיאנטי בתחתית הכותרת עובה מ-2px ל-3px. קווי המותג בכרטיסים נשארו 2px.
+
+## v6.23 — ביטול v6.22
+- קו ההפרדה של הכותרת חזר ל-2px.
