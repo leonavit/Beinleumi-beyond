@@ -368,4 +368,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Cards without a price whose redemption is on the business site: "מימוש באתר בית העסק" is bold, brand colour, with an external-link icon, and wraps to two lines on narrow cards instead of overflowing. In the compact card the quiet "לפרטים" is dropped for these items — the label is the call to action. "הטבה ללא רכישה" is unchanged.
 
 ## v6.52 — External-redemption label: one line, store icon
-- "מימוש באתר בית העסק" on cards: 12px semibold, no wrap (one line down to a 360px screen, checked on all 35 such cards), and a `store` icon instead of `external-link` — clicking the card opens the product page, not the business site.
+- "מימוש באתר בית העסק" on cards: 12px semibold, no wrap (one line down to a 360px screen, checked on all 35 such cards), no icon (v6.53 — the card opens the product page, so no "external" cue).
