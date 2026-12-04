@@ -3,6 +3,7 @@ import { categories } from '../lib/data.js';
 import { e, ic } from '../lib/utils.js';
 import { placeholder, pimg } from './cards.js';
 import { logo, subLinks } from './header.js';
+import { LEGAL } from '../pages/legal.js';
 
 /* Footer sub-links per category: named subs (food, shows), mall groups, or the category's collections. Max 5. */
 
@@ -24,7 +25,7 @@ export function footer() {
       <div class="container-x flex flex-col gap-3 py-5 text-meta text-white/60 md:flex-row md:items-center md:justify-between">
         <p>© 2026 Beyond · אבטיפוס Greybox — כל הנתונים פיקטיביים</p>
         <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="מידע משפטי">
-          ${['תקנון ביונד', 'תנאי שימוש', 'מדיניות פרטיות', 'הצהרת נגישות'].map((t) => `<a href="#/" data-action="sim" data-what="${t}" class="focus-ring rounded-sm hover:text-white">${t}</a>`).join('')}
+          ${LEGAL.map((d) => `<a href="#/legal/${d.slug}" class="focus-ring rounded-sm hover:text-white">${d.title}</a>`).join('')}
         </nav>
       </div>
     </div>

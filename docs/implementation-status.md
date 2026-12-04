@@ -346,3 +346,9 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.47.1 — Fix: artifact published without its CSS
 - v6.46 changed the CSS hash (new classes) but only the JS was uploaded, so the artifact referenced a missing stylesheet and rendered unstyled (GitHub Pages was not affected — it builds itself). Uploaded `index-BCI8nrSa.css`, removed the stale one.
 - Process: after every publish, the artifact file list is compared to `dist/` by sha256 (missing / different / extra must all be empty).
+
+## v6.48 — Legal pages (demo text)
+- New route `#/legal/:slug` (`src/pages/legal.js`): תקנון ביונד (`terms`), תנאי שימוש (`terms-of-use`), מדיניות פרטיות (`privacy`), הצהרת נגישות (`accessibility`).
+- Layout: tabs between the four documents · H1 with icon · "updated" date · intro · demo-text notice · sticky table of contents (desktop; stacked on mobile) · numbered sections with numbered clauses (1.1, 1.2…). TOC links scroll in place (hash router) and move focus to the section heading.
+- Footer legal links and the checkout "קראתי ואני מסכים/ה לתקנון ביונד" link point to these pages.
+- **Demo copy only** — placeholder text to show how the pages sit; fictional contact details (03-0000000, *.example). Real documents to come from the client.

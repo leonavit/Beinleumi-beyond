@@ -5,6 +5,7 @@ import { e, ic, money, qs, qsa } from './lib/utils.js';
 import { initLottieIcons } from './lib/lottieIcons.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
+import { legalPage } from './pages/legal.js';
 import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initReview } from './components/reviewToolbar.js';
@@ -27,6 +28,7 @@ const ROUTES = [
   [/^\/profile$/, profilePage, 'פרטים אישיים'],
   [/^\/inquiries$/, inquiriesPage, 'הפניות שלי'],
   [/^\/contact$/, contactPage, 'צור קשר'],
+  [/^\/legal\/([\w-]+)$/, legalPage, 'מידע משפטי', ['slug']],
   [/^\/cart$/, cartPage, 'עגלת קניות'],
   [/^\/checkout\/success$/, successPage, 'אישור הזמנה'],
 ];
@@ -107,7 +109,7 @@ function checkout(subtotal, use) {
     body: `<ul class="divide-y divide-line rounded-md border border-line">${cartLines().map((l) => `<li class="flex justify-between gap-3 p-3 text-sm"><span>${e(l.p.title)} · ${e(optionById(l.p, l.optId).name)} × ${l.qty}</span><span class="font-semibold">${money(unitPrice(l) * l.qty)}</span></li>`).join('')}</ul>
       <dl class="mt-4 space-y-1 text-sm">${use ? `<div class="flex justify-between"><dt>מימוש מהארנק</dt><dd>${money(use)}</dd></div>` : ''}<div class="flex justify-between font-bold"><dt>באשראי</dt><dd>${money(subtotal - use)}</dd></div></dl>
       ${subtotal - use > 0 ? '<p class="mt-4 rounded-md bg-sunken p-3 text-sm">בגרסת הייצור יופיע כאן רכיב התשלום של ספק הסליקה. בפרוטוטייפ לא נאסף אמצעי תשלום.</p>' : ''}
-      <label class="mt-4 flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5" data-terms /> קראתי ואני מסכים/ה לתקנון</label>
+      <label class="mt-4 flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5" data-terms /> קראתי ואני מסכים/ה ל<a href="#/legal/terms" target="_blank" class="font-semibold text-primary underline">תקנון ביונד</a></label>
       <p class="field-error hidden" data-terms-err>יש לאשר את התקנון כדי להמשיך</p>`,
     footer: `<button class="btn btn-secondary" data-modal-close>חזרה</button><button class="btn btn-primary" data-action="place-order" data-use="${use}" data-subtotal="${subtotal}">אישור הזמנה</button>`,
   });
