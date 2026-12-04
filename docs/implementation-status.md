@@ -392,3 +392,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.59 — Placeholder videos on the last three category tiles
 - Until the client sends dedicated videos: ספורט בילוי ופנאי → shows.mp4, המומלצים שלנו → mall.mp4, רכב ביטוח ופיננסיים → food.mp4 (marked TEMP in `TILE_VIDEOS`, home.js). All six tiles now have a hover video.
+
+## v6.60 — Mall atmosphere backgrounds are the default
+- `mallBg` default is now `v2`; saved settings migrate via `themeVer: 4`. The product-image look stays available as "תמונות מוצר".

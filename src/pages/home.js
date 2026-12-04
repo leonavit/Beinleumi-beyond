@@ -13,7 +13,7 @@ import { heroCarousel, leftSlot } from '../components/layout.js';
 function mallGroups() {
   const c = category('mall');
   const cols = collectionsOf('mall');
-  const mallV2 = get().config.mallBg === 'v2';
+  const mallV2 = get().config.mallBg !== 'default';
   const tile = (g, i) => {
     const list = cols.filter((x) => x.group === g.id);
     const big = i === 0;
