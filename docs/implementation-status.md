@@ -377,3 +377,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.55 — Background video on hover: קניון המוצרים tile
 - Same treatment as מתחם האוכל (`video/mall.mp4`, client video re-encoded 640×360 H.264, no audio, 418KB). Videos per tile are mapped in `TILE_VIDEOS` in home.js.
+
+## v6.56 — Background video on hover: הצגות ומופעים tile
+- `video/shows.mp4` (client video, 640×360 H.264, no audio, 187KB) added to `TILE_VIDEOS`.

@@ -34,7 +34,7 @@ function mallGroups() {
 }
 
 // Background videos on hover for category tiles (client-supplied, re-encoded for web).
-const TILE_VIDEOS = { food: 'video/food.mp4', mall: 'video/mall.mp4' };
+const TILE_VIDEOS = { food: 'video/food.mp4', mall: 'video/mall.mp4', shows: 'video/shows.mp4' };
 
 export function homePage() {
   const { modules: m, slots } = get().config;
