@@ -385,3 +385,6 @@ body:has(.related-band) #footer-root footer { margin-top: 0; }
 .theme-check:has(input:checked) { border-color: var(--color-primary); background: var(--color-sunken); }
 .theme-check .check { margin-top: .125rem; }
 .cat-menu__subs:not(.hidden) { display: grid; gap: .25rem; } /* keep .hidden working — the toggle relies on it */
+
+/* Item card border — Theme Options → הגדרות עיצוב → צבע בורדר לאייטמים → V2 */
+html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }

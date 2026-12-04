@@ -358,3 +358,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.49.1 — Fix: sub-category lists all open
 - v6.49 gave `.cat-menu__subs` `display: grid`, which overrode the `hidden` class the chevron toggle uses, so every sub-list was open and the toggle did nothing. The grid now applies only to `.cat-menu__subs:not(.hidden)`. Tested: closed on open, chevron opens and closes.
+
+## v6.50 — Item card border colour
+- Theme Options → הגדרות עיצוב → **צבע בורדר לאייטמים**: ברירת מחדל (line/70) / V2 `#c3cedb`. Stored in `config.border` (`default | v2`), applied as `html[data-border]`.
+- Scope: item cards only — every `.card.card-hover` (item cards compact/full, sub-category tiles, category icon tiles). Panels and account cards keep the system border.

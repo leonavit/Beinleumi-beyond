@@ -24,6 +24,7 @@ const defaults = () => ({
     corners: 'rounded',
     radius: 'md',
     headings: 'start',
+    border: 'default',     // default | v2 — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'static',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)

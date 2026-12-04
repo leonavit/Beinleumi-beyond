@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'default' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -49,6 +49,12 @@ export const RADII = [
   { id: 'md', label: 'בינוני', note: 'ברירת מחדל · כרטיסים 10px · שדות 8px', px: 4 },
   { id: 'sm', label: 'קטן', note: 'כרטיסים 6px · שדות 4px', px: 2 },
 ];
+/* Item card border colour (design block). */
+export const BORDERS = [
+  { id: 'default', label: 'ברירת מחדל', note: 'קו עדין בצבע המערכת', color: 'rgb(220 224 234 / .7)' },
+  { id: 'v2', label: 'V2 · ‎#c3cedb', note: 'בורדר מודגש יותר לכרטיסי האייטמים', color: '#c3cedb' },
+];
+export const borderMode = () => (get().config.border === 'v2' ? 'v2' : 'default');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
   { id: 'start', label: 'ימין', note: 'ברירת מחדל · כותרת מימין, קישור וחיצים משמאל' },
@@ -300,6 +306,23 @@ const BLOCKS = [
           </label>`).join('')}
       </fieldset>
       ${cornerMode() === 'square' ? `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}כשנבחר "ללא פינות מעוגלות" הרדיוס לא חל.</p>` : ''}
+      <p class="mb-2 mt-5 text-sm font-bold">צבע בורדר לאייטמים</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">צבע בורדר לאייטמים</legend>
+        ${BORDERS.map((b) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-border" value="${b.id}" class="sr-only" data-theme="border" ${borderMode() === b.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
+              <span class="theme-preview__card" style="border:1.5px solid ${b.color};background:#fff"></span>
+              <span class="theme-preview__card" style="border:1.5px solid ${b.color};background:#fff"></span>
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${b.label}</span>
+              <span class="block text-sm text-ink-2">${b.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
       <p class="mb-2 mt-5 text-sm font-bold">אייקוני קטגוריות</p>
       <p class="-mt-1 mb-2 text-xs text-ink-3">"קטגוריות BEYOND" בדף הבית, מתחת לסליידר</p>
       <fieldset class="space-y-2">
