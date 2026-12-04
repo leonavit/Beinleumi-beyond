@@ -3,6 +3,7 @@ import { get, set, subscribe } from './lib/state.js';
 import { byId, budgets, orders, optionById } from './lib/data.js';
 import { e, ic, money, qs, qsa } from './lib/utils.js';
 import { initLottieIcons } from './lib/lottieIcons.js';
+import { initTileVideos } from './components/cards.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
 import { legalPage } from './pages/legal.js';
@@ -74,6 +75,7 @@ function render({ keepScroll = false } = {}) {
   initCarousels(main);
   attachSkeletons(main);
   initLottieIcons(main);
+  initTileVideos(main);
   out.after?.();
   syncHeader(path);
   closePopovers();

@@ -369,3 +369,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.52 — External-redemption label: one line, store icon
 - "מימוש באתר בית העסק" on cards: 12px semibold, no wrap (one line down to a 360px screen, checked on all 35 such cards), no icon (v6.53 — the card opens the product page, so no "external" cue).
+
+## v6.54 — Background video on hover: מתחם האוכל tile
+- Home "קטגוריות BEYOND" → מתחם האוכל: on hover/keyboard focus a muted looping background video fades in under a navy shade; icon and label turn white. Video from the client (`video/food.mp4`, re-encoded 640×360 H.264, no audio, 236KB).
+- `iconTile({ video })` + `initTileVideos()`: `preload="none"` (loads on first hover), rewinds on leave; off for `prefers-reduced-motion` and touch devices (no hover).
+- Mall banners (group collage): prepared and shown as preview, not approved — nothing published.
