@@ -389,3 +389,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - `lib/autoHover.js`: "קטגוריות BEYOND" tiles get a simulated hover that moves right → left (DOM order in RTL), one tile every 7s, looping. The active tile gets `.is-auto` (same lift + shadow as `.card-hover:hover`) and a synthetic `mouseenter`, so its background video or Lottie icon plays; `mouseleave` stops it on the next step.
 - Pauses while the user hovers or focuses inside the grid (resumes from the next tile), while the grid is <40% visible, and while the tab is hidden. Off for `prefers-reduced-motion`.
 - Tile videos now also play on touch devices through the automatic hover (previously hover-only).
+
+## v6.59 — Placeholder videos on the last three category tiles
+- Until the client sends dedicated videos: ספורט בילוי ופנאי → shows.mp4, המומלצים שלנו → mall.mp4, רכב ביטוח ופיננסיים → food.mp4 (marked TEMP in `TILE_VIDEOS`, home.js). All six tiles now have a hover video.
