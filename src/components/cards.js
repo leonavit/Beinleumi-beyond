@@ -81,9 +81,9 @@ export const itemCard = (p, variant = 'full') => {
   if (p.kind === 'collection') return collectionCard(p);
   const price = priceLabel(p);
   const title = `<h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>`;
-  // "מימוש באתר בית העסק" is emphasised (bold, brand colour, external-link icon) so it reads as an action, not a footnote.
+  // "מימוש באתר בית העסק" is emphasised (bold, brand colour, store icon — the card itself opens the product page, not the business site); 12px keeps it on one line.
   const priceEl = price ? `<span class="whitespace-nowrap text-lg">${price}</span>`
-    : p.ext === 'buy' ? `<span class="flex min-w-0 items-start gap-1 text-sm font-semibold leading-snug text-primary">${ic('external-link', 'mt-0.5 size-3.5 shrink-0')}<span>${noPriceText(p)}</span></span>`
+    : p.ext === 'buy' ? `<span class="flex min-w-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-primary">${ic('store', 'size-3.5 shrink-0')}<span>${noPriceText(p)}</span></span>`
     : `<span class="text-sm text-ink-3">${noPriceText(p)}</span>`;
   if (variant === 'compact') {
     return `
