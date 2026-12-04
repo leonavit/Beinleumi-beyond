@@ -329,3 +329,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.44 — Top nav: no active underline
 - V3 primary nav: the active page keeps bold text only; the gold underline (inset box-shadow) was removed.
+
+## v6.45 — Footer headings in gold
+- Footer category headings use `text-accent` (Beyond gold #fbbc2c) on the navy footer.

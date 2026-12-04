@@ -9,7 +9,7 @@ import { logo, subLinks } from './header.js';
 export function footer() {
   const col = (c) => `
     <div>
-      <h2 class="text-lg font-semibold"><a href="#/category/${c.slug}" class="focus-ring rounded-sm hover:underline">${e(c.name)}</a></h2>
+      <h2 class="text-lg font-semibold text-accent"><a href="#/category/${c.slug}" class="focus-ring rounded-sm hover:underline">${e(c.name)}</a></h2>
       <span class="mt-3 block h-0.5 w-8 bg-white/50"></span>
       <ul class="mt-4 space-y-3 text-sm text-white/80">${subLinks(c).slice(0, 5).map(([h, l]) => `<li><a href="${h}" class="focus-ring flex items-start gap-1.5 rounded-sm hover:text-white">${ic('chevron-left', 'mt-0.5 size-4 shrink-0')}<span>${e(l)}</span></a></li>`).join('')}</ul>
     </div>`;
