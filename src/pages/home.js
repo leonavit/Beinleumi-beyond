@@ -13,15 +13,18 @@ import { heroCarousel, leftSlot } from '../components/layout.js';
 function mallGroups() {
   const c = category('mall');
   const cols = collectionsOf('mall');
+  const mallV2 = get().config.mallBg === 'v2';
   const tile = (g, i) => {
     const list = cols.filter((x) => x.group === g.id);
     const big = i === 0;
     const img = list[0]?.img;
+    // Theme Options → הגדרות עיצוב → רקעים בקניון → V2: client atmosphere images per group.
+    const src = mallV2 ? `mall/${g.id}.webp` : img ? `${img}-800.webp` : '';
     return `<a href="#/category/mall?group=${g.id}" class="focus-ring group relative isolate block overflow-hidden rounded-2xl bg-primary shadow-card ${big ? 'col-span-2 row-span-2 aspect-square md:aspect-auto' : 'aspect-square'}">
-      ${img ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
-        <img src="${img}-800.webp" alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-img />
+      ${src ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
+        <img src="${src}" alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-img />
       </span>` : ''}
-      <span class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5" aria-hidden="true"></span>
+      <span class="absolute inset-0 ${mallV2 ? 'bg-gradient-to-t from-primary/85 via-primary/25 via-40% to-transparent' : 'bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5'}" aria-hidden="true"></span>
       <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 text-white ${big ? 'sm:p-6 md:p-8' : ''}">
         <span class="grid ${big ? 'size-11' : 'size-9'} place-items-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">${ic(g.icon, big ? 'size-6' : 'size-5')}</span>
         <span class="mt-1 font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>

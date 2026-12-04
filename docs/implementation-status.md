@@ -380,3 +380,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.56 — Background video on hover: הצגות ומופעים tile
 - `video/shows.mp4` (client video, 640×360 H.264, no audio, 187KB) added to `TILE_VIDEOS`.
+
+## v6.57 — Mall backgrounds V2 (atmosphere images)
+- Theme Options → הגדרות עיצוב → **רקעים בקניון**: ברירת מחדל (product image from the group) / V2 · תמונות אווירה. Stored in `config.mallBg` (`default | v2`).
+- V2 uses the client atmosphere images `mall/{electric,electronics,home,fashion,kids}.webp` (electric 1200px for the large tile, others 800px; 24–42KB each) with a lighter bottom shade (`from-primary/85 via-primary/25`) so more of the scene shows while the title stays readable.

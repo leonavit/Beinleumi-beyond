@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'default' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -319,6 +319,24 @@ const BLOCKS = [
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${b.label}</span>
               <span class="block text-sm text-ink-2">${b.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">רקעים בקניון</p>
+      <p class="-mt-1 mb-2 text-xs text-ink-3">בלוק "קניון המוצרים" בדף הבית</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">רקעים בקניון</legend>
+        ${[
+          { id: 'default', label: 'ברירת מחדל', note: 'תמונת מוצר מהקבוצה', img: '' },
+          { id: 'v2', label: 'V2 · תמונות אווירה', note: 'תמונת אווירה ייעודית לכל קבוצה', img: 'mall/electric.webp' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-mallbg" value="${o.id}" class="sr-only" data-theme="mallBg" ${(get().config.mallBg === 'v2' ? 'v2' : 'default') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="padding:0;overflow:hidden;background:${o.img ? `url(${o.img}) center/cover` : '#18285f'}">${o.img ? '' : ic('image', 'size-6 text-white/70 m-auto')}</span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
             </span>
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
