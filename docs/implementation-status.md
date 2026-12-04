@@ -342,3 +342,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.47 — Footer legal links
 - "תקנון" renamed to "תקנון ביונד"; added "תנאי שימוש". Order: תקנון ביונד · תנאי שימוש · מדיניות פרטיות · הצהרת נגישות (simulated links, as before).
+
+## v6.47.1 — Fix: artifact published without its CSS
+- v6.46 changed the CSS hash (new classes) but only the JS was uploaded, so the artifact referenced a missing stylesheet and rendered unstyled (GitHub Pages was not affected — it builds itself). Uploaded `index-BCI8nrSa.css`, removed the stale one.
+- Process: after every publish, the artifact file list is compared to `dist/` by sha256 (missing / different / extra must all be empty).
