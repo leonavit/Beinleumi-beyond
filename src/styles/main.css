@@ -398,3 +398,6 @@ html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
 .tile-video > :not(video):not(.tile-video__shade) { transition: color .35s ease, filter .35s ease; }
 .tile-video.is-playing > :not(video):not(.tile-video__shade) { color: #fff; filter: brightness(0) invert(1); }
 .tile-video.is-playing { border-color: transparent; }
+
+/* Simulated hover on the home category tiles (lib/autoHover.js) — mirrors .card-hover:hover */
+.card-hover.is-auto { translate: 0 -0.125rem; box-shadow: var(--shadow-pop); }

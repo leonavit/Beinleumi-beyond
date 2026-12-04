@@ -4,6 +4,7 @@ import { byId, budgets, orders, optionById } from './lib/data.js';
 import { e, ic, money, qs, qsa } from './lib/utils.js';
 import { initLottieIcons } from './lib/lottieIcons.js';
 import { initTileVideos } from './components/cards.js';
+import { initAutoHover } from './lib/autoHover.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
 import { legalPage } from './pages/legal.js';
@@ -76,6 +77,7 @@ function render({ keepScroll = false } = {}) {
   attachSkeletons(main);
   initLottieIcons(main);
   initTileVideos(main);
+  initAutoHover(main);
   out.after?.();
   syncHeader(path);
   closePopovers();

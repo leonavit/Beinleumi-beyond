@@ -384,3 +384,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.57 — Mall backgrounds V2 (atmosphere images)
 - Theme Options → הגדרות עיצוב → **רקעים בקניון**: ברירת מחדל (product image from the group) / V2 · תמונות אווירה. Stored in `config.mallBg` (`default | v2`).
 - V2 uses the client atmosphere images `mall/{electric,electronics,home,fashion,kids}.webp` (electric 1200px for the large tile, others 800px; 24–42KB each) with a lighter bottom shade (`from-primary/85 via-primary/25`) so more of the scene shows while the title stays readable.
+
+## v6.58 — Automatic hover on the home category tiles
+- `lib/autoHover.js`: "קטגוריות BEYOND" tiles get a simulated hover that moves right → left (DOM order in RTL), one tile every 7s, looping. The active tile gets `.is-auto` (same lift + shadow as `.card-hover:hover`) and a synthetic `mouseenter`, so its background video or Lottie icon plays; `mouseleave` stops it on the next step.
+- Pauses while the user hovers or focuses inside the grid (resumes from the next tile), while the grid is <40% visible, and while the tab is hidden. Off for `prefers-reduced-motion`.
+- Tile videos now also play on touch devices through the automatic hover (previously hover-only).

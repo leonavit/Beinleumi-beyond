@@ -130,9 +130,9 @@ export const iconTile = ({ href, icon, label, animated = false, video = '' }) =>
   </a>`;
 
 /* Background video on hover (home "קטגוריות BEYOND" → מתחם האוכל). Loads on first hover/focus only,
-   plays muted while hovered, fades out and rewinds on leave. Skipped for prefers-reduced-motion and touch. */
+   plays muted while hovered, fades out and rewinds on leave. Skipped for prefers-reduced-motion. */
 export function initTileVideos(root = document) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // touch devices still get it through the automatic hover
   root.querySelectorAll('[data-tile-video]').forEach((tile) => {
     const v = tile.querySelector('video');
     if (!v) return;
