@@ -332,3 +332,10 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.45 — Footer headings in gold
 - Footer category headings use `text-accent` (Beyond gold #fbbc2c) on the navy footer.
+
+## v6.46 — Every benefit lives in a sub-category (picks · leisure · finance)
+- Problem: these categories showed sub-category tiles and, under them, a list titled "כל ההטבות" that held only the benefits listed directly in the category (in finance all 36 were already inside sub-categories, so the list duplicated them).
+- Data: the 12 unassigned benefits got `coll` (picks 7, leisure 5). Judgment calls to confirm with the client: Chromebook + payment ring → תקשורת וסלולר; FreshCup → עוברים דירה; Waterfall → הנחות במעמד החיוב; Hanukkah box, Maori Design menorahs, teachers' thank-you gifts → מסורת באשמורת; WayToGo + Voca Tooki → ילדים ונוער; Cinematheque series → קורסי העשרה; smart watch + fitness plan, Cali app → פינוק וספא.
+- Category page: with sub-category tiles, only benefits not assigned to any tile are listed below, under "הטבות נוספות ב{category}" (none today). The header count still shows all benefits.
+- Sub-category page: own items are shown in full; items pulled in through `link` are capped at 10 (previously the cap could hide own items).
+- Links: footer / V3 menu sub-links for categories with sub-category pages go to those pages; old `?sub=` links open the matching sub-category page. Product page "עוד ב…" uses the benefit's sub-category.

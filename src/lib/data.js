@@ -106,5 +106,7 @@ export function collectionItems(col) {
     (l.colls || []).includes(x.coll) ||
     (l.subs || []).some(([c, s]) => x.category === c && x.subs.includes(s)) ||
     (re && re.test(x.title))));
-  return [...new Map([...own, ...linked].map((x) => [x.id, x])).values()].slice(0, 10); // max 10 per tile
+  // Own items are always shown in full; items pulled in through `link` are capped at 10.
+  const extra = linked.filter((x) => !own.some((o) => o.id === x.id)).slice(0, Math.max(0, 10 - own.length));
+  return [...own, ...extra];
 }

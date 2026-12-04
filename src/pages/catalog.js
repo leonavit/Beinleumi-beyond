@@ -56,31 +56,39 @@ const bindSort = (makeUrl) => document.querySelector('[data-sort]')?.addEventLis
 export function categoryPage({ params, query }) {
   const c = category(params.slug);
   if (!c) return { html: notFound() };
-  return c.groups ? groupedCategory(c, query) : standardCategory(c, query);
+  if (c.groups) return groupedCategory(c, query);
+  // Old ?sub= links in a category whose sub-categories are pages: open that sub-category page.
+  const col = query.sub && collectionsOf(c.slug).find((x) => x.title === query.sub);
+  if (col) return collectionPage({ params: { id: col.id } });
+  return standardCategory(c, query);
 }
 
 /** Standard category: sub-category tiles (if any) + product grid with sub-category chips. */
 function standardCategory(c, query) {
   const sort = query.sort || 'recommended';
   const active = c.subs.includes(query.sub) ? query.sub : '';
-  const all = productsOf(c.slug);
   const cols = collectionsOf(c.slug);
-  const items = sortItems(active ? inSub(c.slug, active) : all, sort);
+  // In a category with sub-category tiles, every benefit lives inside its sub-category (product.coll).
+  // Only a benefit not assigned to any of them is listed under the tiles.
+  const loose = (p) => !cols.some((x) => x.id === p.coll);
+  const all = productsOf(c.slug).filter(loose);
+  const total = productsOf(c.slug).length;
+  const items = sortItems(active ? inSub(c.slug, active).filter(loose) : all, sort);
   const url = (s, so = sort) => `#/category/${c.slug}?${new URLSearchParams({ ...(s ? { sub: s } : {}), ...(so !== 'recommended' ? { sort: so } : {}) })}`;
   const html = `
-    ${backTitle(e(c.name), `${all.length ? `${all.length} הטבות` : ''}${all.length && cols.length ? ' · ' : ''}${cols.length ? `${cols.length} תתי-קטגוריות` : ''}`, c.icon)}
+    ${backTitle(e(c.name), `${total ? `${total} הטבות` : ''}${total && cols.length ? ' · ' : ''}${cols.length ? `${cols.length} תתי-קטגוריות` : ''}`, c.icon)}
     ${cols.length ? `
       <section class="mb-10" aria-labelledby="cols-h">
-        <h2 id="cols-h" class="h3 mb-3">${all.length ? 'תתי-קטגוריות' : 'בחרו תת-קטגוריה'}</h2>
+        <h2 id="cols-h" class="h3 mb-3">בחרו תת-קטגוריה</h2>
         <div class="${TILE_GRID}">${cols.map(collectionCard).join('')}</div>
       </section>` : ''}
     ${all.length ? `
       <section aria-labelledby="prod-h">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 id="prod-h" class="h3">${active ? e(active) : 'כל ההטבות'} <span class="text-sm font-normal text-ink-3">(${items.length})</span></h2>
+          <h2 id="prod-h" class="h3">${active ? e(active) : cols.length ? `הטבות נוספות ב${e(c.name)}` : 'כל ההטבות'} <span class="text-sm font-normal text-ink-3">(${items.length})</span></h2>
           ${sortSelect(sort, all.some((x) => x.perfs))}
         </div>
-        ${c.subs.length > 1 ? `<nav class="mb-6" aria-label="סינון לפי תת-קטגוריה"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+        ${c.subs.length > 1 && !cols.length ? `<nav class="mb-6" aria-label="סינון לפי תת-קטגוריה"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
           ${['', ...c.subs].map((s) => `<li class="shrink-0"><a href="${url(s)}" ${s === active ? 'aria-current="page"' : ''} class="chip aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">${s ? e(s) : 'הכול'}<span class="text-xs opacity-60">${s ? inSub(c.slug, s).length : all.length}</span></a></li>`).join('')}
         </ul></nav>` : ''}
         ${grid(items)}
@@ -295,11 +303,15 @@ export function productPage({ params }) {
   if (p.kind === 'collection') return collectionPage({ params });
   const c = category(p.category);
   const opts = options(p);
-  const related = productsOf(p.category).filter((x) => x.id !== p.id && (!p.subs[0] || x.subs.includes(p.subs[0]))).slice(0, 12);
+  const col = p.coll ? byId(p.coll) : null; // the sub-category page this benefit belongs to
+  const related = (col ? collectionItems(col) : productsOf(p.category).filter((x) => !p.subs[0] || x.subs.includes(p.subs[0])))
+    .filter((x) => x.id !== p.id).slice(0, 12);
+  const relTitle = col ? `עוד ב${col.title}` : p.subs[0] ? `עוד ב${p.subs[0]}` : `עוד ב${c.name}`;
+  const relHref = col ? `#/collection/${col.id}` : `#/category/${c.slug}${p.subs[0] ? `?sub=${encodeURIComponent(p.subs[0])}` : ''}`;
   const longDesc = p.dl > 700;
   // Theme Options → הגדרות עמוד מוצר → V2: related carousels move to a full-width light band under the page.
   const band = get().config.related === 'band';
-  const relatedHtml = related.length ? `<section class="${band ? '' : 'section-gap'}" data-embla aria-labelledby="rel">${sectionHeading({ title: p.subs[0] ? `עוד ב${p.subs[0]}` : `עוד ב${c.name}`, href: `#/category/${c.slug}${p.subs[0] ? `?sub=${encodeURIComponent(p.subs[0])}` : ''}`, controls: true, id: 'rel' })}${productCarousel(related)}</section>` : '';
+  const relatedHtml = related.length ? `<section class="${band ? '' : 'section-gap'}" data-embla aria-labelledby="rel">${sectionHeading({ title: relTitle, href: relHref, controls: true, id: 'rel' })}${productCarousel(related)}</section>` : '';
   const html = `
     <nav class="mb-4 text-meta text-ink-3" aria-label="פירורי לחם"><ol class="flex flex-wrap items-center gap-1">
       <li><a href="#/category/${c.slug}" class="focus-ring rounded-sm hover:text-ink hover:underline">${e(c.name)}</a></li>

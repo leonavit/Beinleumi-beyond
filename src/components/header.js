@@ -34,9 +34,10 @@ const navV3 = () => get().config.nav === 'v3';
 
 /** Second level of a category: sub-categories, groups (mall) or collections. Shared with the footer. */
 export const subLinks = (c) => {
-  if (c.subs?.length) return c.subs.map((sub) => [`#/category/${c.slug}?sub=${encodeURIComponent(sub)}`, sub]);
   if (c.groups?.length) return c.groups.map((g) => [`#/category/${c.slug}?group=${g.id}`, g.name]);
-  return collectionsOf(c.slug).map((x) => [`#/collection/${x.id}`, x.title]);
+  const cols = collectionsOf(c.slug); // a category with sub-category pages links to them, not to a filter
+  if (cols.length) return cols.map((x) => [`#/collection/${x.id}`, x.title]);
+  return (c.subs || []).map((sub) => [`#/category/${c.slug}?sub=${encodeURIComponent(sub)}`, sub]);
 };
 const SUB_MAX = 8;
 /* Theme Options → הגדרות ניווט → "הצג תתי קטגוריות": an arrow beside each category opens its sub-categories. */
