@@ -339,3 +339,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Category page: with sub-category tiles, only benefits not assigned to any tile are listed below, under "הטבות נוספות ב{category}" (none today). The header count still shows all benefits.
 - Sub-category page: own items are shown in full; items pulled in through `link` are capped at 10 (previously the cap could hide own items).
 - Links: footer / V3 menu sub-links for categories with sub-category pages go to those pages; old `?sub=` links open the matching sub-category page. Product page "עוד ב…" uses the benefit's sub-category.
+
+## v6.47 — Footer legal links
+- "תקנון" renamed to "תקנון ביונד"; added "תנאי שימוש". Order: תקנון ביונד · תנאי שימוש · מדיניות פרטיות · הצהרת נגישות (simulated links, as before).
