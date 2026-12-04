@@ -63,7 +63,7 @@ const primaryNav = () => `
     <div class="relative" data-cat-menu>
       <button type="button" class="primary-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu" data-cat-toggle>קטגוריות${ic('chevron-down', 'size-4 transition-transform')}</button>
       <div id="cat-menu" class="nav-dropdown ${showSubs() ? 'nav-dropdown--subs' : ''} hidden">
-        <ul class="p-2">${categories.map(catItem).join('')}</ul>
+        <ul class="space-y-1 p-2">${categories.map(catItem).join('')}</ul>
       </div>
     </div>
     <a href="#/contact" data-nav="/contact" class="primary-nav__link">צור קשר</a>
@@ -88,7 +88,7 @@ const userMenu = () => {
         <span class="grid size-10 place-items-center rounded-full bg-sunken font-bold text-primary">${e(user.firstName.slice(0, 1))}</span>
         <span class="min-w-0"><span class="block font-bold">שלום, ${e(user.firstName)}</span><span class="block text-xs text-ink-3">החשבון שלי</span></span>
       </div>
-      <ul class="p-2">
+      <ul class="space-y-1 p-2">
         ${items.map(([href, i, l]) => `<li><a role="menuitem" href="${href}" data-nav="${href.slice(1)}" data-user-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${href === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
       </ul>
       <div class="border-t border-line p-2">${logoutBtn('').replace('<button', '<button role="menuitem" data-user-link')}</div>

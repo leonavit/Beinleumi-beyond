@@ -352,3 +352,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Layout: tabs between the four documents · H1 with icon · "updated" date · intro · demo-text notice · sticky table of contents (desktop; stacked on mobile) · numbered sections with numbered clauses (1.1, 1.2…). TOC links scroll in place (hash router) and move focus to the section heading.
 - Footer legal links and the checkout "קראתי ואני מסכים/ה לתקנון ביונד" link point to these pages.
 - **Demo copy only** — placeholder text to show how the pages sit; fictional contact details (03-0000000, *.example). Real documents to come from the client.
+
+## v6.49 — Menu item spacing
+- User menu and V3 categories menu: 4px gap between items (`space-y-1`, sub-list `gap: .25rem`) so a hovered item and the active-page item no longer merge into one block.
