@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'default' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -51,10 +51,10 @@ export const RADII = [
 ];
 /* Item card border colour (design block). */
 export const BORDERS = [
-  { id: 'default', label: 'ברירת מחדל', note: 'קו עדין בצבע המערכת', color: 'rgb(220 224 234 / .7)' },
-  { id: 'v2', label: 'V2 · ‎#c3cedb', note: 'בורדר מודגש יותר לכרטיסי האייטמים', color: '#c3cedb' },
+  { id: 'default', label: 'קו עדין', note: 'קו בהיר בצבע המערכת', color: 'rgb(220 224 234 / .7)' },
+  { id: 'v2', label: 'V2 · ‎#c3cedb', note: 'ברירת מחדל · בורדר מודגש לכרטיסי האייטמים', color: '#c3cedb' },
 ];
-export const borderMode = () => (get().config.border === 'v2' ? 'v2' : 'default');
+export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
   { id: 'start', label: 'ימין', note: 'ברירת מחדל · כותרת מימין, קישור וחיצים משמאל' },

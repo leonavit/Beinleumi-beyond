@@ -24,12 +24,12 @@ const defaults = () => ({
     corners: 'rounded',
     radius: 'md',
     headings: 'start',
-    border: 'default',     // default | v2 — item card border colour (Theme Options → הגדרות עיצוב)
+    border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'static',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'compact',    // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 2,
+    themeVer: 3,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -48,6 +48,7 @@ function load() {
     if (s.config && (s.config.themeVer || 1) < 2) {
       Object.assign(s.config, { slider: 'full', container: '1600', nav: 'v3', radius: 'md', themeVer: 2 });
     }
+    if (s.config && s.config.themeVer < 3) Object.assign(s.config, { border: 'v2', themeVer: 3 }); // v6.51: V2 border is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

@@ -362,3 +362,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.50 — Item card border colour
 - Theme Options → הגדרות עיצוב → **צבע בורדר לאייטמים**: ברירת מחדל (line/70) / V2 `#c3cedb`. Stored in `config.border` (`default | v2`), applied as `html[data-border]`.
 - Scope: item cards only — every `.card.card-hover` (item cards compact/full, sub-category tiles, category icon tiles). Panels and account cards keep the system border.
+
+## v6.51 — V2 border default · emphasised external redemption
+- Item card border V2 (`#c3cedb`) is now the default (`THEME_DEFAULTS.border = v2`); saved settings migrate via `themeVer: 3`. The old light line stays available as "קו עדין".
+- Cards without a price whose redemption is on the business site: "מימוש באתר בית העסק" is bold, brand colour, with an external-link icon, and wraps to two lines on narrow cards instead of overflowing. In the compact card the quiet "לפרטים" is dropped for these items — the label is the call to action. "הטבה ללא רכישה" is unchanged.

@@ -81,7 +81,10 @@ export const itemCard = (p, variant = 'full') => {
   if (p.kind === 'collection') return collectionCard(p);
   const price = priceLabel(p);
   const title = `<h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>`;
-  const priceEl = price ? `<span class="whitespace-nowrap text-lg">${price}</span>` : `<span class="text-sm text-ink-3">${noPriceText(p)}</span>`;
+  // "מימוש באתר בית העסק" is emphasised (bold, brand colour, external-link icon) so it reads as an action, not a footnote.
+  const priceEl = price ? `<span class="whitespace-nowrap text-lg">${price}</span>`
+    : p.ext === 'buy' ? `<span class="flex min-w-0 items-start gap-1 text-sm font-semibold leading-snug text-primary">${ic('external-link', 'mt-0.5 size-3.5 shrink-0')}<span>${noPriceText(p)}</span></span>`
+    : `<span class="text-sm text-ink-3">${noPriceText(p)}</span>`;
   if (variant === 'compact') {
     return `
   <article class="card card-hover group relative flex h-full flex-col overflow-hidden">
@@ -91,7 +94,7 @@ export const itemCard = (p, variant = 'full') => {
       ${hasMarket(p) ? `<p class="mt-1 text-sm text-ink-3"><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</p>` : ''}
       <div class="mt-auto flex items-center justify-between gap-2 pt-3">
         ${priceEl}
-        <span class="hidden items-center gap-0.5 text-sm text-ink-3 group-hover:text-primary sm:flex" aria-hidden="true">לפרטים${ic('chevron-left', 'size-4')}</span>
+        ${!price && p.ext === 'buy' ? '' : `<span class="hidden items-center gap-0.5 text-sm text-ink-3 group-hover:text-primary sm:flex" aria-hidden="true">לפרטים${ic('chevron-left', 'size-4')}</span>`}
       </div>
     </div>
   </article>`;
