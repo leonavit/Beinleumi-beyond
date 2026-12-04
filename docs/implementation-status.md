@@ -355,3 +355,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.49 — Menu item spacing
 - User menu and V3 categories menu: 4px gap between items (`space-y-1`, sub-list `gap: .25rem`) so a hovered item and the active-page item no longer merge into one block.
+
+## v6.49.1 — Fix: sub-category lists all open
+- v6.49 gave `.cat-menu__subs` `display: grid`, which overrode the `hidden` class the chevron toggle uses, so every sub-list was open and the toggle did nothing. The grid now applies only to `.cat-menu__subs:not(.hidden)`. Tested: closed on open, chevron opens and closes.
