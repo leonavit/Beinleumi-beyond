@@ -33,6 +33,9 @@ function mallGroups() {
   return `<div class="grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-4">${c.groups.map(tile).join('')}</div>`;
 }
 
+// Background videos on hover for category tiles (client-supplied, re-encoded for web).
+const TILE_VIDEOS = { food: 'video/food.mp4', mall: 'video/mall.mp4' };
+
 export function homePage() {
   const { modules: m, slots } = get().config;
   const showLeft = slots === 'both' || slots === 'left';
@@ -46,7 +49,7 @@ export function homePage() {
       <section class="section-gap" aria-labelledby="sec-cats" data-module="categories">
         ${sectionHeading({ title: 'קטגוריות BEYOND', id: 'sec-cats', cls: 'section-heading--carousel' })}
         <div class="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6">
-          ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: c.slug === 'food' ? 'video/food.mp4' : '' })).join('')}
+          ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })).join('')}
         </div>
       </section>`,
     m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: hanukkah })}</div>`,

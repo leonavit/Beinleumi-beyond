@@ -374,3 +374,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Home "קטגוריות BEYOND" → מתחם האוכל: on hover/keyboard focus a muted looping background video fades in under a navy shade; icon and label turn white. Video from the client (`video/food.mp4`, re-encoded 640×360 H.264, no audio, 236KB).
 - `iconTile({ video })` + `initTileVideos()`: `preload="none"` (loads on first hover), rewinds on leave; off for `prefers-reduced-motion` and touch devices (no hover).
 - Mall banners (group collage): prepared and shown as preview, not approved — nothing published.
+
+## v6.55 — Background video on hover: קניון המוצרים tile
+- Same treatment as מתחם האוכל (`video/mall.mp4`, client video re-encoded 640×360 H.264, no audio, 418KB). Videos per tile are mapped in `TILE_VIDEOS` in home.js.
