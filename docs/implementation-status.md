@@ -415,3 +415,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.65 — New footer logo
 - Footer logo replaced with the client file `logo_footer.svg` (an SVG wrapping an 823×264 PNG; the PNG was extracted to `src/assets/beyond-logo-footer.png`, 62KB). The previous white logo is no longer used. Note: the logotype gradient ends in dark navy, so "ND" has low contrast on the navy footer.
+
+## v6.66 — White footer logo
+- Footer logo replaced with the client file `white_footer_logo.svg` (an 823×264 white PNG extracted to `src/assets/beyond-logo-footer.png`, 39KB). Fixes the low-contrast issue from v6.65.
