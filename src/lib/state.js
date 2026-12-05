@@ -24,6 +24,7 @@ const defaults = () => ({
     corners: 'rounded',
     radius: 'md',
     headings: 'start',
+    headingFx: 'none',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
     mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)

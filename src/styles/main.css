@@ -401,3 +401,6 @@ html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
 
 /* Simulated hover on the home category tiles (lib/autoHover.js) — mirrors .card-hover:hover */
 .card-hover.is-auto { translate: 0 -0.125rem; box-shadow: var(--shadow-pop); }
+
+/* Heading entrance effect — hidden until it scrolls into view and animates (lib/headingFx.js) */
+[data-fx-pending] { opacity: 0; }

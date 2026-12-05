@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'none' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -319,6 +319,28 @@ const BLOCKS = [
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${b.label}</span>
               <span class="block text-sm text-ink-2">${b.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">אנימציית כותרות</p>
+      <p class="-mt-1 mb-2 text-xs text-ink-3">כותרות עמוד וכותרות אזורים — בכניסה למסך</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">אנימציית כותרות</legend>
+        ${[
+          { id: 'none', label: 'ללא', note: 'הכותרות מופיעות מיד' },
+          { id: 'fadeUp', label: 'Fade Up Words', note: 'המילים עולות ומתבהרות אחת אחרי השנייה (GSAP)' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-headingfx" value="${o.id}" class="sr-only" data-theme="headingFx" ${(get().config.headingFx === 'fadeUp' ? 'fadeUp' : 'none') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;align-items:center;justify-content:center;gap:3px">
+              ${o.id === 'fadeUp'
+                ? '<i style="width:14px;height:5px;border-radius:2px;background:#18285f"></i><i style="width:12px;height:5px;border-radius:2px;background:#18285f;opacity:.55;transform:translateY(3px)"></i><i style="width:10px;height:5px;border-radius:2px;background:#18285f;opacity:.2;transform:translateY(6px)"></i>'
+                : '<i style="width:14px;height:5px;border-radius:2px;background:#18285f"></i><i style="width:12px;height:5px;border-radius:2px;background:#18285f"></i><i style="width:10px;height:5px;border-radius:2px;background:#18285f"></i>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
             </span>
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
