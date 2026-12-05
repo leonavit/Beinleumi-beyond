@@ -273,7 +273,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 }
 
 /* Layout V2 (Theme Options → הגדרות פריסה): no side bars; hamburger beside the logo on every screen size. */
-html[data-layout="v2"] #site-header [data-drawer-open] { display: inline-flex; }
+html[data-layout="v2"] #site-header [data-drawer-open]:not(.nav-burger) { display: inline-flex; }
 
 .theme-preview__screen--col { flex-direction: column; justify-content: flex-start; gap: 3px; }
 .theme-preview__topbar { display: flex; align-items: center; gap: 3px; height: 6px; padding-inline: 2px; border-radius: 2px; background: #fff; }
@@ -323,10 +323,8 @@ html[data-corners="square"] .rounded { border-radius: 0; }
 .nav-dropdown { position: absolute; inset-inline-start: 0; top: calc(100% + .5rem); z-index: 60; width: 15rem;
   border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-pop); }
 @media (max-width: 767px) {
-  /* Small screens: the three links wrap to a full-width row under the logo row. */
-  #site-header .container-x:has(.primary-nav) { flex-wrap: wrap; row-gap: 0; }
-  #site-header .primary-nav { order: 10; width: 100%; justify-content: space-between; border-top: 1px solid var(--color-line); padding-block: .25rem; }
-  #site-header .primary-nav__link { padding-inline: .5rem; }
+  /* Small screens: the three links move into the hamburger drawer (button to the right of the logo). */
+  #site-header .primary-nav { display: none; }
 }
 .theme-preview__links { display: flex; gap: 2px; margin-inline-start: 3px; }
 .theme-preview__links span { width: 5px; height: 2px; border-radius: 1px; background: var(--color-primary); }
@@ -404,3 +402,10 @@ html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
 
 /* Heading entrance effect — hidden until it scrolls into view and animates (lib/headingFx.js) */
 [data-fx-pending] { opacity: 0; }
+
+/* Chip rows that scroll sideways: a soft fade on the edge that still has more (set by scrollFade.js). */
+.hscroll[data-fade] {
+  --fade-start: 0px; --fade-end: 0px;
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+  mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+}

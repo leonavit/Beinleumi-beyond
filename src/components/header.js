@@ -121,6 +121,28 @@ export const personalSidebar = () => `
     </div>
   </aside>`;
 
+/* V3 on mobile: the hamburger drawer carries the primary nav's categories as a collapsible list. */
+const drawerCats = () => `
+  <div class="mb-1 border-b border-line pb-2">
+    <button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] hover:bg-sunken" aria-expanded="false" aria-controls="drawer-cats" data-drawer-cats>${ic('layout-grid', 'size-5')}<span class="flex-1 text-start">קטגוריות</span>${ic('chevron-down', 'size-4 transition-transform')}</button>
+    <ul id="drawer-cats" class="hidden space-y-0.5 ps-2">
+      ${categories.map((c) => {
+        const subs = subLinks(c);
+        const id = `drawer-sub-${c.slug}`;
+        return `<li>
+          <div class="flex items-center gap-1">
+            <a href="#/category/${c.slug}" data-drawer-link class="focus-ring flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary">${brandIcon(c.icon, 'size-6 shrink-0')}<span class="min-w-0 flex-1">${e(c.name)}</span></a>
+            ${subs.length ? `<button type="button" class="cat-menu__toggle focus-ring" aria-expanded="false" aria-controls="${id}" aria-label="תתי קטגוריות: ${e(c.name)}" data-sub-toggle>${ic('chevron-down', 'size-4 transition-transform')}</button>` : ''}
+          </div>
+          ${subs.length ? `<ul id="${id}" class="cat-menu__subs hidden">
+            ${subs.slice(0, SUB_MAX).map(([h, l]) => `<li><a href="${h}" data-drawer-link class="cat-menu__sub focus-ring">${e(l)}</a></li>`).join('')}
+            ${subs.length > SUB_MAX ? `<li><a href="#/category/${c.slug}" data-drawer-link class="cat-menu__sub cat-menu__all focus-ring">לכל ${e(c.name)}${ic('chevron-left', 'size-3.5')}</a></li>` : ''}
+          </ul>` : ''}
+        </li>`;
+      }).join('')}
+    </ul>
+  </div>`;
+
 function drawer() {
   return `
   <div id="drawer" class="fixed inset-0 z-[55] hidden" aria-hidden="true">
@@ -132,6 +154,7 @@ function drawer() {
       </div>
       <nav class="flex-1 overflow-y-auto p-3" aria-label="תפריט ראשי">
         <a href="#/" data-drawer-link class="focus-ring mb-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] hover:bg-sunken">${ic('house', 'size-5')}דף הבית</a>
+        ${navV3() ? drawerCats() : ''}
         ${menuList('data-drawer-link')}
       </nav>
       <div class="p-4">${helpCard()}</div>
@@ -146,7 +169,8 @@ export function renderHeader() {
   root.innerHTML = `
   <header class="sticky top-0 z-50 bg-surface/95 text-primary backdrop-blur" id="site-header">
     <div class="container-x flex items-center gap-3 md:gap-6" style="min-height:var(--header-h)">
-      ${navV3() ? '' : `<button class="icon-btn -ms-2 lg:hidden" data-drawer-open aria-label="פתיחת התפריט" aria-controls="drawer">${ic('menu')}</button>`}
+      ${navV3() ? `<button class="nav-burger icon-btn -ms-2 md:hidden" data-drawer-open aria-label="פתיחת התפריט" aria-controls="drawer" aria-expanded="false">${ic('menu')}</button>`
+        : `<button class="icon-btn -ms-2 lg:hidden" data-drawer-open aria-label="פתיחת התפריט" aria-controls="drawer">${ic('menu')}</button>`}
       ${logo()}
       ${navV3() ? primaryNav() : `<nav class="hidden items-center lg:flex" aria-label="ניווט ראשי">
         ${links.map(([h, l], i) => `${i ? '<span class="h-5 w-px bg-line-strong"></span>' : ''}<a href="${h}" class="focus-ring rounded-sm px-4 text-[15px] font-medium hover:text-coral">${l}</a>`).join('')}
@@ -176,6 +200,7 @@ function openDrawer(open) {
   const d = qs('#drawer');
   clearTimeout(drawerTimer);
   d.setAttribute('aria-hidden', String(!open));
+  qs('[data-drawer-open]')?.setAttribute('aria-expanded', String(open));
   document.body.style.overflow = open ? 'hidden' : '';
   if (open) {
     d.classList.remove('hidden');
@@ -217,6 +242,14 @@ function bindHeader() {
     um.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { openUserMenu(false); qs('[data-user-toggle]').focus(); } });
   }
   qs('#drawer').addEventListener('click', (ev) => {
+    const tg = ev.target.closest('[data-drawer-cats], #drawer [data-sub-toggle]');
+    if (tg) {
+      const open = tg.getAttribute('aria-expanded') !== 'true';
+      tg.setAttribute('aria-expanded', String(open));
+      qs(`#${tg.getAttribute('aria-controls')}`).classList.toggle('hidden', !open);
+      [...tg.querySelectorAll('svg, i')].pop()?.classList.toggle('rotate-180', open);
+      return;
+    }
     if (ev.target.closest('[data-drawer-close]') || ev.target.closest('[data-drawer-link]')) openDrawer(false);
   });
   qs('[data-search-form]').addEventListener('submit', (ev) => {
