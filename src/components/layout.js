@@ -58,8 +58,8 @@ export const heroCarousel = (campaigns, { full = false } = {}) => `
         }).join('')}
       </div>
     </div>
-    <button type="button" class="icon-btn absolute top-1/2 start-3 hidden -translate-y-1/2 bg-surface/90 shadow-card md:inline-flex" data-embla-prev aria-label="הקודם">${ic('chevron-right')}</button>
-    <button type="button" class="icon-btn absolute top-1/2 end-3 hidden -translate-y-1/2 bg-surface/90 shadow-card md:inline-flex" data-embla-next aria-label="הבא">${ic('chevron-left')}</button>
+    <button type="button" class="icon-btn !rounded-full absolute top-1/2 start-3 hidden -translate-y-1/2 bg-surface/90 shadow-card md:inline-flex" data-embla-prev aria-label="הקודם">${ic('chevron-right')}</button>
+    <button type="button" class="icon-btn !rounded-full absolute top-1/2 end-3 hidden -translate-y-1/2 bg-surface/90 shadow-card md:inline-flex" data-embla-next aria-label="הבא">${ic('chevron-left')}</button>
     <div class="mt-3 flex justify-center gap-1.5" data-embla-dots></div>
     <p class="sr-only" aria-live="polite" data-embla-live></p>
   </section>`;
