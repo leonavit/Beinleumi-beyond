@@ -39,7 +39,7 @@ export function footer() {
  */
 export const heroCarousel = (campaigns, { full = false } = {}) => `
   <section class="relative max-md:overflow-hidden max-md:rounded-2xl max-md:bg-surface max-md:pb-3 max-md:shadow-card max-md:ring-1 max-md:ring-line" data-embla data-loop="true" aria-roledescription="carousel" aria-label="באנרים" data-module="hero">
-    <div class="embla overflow-hidden md:rounded-2xl">
+    <div class="embla overflow-hidden md:rounded-2xl ${full ? '' : 'md:shadow-card md:ring-1 md:ring-line'}">
       <div class="embla__container">
         ${campaigns.map((c, i) => {
           const text = (cls) => `
