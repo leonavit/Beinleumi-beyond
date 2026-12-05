@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -19,8 +19,8 @@ export const containerCss = () => LAYOUTS.find((l) => l.id === layoutId()).css;
 
 /* Page structures offered in the layout block. Stored in config.slots (shared with the review toolbar). */
 export const STRUCTURES = [
-  { id: 'both', label: 'ברירת מחדל', note: 'סיידבר ימני · תוכן באמצע · בר שמאלי' },
-  { id: 'none', label: 'V2 · תוכן בלבד', note: 'בלי ברי צד. הניווט נפתח מכפתור המבורגר ליד הלוגו' },
+  { id: 'both', label: 'קלאסי · שלוש עמודות', note: 'סיידבר ימני · תוכן באמצע · בר שמאלי' },
+  { id: 'none', label: 'V2 · תוכן בלבד', note: 'ברירת מחדל · בלי ברי צד. הניווט נפתח מכפתור המבורגר ליד הלוגו' },
 ];
 /* V2 (no side bars) shows the hamburger on every screen size — see html[data-layout="v2"] in main.css. */
 export const layoutMode = () => (get().config.slots === 'none' ? 'v2' : 'default');

@@ -443,3 +443,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.74 — Centred-peek mobile carousels by default
 - `mobCarousel: peek` is now the default. `themeVer` 8 migrates saved configs.
+
+## v6.75 — Content-only layout (V2) by default
+- Theme Options → הגדרות פריסה: "V2 · תוכן בלבד" (`slots: none`, no side bars) is now the default. The old default is renamed "קלאסי · שלוש עמודות". `themeVer` 9 migrates saved configs.

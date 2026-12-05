@@ -16,7 +16,7 @@ const defaults = () => ({
   newTx: [],
   config: {
     modules: { ...DEFAULT_MODULES },
-    slots: 'both',          // both | right (personal menu) | left (promo column) | none
+    slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
     mobCarousel: 'peek',    // default | peek — home carousels on mobile (Theme Options)
     container: '1600',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
@@ -34,7 +34,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'compact',    // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 8,
+    themeVer: 9,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -59,6 +59,7 @@ function load() {
     if (s.config && s.config.themeVer < 6) Object.assign(s.config, { slider: 'default', themeVer: 6 }); // v6.69: classic slider is the default
     if (s.config && s.config.themeVer < 7) Object.assign(s.config, { catIcons: 'lottie', headingFx: 'fadeUp', themeVer: 7 }); // v6.71: animated icons + fade-up headings are the default
     if (s.config && s.config.themeVer < 8) Object.assign(s.config, { mobCarousel: 'peek', themeVer: 8 }); // v6.74: centred-peek mobile carousels are the default
+    if (s.config && s.config.themeVer < 9) Object.assign(s.config, { slots: 'none', themeVer: 9 }); // v6.75: content-only layout (V2) is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
