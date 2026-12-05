@@ -24,7 +24,7 @@ const defaults = () => ({
     nav: 'v3',
     corners: 'rounded',
     radius: 'md',
-    headings: 'start',
+    headings: 'center',
     headingFx: 'fadeUp',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
     mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
@@ -34,7 +34,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'compact',    // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 9,
+    themeVer: 10,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -60,6 +60,7 @@ function load() {
     if (s.config && s.config.themeVer < 7) Object.assign(s.config, { catIcons: 'lottie', headingFx: 'fadeUp', themeVer: 7 }); // v6.71: animated icons + fade-up headings are the default
     if (s.config && s.config.themeVer < 8) Object.assign(s.config, { mobCarousel: 'peek', themeVer: 8 }); // v6.74: centred-peek mobile carousels are the default
     if (s.config && s.config.themeVer < 9) Object.assign(s.config, { slots: 'none', themeVer: 9 }); // v6.75: content-only layout (V2) is the default
+    if (s.config && s.config.themeVer < 10) Object.assign(s.config, { headings: 'center', themeVer: 10 }); // v6.76: centred carousel headings are the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

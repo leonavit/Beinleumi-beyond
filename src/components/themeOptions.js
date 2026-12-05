@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -69,8 +69,8 @@ export const mobCarouselMode = () => (get().config.mobCarousel === 'default' ? '
 export const btnGradMode = () => (get().config.btnGrad === 'v2' ? 'v2' : 'default');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
-  { id: 'start', label: 'ימין', note: 'ברירת מחדל · כותרת מימין, קישור וחיצים משמאל' },
-  { id: 'center', label: 'מרכז', note: 'כותרת במרכז, קישור וחיצים משמאל (במובייל מתחת)' },
+  { id: 'start', label: 'ימין', note: 'כותרת מימין, קישור וחיצים משמאל' },
+  { id: 'center', label: 'מרכז', note: 'ברירת מחדל · כותרת במרכז, קישור וחיצים משמאל (במובייל מתחת)' },
 ];
 /* Home category icons (design block): static brand drawings, or Lottie animations that play on hover. */
 export const CAT_ICONS = [
@@ -100,7 +100,7 @@ const cardPreview = (id) => `
   <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
     ${[0, 1].map(() => `<span class="theme-preview__card theme-preview__card--item"><span></span><i></i>${id === 'full' ? '<i></i><b></b>' : '<i class="w-1/2"></i>'}</span>`).join('')}
   </span></span>`;
-export const headingMode = () => (get().config.headings === 'center' ? 'center' : 'start');
+export const headingMode = () => (get().config.headings === 'start' ? 'start' : 'center');
 const headingPreview = (id) => `
   <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__screen--col" style="justify-content:center">
     <span class="theme-preview__heading" style="justify-content:${id === 'center' ? 'center' : 'flex-start'}"><span></span></span>
