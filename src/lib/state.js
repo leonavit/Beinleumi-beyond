@@ -24,6 +24,7 @@ const defaults = () => ({
     corners: 'rounded',
     radius: 'md',
     headings: 'start',
+    colCard: 'default',    // default | v2 — sub-category tile style (Theme Options → הגדרות עיצוב)
     mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)

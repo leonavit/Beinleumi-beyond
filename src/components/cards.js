@@ -60,14 +60,30 @@ const priceLabel = (p) => {
 };
 
 /** Sub-category tile (an image tile from the catalogue that opens a collection). */
-export const collectionCard = (p) => `
+/* Sub-category tile (leads to a category / collection page, not to an item).
+   default — image + title on white (as before).
+   v2      — Theme Options → הגדרות עיצוב → כרטיס תת־קטגוריה: the whole tile is the image with a navy
+             see-through shade and a white title, like the home mall tiles — reads as "a place", not a product. */
+const collectionCardV2 = (p) => `
+  <a href="#/collection/${p.id}" class="card card-hover focus-ring group relative isolate flex aspect-square flex-col justify-end overflow-hidden !border-transparent bg-primary text-white">
+    ${p.img ? `<span class="absolute inset-0 -z-10"><span class="img-frame block size-full !bg-primary" data-img-frame>
+      <img src="${p.img}-800.webp" alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-img />
+    </span></span>` : ''}
+    <span class="absolute inset-0 -z-10 bg-gradient-to-t from-primary/90 via-primary/40 to-primary/0" aria-hidden="true"></span>
+    <span class="flex items-end justify-between gap-2 p-4">
+      <span class="line-clamp-2 text-lg font-bold leading-snug [text-shadow:0_1px_8px_rgb(0_0_0/.35)]">${e(p.title)}</span>
+      <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/20 backdrop-blur-sm transition-colors group-hover:bg-white group-hover:text-primary">${ic('chevron-left', 'size-4')}</span>
+    </span>
+  </a>`;
+
+export const collectionCard = (p) => (get().config.colCard === 'v2' ? collectionCardV2(p) : `
   <a href="#/collection/${p.id}" class="card card-hover focus-ring group flex h-full flex-col overflow-hidden">
     ${pimg(p)}
     <span class="flex flex-1 items-center justify-between gap-2 px-4 py-3">
       <span class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug">${e(p.title)}</span>
       ${ic('chevron-left', 'size-4 shrink-0 text-ink-3 group-hover:text-primary')}
     </span>
-  </a>`;
+  </a>`);
 
 /* ---------- Item card: one component, two variants ----------
    Shared by both: image, title, price scale, market value, the no-price wording and spacing.

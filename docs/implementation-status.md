@@ -399,3 +399,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.61 — ספורט בילוי ופנאי: yoga icon + dedicated video
 - Icon: client Lottie (Lordicon wired-gradient-505 yoga, hover-pinch) recoloured to the brand linear gradient → `lottie/cat-leisure.json`. It has no static line drawing, so `LOTTIE_ONLY` makes the tile use the Lottie in both modes: frozen on the resting frame in "סטטיים" (`data-lottie-still`), animated on hover in "מונפשים". The bicycle no longer flashes before load. Footer / menu still use the line-drawn bicycle (`brandIcon`).
 - Video: `video/leisure.mp4` (client video, 640×360 H.264, no audio, 314KB) replaces the temporary shows.mp4. Still temporary: המומלצים שלנו, רכב ביטוח ופיננסיים.
+
+## v6.62 — Sub-category tile V2 (full image)
+- Theme Options → הגדרות עיצוב → **כרטיס תת־קטגוריה**: ברירת מחדל (image + title on white, like an item card) / V2 · תמונה מלאה. Stored in `config.colCard` (`default | v2`).
+- V2 (`collectionCardV2` in cards.js): square tile, the image covers the whole card (object-cover, zoom on hover), navy see-through shade from the bottom, white bold title and a round frosted chevron that turns white on hover — same language as the home mall tiles, so "goes to a category" reads differently from "goes to an item". Applies everywhere `collectionCard` is used (category pages with tiles, mall groups).
