@@ -3,6 +3,9 @@
 // the animation's resting frame and plays the "default:hover-…" segment on hover / keyboard focus.
 // Source animations: Lordicon "wired-gradient", with the static icons' brand linear gradient (gold → coral → mauve → navy).
 export const LOTTIE_ICONS = ['cat-food', 'cat-mall', 'cat-shows', 'cat-leisure', 'cat-picks', 'cat-finance'];
+// Icons whose only source is the Lottie file (no static line drawing): shown from it in both modes —
+// frozen on the resting frame in "סטטיים" (data-lottie-still), animated on hover in "מונפשים".
+export const LOTTIE_ONLY = ['cat-leisure']; // client yoga icon (wired-gradient-505), v6.61
 
 let player;
 const cache = new Map();
@@ -37,7 +40,7 @@ export async function initLottieIcons(root = document) {
     // play starts there and always returns there when it completes — the loop closes on the first frame.
     const [from, to] = hoverSegment(data);
     anim.addEventListener('DOMLoaded', () => { anim.setSegment(from, to); anim.goToAndStop(0, true); });
-    if (reduce) return;
+    if (reduce || el.hasAttribute('data-lottie-still')) return;
     const host = el.closest('a, button') || el;
     let playing = false;
     const play = () => { if (playing) return; playing = true; anim.goToAndPlay(0, true); };

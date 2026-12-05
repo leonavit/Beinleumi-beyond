@@ -3,7 +3,7 @@ import { e, ic, money } from '../lib/utils.js';
 import { fromPrice, perfDate } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { brandIcon } from './brandIcons.js';
-import { LOTTIE_ICONS } from '../lib/lottieIcons.js';
+import { LOTTIE_ICONS, LOTTIE_ONLY } from '../lib/lottieIcons.js';
 
 export const placeholder = (label, { icon = 'image', cls = 'aspect-[4/3]', iconCls = 'size-8' } = {}) => `
   <div class="ph ${cls}" role="img" aria-label="${e(label)} (תמונה להמחשה)">
@@ -123,8 +123,8 @@ export const listingCard = (p) => itemCard(p, 'full');
 export const iconTile = ({ href, icon, label, animated = false, video = '' }) => `
   <a href="${href}" class="card card-hover focus-ring group flex h-full flex-col items-center justify-start gap-2 px-2 pb-3 pt-4 text-center sm:gap-3 sm:pt-5 ${video ? 'tile-video' : ''}" ${video ? 'data-tile-video' : ''}>
     ${video ? `<video class="tile-video__media" src="${video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="tile-video__shade" aria-hidden="true"></span>` : ''}
-    ${animated && LOTTIE_ICONS.includes(icon)
-    ? `<span class="lottie-icon grid size-[70px] shrink-0 place-items-center sm:size-20" data-lottie="${icon}"><span class="icon-grad grid place-items-center">${brandIcon(icon, 'size-[70px]')}</span></span>`
+    ${(animated || LOTTIE_ONLY.includes(icon)) && LOTTIE_ICONS.includes(icon)
+    ? `<span class="lottie-icon grid size-[70px] shrink-0 place-items-center sm:size-20" data-lottie="${icon}" ${animated ? '' : 'data-lottie-still'}>${LOTTIE_ONLY.includes(icon) ? '' : `<span class="icon-grad grid place-items-center">${brandIcon(icon, 'size-[70px]')}</span>`}</span>`
     : `<span class="icon-grad grid size-[70px] shrink-0 place-items-center transition-transform duration-200 group-hover:-translate-y-0.5 sm:size-20">${icon.startsWith('cat-') ? brandIcon(icon, 'size-[70px]') : ic(icon, 'size-[50px] [stroke-width:1.1]')}</span>`}
     <span class="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight">${e(label)}</span>
   </a>`;

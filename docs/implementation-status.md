@@ -395,3 +395,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.60 — Mall atmosphere backgrounds are the default
 - `mallBg` default is now `v2`; saved settings migrate via `themeVer: 4`. The product-image look stays available as "תמונות מוצר".
+
+## v6.61 — ספורט בילוי ופנאי: yoga icon + dedicated video
+- Icon: client Lottie (Lordicon wired-gradient-505 yoga, hover-pinch) recoloured to the brand linear gradient → `lottie/cat-leisure.json`. It has no static line drawing, so `LOTTIE_ONLY` makes the tile use the Lottie in both modes: frozen on the resting frame in "סטטיים" (`data-lottie-still`), animated on hover in "מונפשים". The bicycle no longer flashes before load. Footer / menu still use the line-drawn bicycle (`brandIcon`).
+- Video: `video/leisure.mp4` (client video, 640×360 H.264, no audio, 314KB) replaces the temporary shows.mp4. Still temporary: המומלצים שלנו, רכב ביטוח ופיננסיים.
