@@ -24,15 +24,15 @@ const defaults = () => ({
     corners: 'rounded',
     radius: 'md',
     headings: 'start',
-    headingFx: 'none',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
+    headingFx: 'fadeUp',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
     mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
-    catIcons: 'static',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
+    catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'compact',    // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 6,
+    themeVer: 7,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -55,6 +55,7 @@ function load() {
     if (s.config && s.config.themeVer < 4) Object.assign(s.config, { mallBg: 'v2', themeVer: 4 }); // v6.60: mall atmosphere backgrounds are the default
     if (s.config && s.config.themeVer < 5) Object.assign(s.config, { colCard: 'v2', themeVer: 5 }); // v6.63: full-image sub-category tiles are the default
     if (s.config && s.config.themeVer < 6) Object.assign(s.config, { slider: 'default', themeVer: 6 }); // v6.69: classic slider is the default
+    if (s.config && s.config.themeVer < 7) Object.assign(s.config, { catIcons: 'lottie', headingFx: 'fadeUp', themeVer: 7 }); // v6.71: animated icons + fade-up headings are the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

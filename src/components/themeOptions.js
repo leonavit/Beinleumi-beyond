@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'none' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -62,8 +62,8 @@ export const HEADINGS = [
 ];
 /* Home category icons (design block): static brand drawings, or Lottie animations that play on hover. */
 export const CAT_ICONS = [
-  { id: 'static', label: 'סטטיים', note: 'ברירת מחדל · אייקוני קו בגרדיאנט המותג' },
-  { id: 'lottie', label: 'מונפשים', note: 'אנימציית Lottie במעבר עכבר או בפוקוס מקלדת' },
+  { id: 'static', label: 'סטטיים', note: 'אייקוני קו בגרדיאנט המותג' },
+  { id: 'lottie', label: 'מונפשים', note: 'ברירת מחדל · אנימציית Lottie במעבר עכבר או בפוקוס מקלדת' },
 ];
 const catIconPreview = (id) => `
   <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;place-items:center">
@@ -329,7 +329,7 @@ const BLOCKS = [
         <legend class="sr-only">אנימציית כותרות</legend>
         ${[
           { id: 'none', label: 'ללא', note: 'הכותרות מופיעות מיד' },
-          { id: 'fadeUp', label: 'Fade Up Words', note: 'המילים עולות ומתבהרות אחת אחרי השנייה (GSAP)' },
+          { id: 'fadeUp', label: 'Fade Up Words', note: 'ברירת מחדל · המילים עולות ומתבהרות אחת אחרי השנייה (GSAP)' },
         ].map((o) => `
           <label class="theme-option">
             <input type="radio" name="theme-headingfx" value="${o.id}" class="sr-only" data-theme="headingFx" ${(get().config.headingFx === 'fadeUp' ? 'fadeUp' : 'none') === o.id ? 'checked' : ''}>

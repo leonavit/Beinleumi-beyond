@@ -431,3 +431,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.70 — Classic slider edge
 - Classic hero slider (≥768px): a 1px `ring-line` border and a soft `shadow-card`, so the white text fade no longer blends into the page on wide screens. Full-width mode unchanged.
+
+## v6.71 — Animated icons + fade-up headings by default
+- Theme Options defaults: category icons → "מונפשים" (Lottie), heading effect → "Fade Up Words" (GSAP). `themeVer` 7 migrates saved configs.
