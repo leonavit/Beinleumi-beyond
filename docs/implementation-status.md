@@ -434,3 +434,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.71 — Animated icons + fade-up headings by default
 - Theme Options defaults: category icons → "מונפשים" (Lottie), heading effect → "Fade Up Words" (GSAP). `themeVer` 7 migrates saved configs.
+
+## v6.72 — Buy-button gradient V2 (logo colours)
+- Theme Options → הגדרות עיצוב → "גרדיאנט כפתורי רכישה": new V2 option (`btnGrad: v2`, `html[data-btn="v2"]`). The gradient was sampled from the BEYOND wordmark (beyond-logo.png on white), left → right: #f2b236 0%, #eea357 18%, #e89273 36%, #c0717c 50%, #8a5870 60%, #644664 72%, #3d3255 85%, #182046 100% (`--brand-gradient-logo`). A light text-shadow keeps the white label readable on the gold end. The default is still the classic gradient.

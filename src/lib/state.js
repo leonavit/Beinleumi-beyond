@@ -27,6 +27,7 @@ const defaults = () => ({
     headingFx: 'fadeUp',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
     mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
+    btnGrad: 'default',    // default | v2 (BEYOND wordmark gradient) — buy buttons (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)

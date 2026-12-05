@@ -64,6 +64,8 @@
   /* Brand gradient (gold → coral → mauve → navy, RTL) */
   --brand-gradient: linear-gradient(to left, #22285e, #8a4d77 32%, #ef917b 66%, #fbbc2c);
   --brand-gradient-btn: linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f);
+  /* Sampled from the BEYOND wordmark (beyond-logo.png on white), B → D, left → right. */
+  --brand-gradient-logo: linear-gradient(to right, #f2b236 0%, #eea357 18%, #e89273 36%, #c0717c 50%, #8a5870 60%, #644664 72%, #3d3255 85%, #182046 100%);
   /* Container widths */
   --container-1600: 1600px;
   --container-1440: 1440px;
@@ -409,3 +411,6 @@ html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
   -webkit-mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
   mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
 }
+
+/* Theme Options → גרדיאנט כפתורי רכישה → V2: the wordmark gradient. */
+html[data-btn="v2"] .btn-brand { background-image: var(--brand-gradient-logo); text-shadow: 0 1px 2px rgb(24 32 70 / .35); }

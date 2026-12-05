@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -55,6 +55,12 @@ export const BORDERS = [
   { id: 'v2', label: 'V2 · ‎#c3cedb', note: 'ברירת מחדל · בורדר מודגש לכרטיסי האייטמים', color: '#c3cedb' },
 ];
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
+/* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
+export const BTN_GRADS = [
+  { id: 'default', label: 'קלאסי', note: 'ברירת מחדל · קורל ← סגול ← נייבי', grad: 'linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f)' },
+  { id: 'v2', label: 'V2 · גרדיאנט הלוגו', note: 'הצבעים נדגמו מהמילה BEYOND בלוגו, משמאל לימין', grad: 'var(--brand-gradient-logo)' },
+];
+export const btnGradMode = () => (get().config.btnGrad === 'v2' ? 'v2' : 'default');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
   { id: 'start', label: 'ימין', note: 'ברירת מחדל · כותרת מימין, קישור וחיצים משמאל' },
@@ -315,6 +321,22 @@ const BLOCKS = [
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
               <span class="theme-preview__card" style="border:1.5px solid ${b.color};background:#fff"></span>
               <span class="theme-preview__card" style="border:1.5px solid ${b.color};background:#fff"></span>
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${b.label}</span>
+              <span class="block text-sm text-ink-2">${b.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">גרדיאנט כפתורי רכישה</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">גרדיאנט כפתורי רכישה</legend>
+        ${BTN_GRADS.map((b) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-btngrad" value="${b.id}" class="sr-only" data-theme="btnGrad" ${btnGradMode() === b.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="align-items:center;justify-content:center">
+              <span style="display:block;width:70%;height:12px;border-radius:999px;background-image:${b.grad}"></span>
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${b.label}</span>
