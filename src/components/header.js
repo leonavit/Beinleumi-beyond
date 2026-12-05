@@ -9,10 +9,10 @@ import { refreshIcons } from '../lib/ui.js';
 
 // Official Beyond logo ("מקבוצת הבינלאומי", updated version supplied by the client 01.12.2026).
 import logoUrl from '../assets/beyond-logo.png';
-import logoWhiteUrl from '../assets/beyond-logo-white.png';
+import logoWhiteUrl from '../assets/beyond-logo-footer.png'; // footer logo (client file logo_footer.svg, embedded PNG)
 export const logo = (cls = '', { invert = false } = {}) => `
   <a href="#/" class="focus-ring flex shrink-0 items-center rounded-md ${cls}" aria-label="Beyond מקבוצת הבינלאומי — לדף הבית">
-    <img src="${invert ? logoWhiteUrl : logoUrl}" alt="Beyond מקבוצת הבינלאומי" class="h-9 w-auto md:h-11" width="835" height="274" />
+    <img src="${invert ? logoWhiteUrl : logoUrl}" alt="Beyond מקבוצת הבינלאומי" class="h-9 w-auto md:h-11" ${invert ? 'width="823" height="264"' : 'width="835" height="274"'} />
   </a>`;
 
 /** Personal menu — the same list in the right column and in the mobile drawer. */

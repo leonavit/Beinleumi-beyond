@@ -412,3 +412,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Theme Options → הגדרות עיצוב → **אנימציית כותרות**: ללא (default) / Fade Up Words. Stored in `config.headingFx` (`none | fadeUp`).
 - `lib/headingFx.js`: page titles (`h1.h1`) and section titles (`.section-heading__title h2`) are split into words with GSAP SplitText (gsap 3.15, bundled) and animated with the client sample — `y: 40, opacity: 0, stagger: .15, duration: .8, ease: power2.out` — the first time each scrolls into view (IntersectionObserver, 20%). The split is reverted on complete.
 - Headings are hidden (`data-fx-pending`) only from JS, so they stay visible if the effect fails; off for `prefers-reduced-motion`. +10KB gzip.
+
+## v6.65 — New footer logo
+- Footer logo replaced with the client file `logo_footer.svg` (an SVG wrapping an 823×264 PNG; the PNG was extracted to `src/assets/beyond-logo-footer.png`, 62KB). The previous white logo is no longer used. Note: the logotype gradient ends in dark navy, so "ND" has low contrast on the navy footer.
