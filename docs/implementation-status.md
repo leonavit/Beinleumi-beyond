@@ -437,3 +437,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.72 — Buy-button gradient V2 (logo colours)
 - Theme Options → הגדרות עיצוב → "גרדיאנט כפתורי רכישה": new V2 option (`btnGrad: v2`, `html[data-btn="v2"]`). The gradient was sampled from the BEYOND wordmark (beyond-logo.png on white), left → right: #f2b236 0%, #eea357 18%, #e89273 36%, #c0717c 50%, #8a5870 60%, #644664 72%, #3d3255 85%, #182046 100% (`--brand-gradient-logo`). A light text-shadow keeps the white label readable on the gold end. The default is still the classic gradient.
+
+## v6.73 — Home carousels on mobile: centred peek (V2)
+- Theme Options → "קרוסלות בעמוד הבית · מובייל": new V2 "מרכז עם הצצה" (`mobCarousel: peek`). Below 640px each home product carousel shows one centred item at 72% width, with the previous item peeking in from the right and the next from the left. The carousel bleeds to the screen edges; side items are scaled to .94 at 70% opacity and the active one is full size (no transition under reduced motion). Embla gets `align: center`, `slidesToScroll: 1` through a breakpoint. Desktop and the default (two per row) are unchanged.

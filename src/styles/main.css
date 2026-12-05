@@ -414,3 +414,14 @@ html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
 
 /* Theme Options → גרדיאנט כפתורי רכישה → V2: the wordmark gradient. */
 html[data-btn="v2"] .btn-brand { background-image: var(--brand-gradient-logo); text-shadow: 0 1px 2px rgb(24 32 70 / .35); }
+
+/* Theme Options → home carousels on mobile → V2: one centred slide, previous/next peek in from the sides. */
+@media (max-width: 639px) {
+  [data-peek] .embla { margin-inline: calc(-1 * var(--gutter)); padding-inline: 0; }
+  [data-peek] .embla__slide { width: 72% !important; }
+  [data-peek] .embla__slide > * { transition: transform .3s ease, opacity .3s ease; transform: scale(.94); opacity: .7; }
+  [data-peek] .embla__slide.is-active > * { transform: none; opacity: 1; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  [data-peek] .embla__slide > * { transition: none; }
+}

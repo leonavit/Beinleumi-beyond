@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'default' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -60,6 +60,12 @@ export const BTN_GRADS = [
   { id: 'default', label: 'קלאסי', note: 'ברירת מחדל · קורל ← סגול ← נייבי', grad: 'linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f)' },
   { id: 'v2', label: 'V2 · גרדיאנט הלוגו', note: 'הצבעים נדגמו מהמילה BEYOND בלוגו, משמאל לימין', grad: 'var(--brand-gradient-logo)' },
 ];
+/* Home carousels on mobile: two per row, or one centred item with its neighbours peeking. */
+export const MOB_CAROUSELS = [
+  { id: 'default', label: 'שני אייטמים', note: 'ברירת מחדל · שני אייטמים בשורה, גלילה בזוגות' },
+  { id: 'peek', label: 'V2 · מרכז עם הצצה', note: 'אייטם אחד במרכז, הקודם מבצבץ מימין והבא משמאל' },
+];
+export const mobCarouselMode = () => (get().config.mobCarousel === 'peek' ? 'peek' : 'default');
 export const btnGradMode = () => (get().config.btnGrad === 'v2' ? 'v2' : 'default');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
@@ -325,6 +331,24 @@ const BLOCKS = [
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${b.label}</span>
               <span class="block text-sm text-ink-2">${b.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">קרוסלות בעמוד הבית · מובייל</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">קרוסלות בעמוד הבית במובייל</legend>
+        ${MOB_CAROUSELS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-mobcarousel" value="${o.id}" class="sr-only" data-theme="mobCarousel" ${mobCarouselMode() === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;align-items:center;gap:3px;overflow:hidden;padding:4px ${o.id === 'peek' ? '0' : '4px'}">
+              ${o.id === 'peek'
+                ? '<span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span><span style="flex:0 0 58%;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span>'
+                : '<span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
             </span>
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}

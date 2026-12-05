@@ -78,7 +78,11 @@ export function initCarousels(root = document) {
   emblas = [];
   qsa('[data-embla]', root).forEach((el) => {
     const viewport = qs('.embla', el);
-    const api = EmblaCarousel(viewport, { direction: 'rtl', align: 'start', loop: el.dataset.loop !== 'false' /* every carousel is infinite; opt out with data-loop="false" */, containScroll: 'trimSnaps', slidesToScroll: 'auto' });
+    const api = EmblaCarousel(viewport, {
+      direction: 'rtl', align: 'start', loop: el.dataset.loop !== 'false' /* every carousel is infinite; opt out with data-loop="false" */, containScroll: 'trimSnaps', slidesToScroll: 'auto',
+      // Theme Options → V2 mobile peek: one centred slide, neighbours peeking on both sides.
+      ...(el.hasAttribute('data-peek') ? { breakpoints: { '(max-width: 639px)': { align: 'center', slidesToScroll: 1, containScroll: false } } } : {}),
+    });
     const prev = qs('[data-embla-prev]', el);
     const next = qs('[data-embla-next]', el);
     const dots = qs('[data-embla-dots]', el);
@@ -98,6 +102,10 @@ export function initCarousels(root = document) {
           b.className = `focus-ring h-2 rounded-full transition-all ${on ? 'w-6 bg-ink' : 'w-2 bg-line-strong hover:bg-ink-3'}`;
           b.setAttribute('aria-current', on ? 'true' : 'false');
         });
+      }
+      if (el.hasAttribute('data-peek')) {
+        const cur = api.selectedScrollSnap();
+        api.slideNodes().forEach((n, i) => n.classList.toggle('is-active', i === cur));
       }
       const live = qs('[data-embla-live]', el);
       if (live) live.textContent = `שקופית ${api.selectedScrollSnap() + 1} מתוך ${api.scrollSnapList().length}`;
