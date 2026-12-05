@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'default' };
+export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -328,11 +328,11 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">כרטיס תת־קטגוריה</legend>
         ${[
-          { id: 'default', label: 'ברירת מחדל', note: 'תמונה וכותרת על רקע לבן, כמו כרטיס פריט' },
-          { id: 'v2', label: 'V2 · תמונה מלאה', note: 'כל הכרטיס תמונה, כיסוי שקוף וכותרת לבנה' },
+          { id: 'default', label: 'כותרת על לבן', note: 'תמונה וכותרת על רקע לבן, כמו כרטיס פריט' },
+          { id: 'v2', label: 'V2 · תמונה מלאה', note: 'ברירת מחדל · כל הכרטיס תמונה, כיסוי שקוף וכותרת לבנה' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-colcard" value="${o.id}" class="sr-only" data-theme="colCard" ${(get().config.colCard === 'v2' ? 'v2' : 'default') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-colcard" value="${o.id}" class="sr-only" data-theme="colCard" ${(get().config.colCard === 'default' ? 'default' : 'v2') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
               ${o.id === 'v2'
                 ? '<span class="theme-preview__card" style="background:linear-gradient(to top,#18285f,#5a6aa0);position:relative"><i style="position:absolute;inset-inline:3px;bottom:4px;height:3px;border-radius:1px;background:#fff"></i></span><span class="theme-preview__card" style="background:linear-gradient(to top,#18285f,#8a4d77);position:relative"><i style="position:absolute;inset-inline:3px;bottom:4px;height:3px;border-radius:1px;background:#fff"></i></span>'

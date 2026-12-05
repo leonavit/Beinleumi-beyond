@@ -76,7 +76,7 @@ const collectionCardV2 = (p) => `
     </span>
   </a>`;
 
-export const collectionCard = (p) => (get().config.colCard === 'v2' ? collectionCardV2(p) : `
+export const collectionCard = (p) => (get().config.colCard !== 'default' ? collectionCardV2(p) : `
   <a href="#/collection/${p.id}" class="card card-hover focus-ring group flex h-full flex-col overflow-hidden">
     ${pimg(p)}
     <span class="flex flex-1 items-center justify-between gap-2 px-4 py-3">

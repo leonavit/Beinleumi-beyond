@@ -403,3 +403,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.62 — Sub-category tile V2 (full image)
 - Theme Options → הגדרות עיצוב → **כרטיס תת־קטגוריה**: ברירת מחדל (image + title on white, like an item card) / V2 · תמונה מלאה. Stored in `config.colCard` (`default | v2`).
 - V2 (`collectionCardV2` in cards.js): square tile, the image covers the whole card (object-cover, zoom on hover), navy see-through shade from the bottom, white bold title and a round frosted chevron that turns white on hover — same language as the home mall tiles, so "goes to a category" reads differently from "goes to an item". Applies everywhere `collectionCard` is used (category pages with tiles, mall groups).
+
+## v6.63 — Finance tile video · V2 sub-category tile default
+- `video/finance.mp4` (client video, 640×360 H.264, no audio, 247KB) replaces the temporary food.mp4 on רכב ביטוח ופיננסיים. Only המומלצים שלנו still uses a placeholder (mall.mp4).
+- Full-image sub-category tile (V2) is now the default (`colCard: v2`); saved settings migrate via `themeVer: 5`. The white-background tile stays available as "כותרת על לבן".
