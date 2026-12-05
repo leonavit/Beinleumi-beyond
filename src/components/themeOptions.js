@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'full', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'none' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'static', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'none' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -106,8 +106,8 @@ const cornerPreview = (id) => `
 
 /* Home hero slider modes. */
 export const SLIDERS = [
-  { id: 'default', label: 'קלאסי', note: 'הסליידר בתוך עמודת התוכן, עם פינות ומרווחים' },
-  { id: 'full', label: 'Full width slider', note: 'ברירת מחדל · מלא מקצה לקצה, ללא ריווחים, מתחת לכותרת' },
+  { id: 'default', label: 'קלאסי', note: 'ברירת מחדל · הסליידר בתוך עמודת התוכן, עם פינות ומרווחים' },
+  { id: 'full', label: 'Full width slider', note: 'מלא מקצה לקצה, ללא ריווחים, מתחת לכותרת' },
 ];
 const sliderPreview = (id) => `
   <span class="theme-preview" aria-hidden="true">

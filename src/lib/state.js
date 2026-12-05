@@ -19,7 +19,7 @@ const defaults = () => ({
     slots: 'both',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
     container: '1600',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
-    slider: 'full',      // default | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
+    slider: 'default',   // default (classic) | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
     nav: 'v3',
     corners: 'rounded',
     radius: 'md',
@@ -32,7 +32,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'static',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'compact',    // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 5,
+    themeVer: 6,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -54,6 +54,7 @@ function load() {
     if (s.config && s.config.themeVer < 3) Object.assign(s.config, { border: 'v2', themeVer: 3 }); // v6.51: V2 border is the default
     if (s.config && s.config.themeVer < 4) Object.assign(s.config, { mallBg: 'v2', themeVer: 4 }); // v6.60: mall atmosphere backgrounds are the default
     if (s.config && s.config.themeVer < 5) Object.assign(s.config, { colCard: 'v2', themeVer: 5 }); // v6.63: full-image sub-category tiles are the default
+    if (s.config && s.config.themeVer < 6) Object.assign(s.config, { slider: 'default', themeVer: 6 }); // v6.69: classic slider is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

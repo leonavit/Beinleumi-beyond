@@ -425,3 +425,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.68 — Mobile hamburger + chip-row fade
 - Navigation V3 on mobile (<768px): the row of three links (home · categories · contact) is replaced by a hamburger to the right of the logo. The drawer adds a collapsible "קטגוריות" list (category icon, optional sub-category toggle) above the general links. Desktop unchanged.
 - Sideways-scrolling chip rows (`.hscroll`, e.g. sub-category filters on category pages): a soft mask fade on whichever edge still has more to scroll (`src/lib/scrollFade.js`, RTL-aware, updates on scroll/resize).
+
+## v6.69 — Classic slider is the default
+- Theme Options → הגדרות סליידר: "קלאסי" (slider inside the content column) is now the default instead of Full width. `themeVer` 6 migrates saved configs to `slider: default`.
