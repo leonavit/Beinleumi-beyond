@@ -43,7 +43,7 @@ export function productSection({ key, title, desc, href, items, layout }) {
   else body = mode === 'carousel' ? productCarousel(items) : productGrid(items.slice(0, 10));
   const carousel = mode === 'carousel' && state === 'normal' && items.length;
   return `
-  <section class="section-gap" aria-labelledby="${id}" ${carousel ? 'data-embla' : ''} ${carousel && get().config.mobCarousel === 'peek' ? 'data-peek' : ''} data-module="${key}">
+  <section class="section-gap" aria-labelledby="${id}" ${carousel ? 'data-embla' : ''} ${carousel && get().config.mobCarousel !== 'default' ? 'data-peek' : ''} data-module="${key}">
     ${sectionHeading({ title, desc, href, controls: carousel, id, cls: 'section-heading--carousel' })}
     ${body}
   </section>`;

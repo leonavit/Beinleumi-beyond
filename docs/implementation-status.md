@@ -440,3 +440,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.73 — Home carousels on mobile: centred peek (V2)
 - Theme Options → "קרוסלות בעמוד הבית · מובייל": new V2 "מרכז עם הצצה" (`mobCarousel: peek`). Below 640px each home product carousel shows one centred item at 72% width, with the previous item peeking in from the right and the next from the left. The carousel bleeds to the screen edges; side items are scaled to .94 at 70% opacity and the active one is full size (no transition under reduced motion). Embla gets `align: center`, `slidesToScroll: 1` through a breakpoint. Desktop and the default (two per row) are unchanged.
+
+## v6.74 — Centred-peek mobile carousels by default
+- `mobCarousel: peek` is now the default. `themeVer` 8 migrates saved configs.

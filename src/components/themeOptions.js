@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'default' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'both', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'start', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -62,10 +62,10 @@ export const BTN_GRADS = [
 ];
 /* Home carousels on mobile: two per row, or one centred item with its neighbours peeking. */
 export const MOB_CAROUSELS = [
-  { id: 'default', label: 'שני אייטמים', note: 'ברירת מחדל · שני אייטמים בשורה, גלילה בזוגות' },
-  { id: 'peek', label: 'V2 · מרכז עם הצצה', note: 'אייטם אחד במרכז, הקודם מבצבץ מימין והבא משמאל' },
+  { id: 'default', label: 'שני אייטמים', note: 'שני אייטמים בשורה, גלילה בזוגות' },
+  { id: 'peek', label: 'V2 · מרכז עם הצצה', note: 'ברירת מחדל · אייטם אחד במרכז, הקודם מבצבץ מימין והבא משמאל' },
 ];
-export const mobCarouselMode = () => (get().config.mobCarousel === 'peek' ? 'peek' : 'default');
+export const mobCarouselMode = () => (get().config.mobCarousel === 'default' ? 'default' : 'peek');
 export const btnGradMode = () => (get().config.btnGrad === 'v2' ? 'v2' : 'default');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
