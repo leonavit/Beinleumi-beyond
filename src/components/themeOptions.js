@@ -59,6 +59,7 @@ export const borderMode = () => (get().config.border === 'default' ? 'default' :
 export const BTN_GRADS = [
   { id: 'default', label: 'קלאסי', note: 'ברירת מחדל · קורל ← סגול ← נייבי', grad: 'linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f)' },
   { id: 'v2', label: 'V2 · גרדיאנט הלוגו', note: 'הצבעים נדגמו מהמילה BEYOND בלוגו, משמאל לימין', grad: 'var(--brand-gradient-logo)' },
+  { id: 'outline', label: 'V3 · מסגרת גרדיאנט', note: 'רקע לבן, טקסט כהה ובורדר בגרדיאנט (כתום ← נייבי)', grad: 'var(--brand-gradient-outline)', outline: true },
 ];
 /* Home carousels on mobile: two per row, or one centred item with its neighbours peeking. */
 export const MOB_CAROUSELS = [
@@ -66,7 +67,7 @@ export const MOB_CAROUSELS = [
   { id: 'peek', label: 'V2 · מרכז עם הצצה', note: 'ברירת מחדל · אייטם אחד במרכז, הקודם מבצבץ מימין והבא משמאל' },
 ];
 export const mobCarouselMode = () => (get().config.mobCarousel === 'default' ? 'default' : 'peek');
-export const btnGradMode = () => (get().config.btnGrad === 'v2' ? 'v2' : 'default');
+export const btnGradMode = () => (['v2', 'outline'].includes(get().config.btnGrad) ? get().config.btnGrad : 'default');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
   { id: 'start', label: 'ימין', note: 'כותרת מימין, קישור וחיצים משמאל' },
@@ -367,7 +368,7 @@ const BLOCKS = [
           <label class="theme-option">
             <input type="radio" name="theme-btngrad" value="${b.id}" class="sr-only" data-theme="btnGrad" ${btnGradMode() === b.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="align-items:center;justify-content:center">
-              <span style="display:block;width:70%;height:12px;border-radius:999px;background-image:${b.grad}"></span>
+              <span style="display:block;width:70%;height:12px;border-radius:999px;${b.outline ? `border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,${b.grad} border-box` : `background-image:${b.grad}`}"></span>
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${b.label}</span>

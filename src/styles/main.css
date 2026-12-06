@@ -65,6 +65,8 @@
   --brand-gradient: linear-gradient(to left, #22285e, #8a4d77 32%, #ef917b 66%, #fbbc2c);
   --brand-gradient-btn: linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f);
   /* Sampled from the BEYOND wordmark (beyond-logo.png on white), B → D, left → right. */
+  /* Sampled from the client's reference button ("טיולים מאורגנים"), border left → right. */
+  --brand-gradient-outline: linear-gradient(to right, #feaf54 0%, #fca06b 18%, #fa947f 38%, #f88e88 48%, #d17d80 58%, #a86a78 68%, #815871 78%, #5a476a 88%, #172a5e 100%);
   --brand-gradient-logo: linear-gradient(to right, #f2b236 0%, #eea357 18%, #e89273 36%, #c0717c 50%, #8a5870 60%, #644664 72%, #3d3255 85%, #182046 100%);
   /* Container widths */
   --container-1600: 1600px;
@@ -437,4 +439,13 @@ html[data-btn="v2"] .btn-brand { background-image: var(--brand-gradient-logo); t
 @keyframes mega-item { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .mega-menu:not(.hidden), .mega-menu:not(.hidden) .mega-menu__item { animation: none; }
+}
+
+/* Theme Options → גרדיאנט כפתורי רכישה → V3: white pill with a gradient border (client reference). */
+html[data-btn="outline"] .btn-brand {
+  border: 2px solid transparent; color: var(--color-primary); text-shadow: none;
+  background: linear-gradient(var(--color-surface), var(--color-surface)) padding-box, var(--brand-gradient-outline) border-box;
+}
+html[data-btn="outline"] .btn-brand:hover, html[data-btn="outline"] .group:hover .btn-brand {
+  filter: none; background: linear-gradient(#fff4ec, #fff4ec) padding-box, var(--brand-gradient-outline) border-box;
 }
