@@ -470,3 +470,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.83 — Page gradient + footer wordmark by default
 - New defaults: `pageBg: all` (#e5ecf5 → #fff on every page) and `footerLogo: on` (wordmark peeking above the footer). `themeVer` 12 migrates saved configs.
+
+## v6.84 — Instant tile videos in the auto-hover loop
+- `autoHover.js` now buffers each tile video before its turn: the first two when the grid comes within 600px of the viewport, then the next tile while the current one plays (7s ahead). Mobile Safari ignores `preload`, so the buffering is forced with a muted, invisible play → pause. The video now appears as soon as the timer switches tiles, with no multi-second wait on mobile.
