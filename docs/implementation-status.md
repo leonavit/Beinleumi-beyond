@@ -482,3 +482,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.87 — Payment ring image
 - `picks-270784` ("טבעת תשלום מעוצבת") image replaced with the client file (hatabaat.webp). The image was padded to a square by extending its edge columns, so nothing is cropped (`catalog/cb0671691946-800.webp`).
+
+## v6.88 — Waterfall image
+- `picks-272961` (Waterfall faucets) image replaced with the client file (waterfall.webp), cropped to a square around the faucet (`catalog/8c33487f48ee-800.webp`).
