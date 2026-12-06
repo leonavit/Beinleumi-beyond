@@ -488,3 +488,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.89 — Itay Levi image
 - Both Itay Levi shows (`shows-272935` ירושלים, `shows-266092` מנורה) now use the client photo (itaylevi.webp), cropped to a top-aligned square.
+
+## v6.90 — Shlomo Artzi image
+- `shows-269890` now uses the client photo (shlomo_artzy.webp), cropped to a top-aligned square.
