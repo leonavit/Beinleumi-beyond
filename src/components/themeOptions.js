@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'none', footerLogo: 'off' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'all', footerLogo: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -62,17 +62,17 @@ export const LOGO_BGS = [
 export const logoBgMode = () => (get().config.logoBg === 'on' ? 'on' : 'off');
 /* Page background gradient (#e5ecf5 → #fff, top to bottom): none, the whole site, or the contact page only. */
 export const PAGE_BGS = [
-  { id: 'none', label: 'לבן', note: 'ברירת מחדל · רקע לבן בכל האתר' },
-  { id: 'all', label: 'V2 · גרדיאנט בכל האתר', note: 'תכלת #e5ecf5 בראש העמוד שהולך ללבן בתחתיתו, בכל העמודים' },
+  { id: 'none', label: 'לבן', note: 'רקע לבן בכל האתר' },
+  { id: 'all', label: 'V2 · גרדיאנט בכל האתר', note: 'ברירת מחדל · תכלת #e5ecf5 בראש העמוד שהולך ללבן בתחתיתו, בכל העמודים' },
   { id: 'contact', label: 'V3 · גרדיאנט בצור קשר', note: 'אותו גרדיאנט, רק בעמוד צור קשר' },
 ];
-export const pageBgMode = () => (['all', 'contact'].includes(get().config.pageBg) ? get().config.pageBg : 'none');
+export const pageBgMode = () => (['none', 'contact'].includes(get().config.pageBg) ? get().config.pageBg : 'all');
 /* BEYOND wordmark peeking above the footer: the top 65% shows, the rest hides behind the footer block. */
 export const FOOTER_LOGOS = [
-  { id: 'off', label: 'ללא', note: 'ברירת מחדל · הפוטר מתחיל ישר אחרי התוכן' },
-  { id: 'on', label: 'V2 · לוגו מבצבץ מעל הפוטר', note: 'המילה BEYOND מעל הפוטר, 65% ממנה גלויים והחלק התחתון מסתתר מאחוריו' },
+  { id: 'off', label: 'ללא', note: 'הפוטר מתחיל ישר אחרי התוכן' },
+  { id: 'on', label: 'V2 · לוגו מבצבץ מעל הפוטר', note: 'ברירת מחדל · המילה BEYOND מעל הפוטר, 65% ממנה גלויים והחלק התחתון מסתתר מאחוריו' },
 ];
-export const footerLogoMode = () => (get().config.footerLogo === 'on' ? 'on' : 'off');
+export const footerLogoMode = () => (get().config.footerLogo === 'off' ? 'off' : 'on');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [

@@ -467,3 +467,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.82 — Full carousel cards by default
 - Theme Options → סגנון כרטיס קרוסלות: "מלא, כמו בעמוד קטגוריה" is now the default. `themeVer` 11 migrates saved configs.
+
+## v6.83 — Page gradient + footer wordmark by default
+- New defaults: `pageBg: all` (#e5ecf5 → #fff on every page) and `footerLogo: on` (wordmark peeking above the footer). `themeVer` 12 migrates saved configs.
