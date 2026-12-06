@@ -464,3 +464,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.81 — BEYOND wordmark peeking above the footer
 - Theme Options → הגדרות עיצוב → "לוגו מעל הפוטר" (`footerLogo: on`, default off). The wordmark (beyond_clean.svg, width min(86vw, 1000px)) sits on the footer top edge with its upper 65% visible; the lower 35% hides behind the footer (a `::before` with z-index -1; the footer has no stacking context). The footer gets matching top margin, `0.65 × logo height + 3rem`.
+
+## v6.82 — Full carousel cards by default
+- Theme Options → סגנון כרטיס קרוסלות: "מלא, כמו בעמוד קטגוריה" is now the default. `themeVer` 11 migrates saved configs.

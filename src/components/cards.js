@@ -131,7 +131,7 @@ export const itemCard = (p, variant = 'full') => {
 };
 
 /** Carousel card — compact by default; Theme Options → הגדרות עיצוב → סגנון כרטיס בקרוסלות can switch it to full. */
-export const productCard = (p) => itemCard(p, get().config.homeCard === 'full' ? 'full' : 'compact');
+export const productCard = (p) => itemCard(p, get().config.homeCard === 'compact' ? 'compact' : 'full');
 /** Category / collection grid card — always full. */
 export const listingCard = (p) => itemCard(p, 'full');
 

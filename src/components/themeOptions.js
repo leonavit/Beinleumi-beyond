@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'none', footerLogo: 'off' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'none', footerLogo: 'off' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -113,8 +113,8 @@ const relatedPreview = (id) => `
   </span></span>`;
 /* Carousel card style (design block): same component as the category grid, compact or full variant. */
 export const CARDS = [
-  { id: 'compact', label: 'קומפקטי', note: 'ברירת מחדל · תמונה, כותרת, מחיר ו"לפרטים"' },
-  { id: 'full', label: 'מלא, כמו בעמוד קטגוריה', note: 'שתי שורות תיאור, שווי שוק וכפתור "לרכישה"' },
+  { id: 'compact', label: 'קומפקטי', note: 'תמונה, כותרת, מחיר ו"לפרטים"' },
+  { id: 'full', label: 'מלא, כמו בעמוד קטגוריה', note: 'ברירת מחדל · שתי שורות תיאור, שווי שוק וכפתור "לרכישה"' },
 ];
 const cardPreview = (id) => `
   <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
@@ -524,7 +524,7 @@ const BLOCKS = [
         <legend class="sr-only">סגנון כרטיס בקרוסלות</legend>
         ${CARDS.map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-homecard" value="${o.id}" class="sr-only" data-theme="homeCard" ${(get().config.homeCard === 'full' ? 'full' : 'compact') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-homecard" value="${o.id}" class="sr-only" data-theme="homeCard" ${(get().config.homeCard === 'compact' ? 'compact' : 'full') === o.id ? 'checked' : ''}>
             ${cardPreview(o.id)}
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
