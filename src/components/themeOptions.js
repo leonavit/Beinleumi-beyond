@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'none' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -60,6 +60,13 @@ export const LOGO_BGS = [
   { id: 'on', label: 'V2 · לוגו ברקע', note: 'המילה BEYOND שקופה ברקע של קטגוריות BEYOND ושל המגה מניו' },
 ];
 export const logoBgMode = () => (get().config.logoBg === 'on' ? 'on' : 'off');
+/* Page background gradient (#e5ecf5 → #fff, top to bottom): none, the whole site, or the contact page only. */
+export const PAGE_BGS = [
+  { id: 'none', label: 'לבן', note: 'ברירת מחדל · רקע לבן בכל האתר' },
+  { id: 'all', label: 'V2 · גרדיאנט בכל האתר', note: 'תכלת #e5ecf5 בראש העמוד שהולך ללבן בתחתיתו, בכל העמודים' },
+  { id: 'contact', label: 'V3 · גרדיאנט בצור קשר', note: 'אותו גרדיאנט, רק בעמוד צור קשר' },
+];
+export const pageBgMode = () => (['all', 'contact'].includes(get().config.pageBg) ? get().config.pageBg : 'none');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
@@ -360,6 +367,20 @@ const BLOCKS = [
                 ? '<span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span><span style="flex:0 0 58%;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span>'
                 : '<span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span>'}
             </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">רקע עמוד</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">רקע עמוד</legend>
+        ${PAGE_BGS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-pagebg" value="${o.id}" class="sr-only" data-theme="pageBg" ${pageBgMode() === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="background:${o.id === 'none' ? '#fff' : 'linear-gradient(to bottom,#e5ecf5 0%,#fff 100%)'}"></span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
               <span class="block text-sm text-ink-2">${o.note}</span>

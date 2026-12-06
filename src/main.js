@@ -13,7 +13,7 @@ import { legalPage } from './pages/legal.js';
 import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initReview } from './components/reviewToolbar.js';
-import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode } from './components/themeOptions.js';
+import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode, pageBgMode } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
 import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage } from './pages/account.js';
@@ -74,6 +74,7 @@ function render({ keepScroll = false } = {}) {
   const y = window.scrollY;
   main.innerHTML = `${out.top || ''}<div class="container-x flex gap-8 py-6 md:py-8">${showRight ? personalSidebar() : ''}<div class="min-w-0 flex-1">${out.html}</div></div>${out.bottom || ''}`;
   document.title = `${title} · Beyond`;
+  document.documentElement.dataset.page = path.split('/')[1] || 'home'; // used by page-scoped theme options (e.g. contact background)
   refreshIcons(main);
   initCarousels(main);
   attachSkeletons(main);
@@ -184,6 +185,7 @@ function applyContainer() {
   document.documentElement.dataset.border = borderMode();
   document.documentElement.dataset.btn = btnGradMode();
   document.documentElement.dataset.logobg = logoBgMode();
+  document.documentElement.dataset.pagebg = pageBgMode();
 }
 
 function boot() {

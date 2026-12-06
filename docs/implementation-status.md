@@ -458,3 +458,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.79 — Logo background option
 - Theme Options → הגדרות עיצוב → "רקע לוגו · קטגוריות BEYOND" (`logoBg: on`, default off). The BEYOND wordmark (client file beyond_clean.svg → `src/assets/beyond-wordmark.webp`, 19KB) is shown at 7% opacity behind the home "קטגוריות BEYOND" block and behind the open mega menu. The mega menu gets more vertical padding in this mode.
+
+## v6.80 — Page background gradient option
+- Theme Options → הגדרות עיצוב → "רקע עמוד" (`pageBg`, default `none`). V2 `all` puts the client gradient (#e5ecf5 → #fff, top to bottom) on the body of every page; V3 `contact` applies it only on the contact page. `render()` now sets `html[data-page]` (first path segment, or `home`) for page-scoped options.

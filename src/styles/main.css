@@ -461,3 +461,10 @@ html[data-logobg="on"] .mega-menu::before {
 }
 html[data-logobg="on"] [data-module="categories"]::before { inset: -1.5rem -1rem; }
 html[data-logobg="on"] .mega-menu > .container-x { padding-block: 2.25rem; }
+
+/* Theme Options → רקע עמוד: #e5ecf5 → #fff top-to-bottom gradient (client spec), on every page or on contact only. */
+html[data-pagebg="all"] body,
+html[data-pagebg="contact"][data-page="contact"] body {
+  background: #e5ecf5;
+  background: linear-gradient(to bottom, #e5ecf5 0%, #fff 100%);
+}
