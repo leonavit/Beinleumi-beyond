@@ -461,3 +461,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.80 — Page background gradient option
 - Theme Options → הגדרות עיצוב → "רקע עמוד" (`pageBg`, default `none`). V2 `all` puts the client gradient (#e5ecf5 → #fff, top to bottom) on the body of every page; V3 `contact` applies it only on the contact page. `render()` now sets `html[data-page]` (first path segment, or `home`) for page-scoped options.
+
+## v6.81 — BEYOND wordmark peeking above the footer
+- Theme Options → הגדרות עיצוב → "לוגו מעל הפוטר" (`footerLogo: on`, default off). The wordmark (beyond_clean.svg, width min(86vw, 1000px)) sits on the footer top edge with its upper 65% visible; the lower 35% hides behind the footer (a `::before` with z-index -1; the footer has no stacking context). The footer gets matching top margin, `0.65 × logo height + 3rem`.

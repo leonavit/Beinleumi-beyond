@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'none' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'none', footerLogo: 'off' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -67,6 +67,12 @@ export const PAGE_BGS = [
   { id: 'contact', label: 'V3 · גרדיאנט בצור קשר', note: 'אותו גרדיאנט, רק בעמוד צור קשר' },
 ];
 export const pageBgMode = () => (['all', 'contact'].includes(get().config.pageBg) ? get().config.pageBg : 'none');
+/* BEYOND wordmark peeking above the footer: the top 65% shows, the rest hides behind the footer block. */
+export const FOOTER_LOGOS = [
+  { id: 'off', label: 'ללא', note: 'ברירת מחדל · הפוטר מתחיל ישר אחרי התוכן' },
+  { id: 'on', label: 'V2 · לוגו מבצבץ מעל הפוטר', note: 'המילה BEYOND מעל הפוטר, 65% ממנה גלויים והחלק התחתון מסתתר מאחוריו' },
+];
+export const footerLogoMode = () => (get().config.footerLogo === 'on' ? 'on' : 'off');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
@@ -381,6 +387,23 @@ const BLOCKS = [
           <label class="theme-option">
             <input type="radio" name="theme-pagebg" value="${o.id}" class="sr-only" data-theme="pageBg" ${pageBgMode() === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="background:${o.id === 'none' ? '#fff' : 'linear-gradient(to bottom,#e5ecf5 0%,#fff 100%)'}"></span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">לוגו מעל הפוטר</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">לוגו מבצבץ מעל הפוטר</legend>
+        ${FOOTER_LOGOS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-footerlogo" value="${o.id}" class="sr-only" data-theme="footerLogo" ${footerLogoMode() === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+              ${o.id === 'on' ? '<span style="display:block;text-align:center;font-weight:800;letter-spacing:.08em;font-size:15px;line-height:1;margin-bottom:-6px;color:#c98a7a">BEYOND</span>' : ''}
+              <span style="display:block;height:40%;background:#18285f;position:relative"></span>
+            </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
               <span class="block text-sm text-ink-2">${o.note}</span>

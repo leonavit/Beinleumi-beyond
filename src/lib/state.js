@@ -18,6 +18,7 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
+    footerLogo: 'off',      // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'none',         // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
     megaMenu: 'off',        // on | off — "קטגוריות" opens a mega menu with the category tiles (Theme Options, nav V3)
