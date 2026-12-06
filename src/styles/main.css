@@ -449,3 +449,15 @@ html[data-btn="outline"] .btn-brand {
 html[data-btn="outline"] .btn-brand:hover, html[data-btn="outline"] .group:hover .btn-brand {
   filter: none; background: linear-gradient(#fff4ec, #fff4ec) padding-box, var(--brand-gradient-outline) border-box;
 }
+
+/* Theme Options → רקע לוגו: the BEYOND wordmark (client file beyond_clean.svg), faded, behind
+   the home "קטגוריות BEYOND" block and the open mega menu. */
+html[data-logobg="on"] [data-module="categories"] { position: relative; isolation: isolate; }
+html[data-logobg="on"] .mega-menu { isolation: isolate; }
+html[data-logobg="on"] [data-module="categories"]::before,
+html[data-logobg="on"] .mega-menu::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0; background: url('../assets/beyond-wordmark.webp') center / min(92%, 1100px) auto no-repeat; opacity: .07;
+}
+html[data-logobg="on"] [data-module="categories"]::before { inset: -1.5rem -1rem; }
+html[data-logobg="on"] .mega-menu > .container-x { padding-block: 2.25rem; }

@@ -455,3 +455,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.78 — Buy-button V3: gradient outline
 - Theme Options → גרדיאנט כפתורי רכישה: new "V3 · מסגרת גרדיאנט" (`btnGrad: outline`). White pill, navy text and a 2px gradient border sampled from the client reference ("טיולים מאורגנים"), left → right: #feaf54, #fca06b 18%, #fa947f 38%, #f88e88 48%, #d17d80 58%, #a86a78 68%, #815871 78%, #5a476a 88%, #172a5e (`--brand-gradient-outline`). On hover the fill turns a soft peach (#fff4ec).
+
+## v6.79 — Logo background option
+- Theme Options → הגדרות עיצוב → "רקע לוגו · קטגוריות BEYOND" (`logoBg: on`, default off). The BEYOND wordmark (client file beyond_clean.svg → `src/assets/beyond-wordmark.webp`, 19KB) is shown at 7% opacity behind the home "קטגוריות BEYOND" block and behind the open mega menu. The mega menu gets more vertical padding in this mode.

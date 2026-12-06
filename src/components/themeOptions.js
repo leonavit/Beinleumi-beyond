@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'compact', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -54,6 +54,12 @@ export const BORDERS = [
   { id: 'default', label: 'קו עדין', note: 'קו בהיר בצבע המערכת', color: 'rgb(220 224 234 / .7)' },
   { id: 'v2', label: 'V2 · ‎#c3cedb', note: 'ברירת מחדל · בורדר מודגש לכרטיסי האייטמים', color: '#c3cedb' },
 ];
+/* Faded BEYOND wordmark behind the "קטגוריות BEYOND" block and the mega menu. */
+export const LOGO_BGS = [
+  { id: 'off', label: 'ללא', note: 'ברירת מחדל · רקע נקי' },
+  { id: 'on', label: 'V2 · לוגו ברקע', note: 'המילה BEYOND שקופה ברקע של קטגוריות BEYOND ושל המגה מניו' },
+];
+export const logoBgMode = () => (get().config.logoBg === 'on' ? 'on' : 'off');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
@@ -354,6 +360,20 @@ const BLOCKS = [
                 ? '<span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span><span style="flex:0 0 58%;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span>'
                 : '<span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span>'}
             </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">רקע לוגו · קטגוריות BEYOND</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">רקע לוגו באזור קטגוריות BEYOND</legend>
+        ${LOGO_BGS.map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-logobg" value="${o.id}" class="sr-only" data-theme="logoBg" ${logoBgMode() === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.08em;font-size:15px;color:${o.id === 'on' ? 'rgb(24 40 95 / .18)' : 'transparent'}">BEYOND</span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
               <span class="block text-sm text-ink-2">${o.note}</span>
