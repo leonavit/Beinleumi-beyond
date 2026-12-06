@@ -473,3 +473,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.84 — Instant tile videos in the auto-hover loop
 - `autoHover.js` now buffers each tile video before its turn: the first two when the grid comes within 600px of the viewport, then the next tile while the current one plays (7s ahead). Mobile Safari ignores `preload`, so the buffering is forced with a muted, invisible play → pause. The video now appears as soon as the timer switches tiles, with no multi-second wait on mobile.
+
+## v6.85 — Gradient-outline buy buttons by default
+- Theme Options → גרדיאנט כפתורי רכישה: "V3 · מסגרת גרדיאנט" (`btnGrad: outline`) is now the default. `themeVer` 13 migrates saved configs.

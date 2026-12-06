@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'default', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'all', footerLogo: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'all', footerLogo: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -76,9 +76,9 @@ export const footerLogoMode = () => (get().config.footerLogo === 'off' ? 'off' :
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
-  { id: 'default', label: 'קלאסי', note: 'ברירת מחדל · קורל ← סגול ← נייבי', grad: 'linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f)' },
+  { id: 'default', label: 'קלאסי', note: 'קורל ← סגול ← נייבי', grad: 'linear-gradient(to left, #18285f, #6b4a7a 55%, #d9846f)' },
   { id: 'v2', label: 'V2 · גרדיאנט הלוגו', note: 'הצבעים נדגמו מהמילה BEYOND בלוגו, משמאל לימין', grad: 'var(--brand-gradient-logo)' },
-  { id: 'outline', label: 'V3 · מסגרת גרדיאנט', note: 'רקע לבן, טקסט כהה ובורדר בגרדיאנט (כתום ← נייבי)', grad: 'var(--brand-gradient-outline)', outline: true },
+  { id: 'outline', label: 'V3 · מסגרת גרדיאנט', note: 'ברירת מחדל · רקע לבן, טקסט כהה ובורדר בגרדיאנט (כתום ← נייבי)', grad: 'var(--brand-gradient-outline)', outline: true },
 ];
 /* Home carousels on mobile: two per row, or one centred item with its neighbours peeking. */
 export const MOB_CAROUSELS = [
@@ -86,7 +86,7 @@ export const MOB_CAROUSELS = [
   { id: 'peek', label: 'V2 · מרכז עם הצצה', note: 'ברירת מחדל · אייטם אחד במרכז, הקודם מבצבץ מימין והבא משמאל' },
 ];
 export const mobCarouselMode = () => (get().config.mobCarousel === 'default' ? 'default' : 'peek');
-export const btnGradMode = () => (['v2', 'outline'].includes(get().config.btnGrad) ? get().config.btnGrad : 'default');
+export const btnGradMode = () => (['default', 'v2'].includes(get().config.btnGrad) ? get().config.btnGrad : 'outline');
 /* Carousel heading alignment (design block). */
 export const HEADINGS = [
   { id: 'start', label: 'ימין', note: 'כותרת מימין, קישור וחיצים משמאל' },

@@ -32,13 +32,13 @@ const defaults = () => ({
     headingFx: 'fadeUp',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
     mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
-    btnGrad: 'default',    // default | v2 (BEYOND wordmark gradient) | outline (white + gradient border) — buy buttons (Theme Options → הגדרות עיצוב)
+    btnGrad: 'outline',    // default | v2 (BEYOND wordmark gradient) | outline (white + gradient border) — buy buttons (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 12,
+    themeVer: 13,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -67,6 +67,7 @@ function load() {
     if (s.config && s.config.themeVer < 10) Object.assign(s.config, { headings: 'center', themeVer: 10 }); // v6.76: centred carousel headings are the default
     if (s.config && s.config.themeVer < 11) Object.assign(s.config, { homeCard: 'full', themeVer: 11 }); // v6.82: full carousel cards are the default
     if (s.config && s.config.themeVer < 12) Object.assign(s.config, { pageBg: 'all', footerLogo: 'on', themeVer: 12 }); // v6.83: page gradient + footer wordmark are the default
+    if (s.config && s.config.themeVer < 13) Object.assign(s.config, { btnGrad: 'outline', themeVer: 13 }); // v6.85: gradient-outline buy buttons are the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
