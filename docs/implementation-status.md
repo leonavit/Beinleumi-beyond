@@ -449,3 +449,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.76 — Centred carousel headings by default
 - Theme Options → יישור כותרות קרוסלות: "מרכז" is now the default. `themeVer` 10 migrates saved configs.
+
+## v6.77 — Mega menu option
+- Theme Options → הגדרות ניווט → checkbox "מגה מניו" (`megaMenu: on`, nav V3 only, default off). "קטגוריות" opens a full-width panel under the header instead of the dropdown. The panel holds the six "קטגוריות BEYOND" tiles (same `iconTile`, with Lottie icons and hover videos initialised on first open), which drop in from the top one after another (70ms stagger, right → left). It closes on outside click, Esc or link click. Reduced motion: no animation. `TILE_VIDEOS` moved to cards.js and is shared with the home grid. The header re-renders when `megaMenu`/`catIcons` change.

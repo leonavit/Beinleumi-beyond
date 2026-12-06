@@ -136,6 +136,12 @@ export const productCard = (p) => itemCard(p, get().config.homeCard === 'full' ?
 export const listingCard = (p) => itemCard(p, 'full');
 
 /** Icon tile — categories and shortcuts. */
+/* Hover background videos for the "קטגוריות BEYOND" tiles (home grid + mega menu). */
+export const TILE_VIDEOS = {
+  food: 'video/food.mp4', mall: 'video/mall.mp4', shows: 'video/shows.mp4', leisure: 'video/leisure.mp4', finance: 'video/finance.mp4',
+  // TEMP placeholder until the client sends a dedicated video — reuses an existing one.
+  picks: 'video/mall.mp4',
+};
 export const iconTile = ({ href, icon, label, animated = false, video = '' }) => `
   <a href="${href}" class="card card-hover focus-ring group flex h-full flex-col items-center justify-start gap-2 px-2 pb-3 pt-4 text-center sm:gap-3 sm:pt-5 ${video ? 'tile-video' : ''}" ${video ? 'data-tile-video' : ''}>
     ${video ? `<video class="tile-video__media" src="${video}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="tile-video__shade" aria-hidden="true"></span>` : ''}

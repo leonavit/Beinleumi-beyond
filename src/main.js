@@ -197,7 +197,7 @@ function boot() {
   watchHeader();
   document.addEventListener('click', onAction);
   window.addEventListener('hashchange', () => render());
-  const navKey = () => `${get().config.nav}|${get().config.navSubs}`; // header re-renders when either changes
+  const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.catIcons}`; // header re-renders when any changes
   let nav = navKey();
   subscribe((type) => {
     if (type === 'config' || type === 'reset') { applyContainer(); render({ keepScroll: true }); }

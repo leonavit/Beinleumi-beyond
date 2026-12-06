@@ -3,7 +3,7 @@ import { categories, campaigns, category, productsOf, collectionsOf, inCategory,
 import { get } from '../lib/state.js';
 import { e, ic } from '../lib/utils.js';
 import { productSection, sectionHeading } from '../components/common.js';
-import { iconTile } from '../components/cards.js';
+import { iconTile, TILE_VIDEOS } from '../components/cards.js';
 import { heroCarousel, leftSlot } from '../components/layout.js';
 
 /**
@@ -37,11 +37,6 @@ function mallGroups() {
 }
 
 // Background videos on hover for category tiles (client-supplied, re-encoded for web).
-const TILE_VIDEOS = {
-  food: 'video/food.mp4', mall: 'video/mall.mp4', shows: 'video/shows.mp4', leisure: 'video/leisure.mp4', finance: 'video/finance.mp4',
-  // TEMP placeholder until the client sends a dedicated video — reuses an existing one.
-  picks: 'video/mall.mp4',
-};
 
 export function homePage() {
   const { modules: m, slots } = get().config;

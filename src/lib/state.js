@@ -18,6 +18,7 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
+    megaMenu: 'off',        // on | off — "קטגוריות" opens a mega menu with the category tiles (Theme Options, nav V3)
     mobCarousel: 'peek',    // default | peek — home carousels on mobile (Theme Options)
     container: '1600',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
     slider: 'default',   // default (classic) | full (edge-to-edge hero) — Theme Options → הגדרות סליידר

@@ -6,6 +6,8 @@ import { brandIcon } from './brandIcons.js';
 import { cartCount, get } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons } from '../lib/ui.js';
+import { iconTile, TILE_VIDEOS, initTileVideos } from './cards.js';
+import { initLottieIcons } from '../lib/lottieIcons.js';
 
 // Official Beyond logo ("מקבוצת הבינלאומי", updated version supplied by the client 01.12.2026).
 import logoUrl from '../assets/beyond-logo.png';
@@ -42,6 +44,16 @@ export const subLinks = (c) => {
 const SUB_MAX = 8;
 /* Theme Options → הגדרות ניווט → "הצג תתי קטגוריות": an arrow beside each category opens its sub-categories. */
 const showSubs = () => get().config.navSubs === 'on';
+/* Theme Options → mega menu: "קטגוריות" opens a full-width panel with the home "קטגוריות BEYOND" tiles. */
+const megaOn = () => navV3() && get().config.megaMenu === 'on';
+const megaMenu = () => `
+  <div id="mega-menu" class="mega-menu hidden" role="region" aria-label="קטגוריות">
+    <div class="container-x py-5">
+      <div class="grid grid-cols-3 gap-3 lg:grid-cols-6 lg:gap-4">
+        ${categories.map((c, i) => `<div class="mega-menu__item" style="--i:${i}">${iconTile({ href: `#/category/${c.slug}`, icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })}</div>`).join('')}
+      </div>
+    </div>
+  </div>`;
 const catItem = (c) => {
   const subs = showSubs() ? subLinks(c) : [];
   const link = `<a href="#/category/${c.slug}" data-nav="/category/${c.slug}" data-cat-link class="cat-menu__link focus-ring">${brandIcon(c.icon, 'size-6 shrink-0')}<span class="min-w-0 flex-1">${e(c.name)}</span></a>`;
@@ -61,10 +73,10 @@ const primaryNav = () => `
   <nav class="primary-nav" aria-label="ניווט ראשי">
     <a href="#/" data-nav="/" class="primary-nav__link">דף הבית</a>
     <div class="relative" data-cat-menu>
-      <button type="button" class="primary-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="cat-menu" data-cat-toggle>קטגוריות${ic('chevron-down', 'size-4 transition-transform')}</button>
-      <div id="cat-menu" class="nav-dropdown ${showSubs() ? 'nav-dropdown--subs' : ''} hidden">
+      <button type="button" class="primary-nav__link" aria-haspopup="true" aria-expanded="false" aria-controls="${megaOn() ? 'mega-menu' : 'cat-menu'}" data-cat-toggle>קטגוריות${ic('chevron-down', 'size-4 transition-transform')}</button>
+      ${megaOn() ? '' : `<div id="cat-menu" class="nav-dropdown ${showSubs() ? 'nav-dropdown--subs' : ''} hidden">
         <ul class="space-y-1 p-2">${categories.map(catItem).join('')}</ul>
-      </div>
+      </div>`}
     </div>
     <a href="#/contact" data-nav="/contact" class="primary-nav__link">צור קשר</a>
   </nav>`;
@@ -188,6 +200,7 @@ export function renderHeader() {
       </div>
     </div>
     <div class="brand-line"></div>
+    ${megaOn() ? megaMenu() : ''}
   </header>
   ${drawer()}`;
   refreshIcons(root);
@@ -216,7 +229,17 @@ function bindHeader() {
   qs('[data-drawer-open]')?.addEventListener('click', () => openDrawer(true));
   const cm = qs('[data-cat-menu]');
   if (cm) {
-    const toggle = (open) => { qs('#cat-menu').classList.toggle('hidden', !open); const b = qs('[data-cat-toggle]'); b.setAttribute('aria-expanded', String(open)); qs('svg, i', b)?.classList.toggle('rotate-180', open); };
+    const panel = qs('#mega-menu') || qs('#cat-menu');
+    let megaReady = false;
+    const toggle = (open) => {
+      panel.classList.toggle('hidden', !open);
+      const b = qs('[data-cat-toggle]'); b.setAttribute('aria-expanded', String(open)); qs('svg, i', b)?.classList.toggle('rotate-180', open);
+      if (open && panel.id === 'mega-menu' && !megaReady) { megaReady = true; initLottieIcons(panel); initTileVideos(panel); }
+    };
+    if (panel.id === 'mega-menu') {
+      panel.addEventListener('click', (ev) => { if (ev.target.closest('a')) toggle(false); });
+      panel.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { toggle(false); qs('[data-cat-toggle]').focus(); } });
+    }
     cm.addEventListener('click', (ev) => {
       const sub = ev.target.closest('[data-sub-toggle]');
       if (sub) {
@@ -226,10 +249,10 @@ function bindHeader() {
         qs('svg, i', sub)?.classList.toggle('rotate-180', open);
         return;
       }
-      if (ev.target.closest('[data-cat-toggle]')) toggle(qs('#cat-menu').classList.contains('hidden'));
+      if (ev.target.closest('[data-cat-toggle]')) toggle(panel.classList.contains('hidden'));
       else if (ev.target.closest('[data-cat-link]')) toggle(false);
     });
-    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-cat-menu]')) toggle(false); });
+    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-cat-menu], #mega-menu')) toggle(false); });
     cm.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { toggle(false); qs('[data-cat-toggle]').focus(); } });
   }
   const um = qs('[data-user-menu]');
