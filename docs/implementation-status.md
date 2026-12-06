@@ -479,3 +479,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.86 — Papa John's Hanukkah image
 - `food-272569` ("פאפא גונס לחנוכה 2026") image replaced with the client file (papajones.webp), cropped to a square that keeps the logo and pizza, then upscaled to 800px (`catalog/8ec0d4e3f8ce-800.webp`).
+
+## v6.87 — Payment ring image
+- `picks-270784` ("טבעת תשלום מעוצבת") image replaced with the client file (hatabaat.webp). The image was padded to a square by extending its edge columns, so nothing is cropped (`catalog/cb0671691946-800.webp`).
