@@ -485,3 +485,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.88 — Waterfall image
 - `picks-272961` (Waterfall faucets) image replaced with the client file (waterfall.webp), cropped to a square around the faucet (`catalog/8c33487f48ee-800.webp`).
+
+## v6.89 — Itay Levi image
+- Both Itay Levi shows (`shows-272935` ירושלים, `shows-266092` מנורה) now use the client photo (itaylevi.webp), cropped to a top-aligned square.
