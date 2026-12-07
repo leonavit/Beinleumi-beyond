@@ -491,3 +491,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.90 — Shlomo Artzi image
 - `shows-269890` now uses the client photo (shlomo_artzy.webp), cropped to a top-aligned square.
+
+## v6.91 — New pages open at the top
+- Bug: clicking a related product at the bottom of a product page opened the new page mid-way. The router's `scrollTo(0,0)` was animated by `html { scroll-behavior: smooth }` and could be cut short. Route changes now scroll with `behavior: instant`, re-checked on the next frame, and `history.scrollRestoration` is set to `manual`.

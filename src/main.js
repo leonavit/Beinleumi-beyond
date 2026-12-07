@@ -88,8 +88,14 @@ function render({ keepScroll = false } = {}) {
   closePopovers();
   closeModal();
   document.body.style.overflow = '';
-  if (keepScroll) window.scrollTo(0, y);
-  else if (path !== lastPath) { window.scrollTo(0, 0); if (lastPath !== null) main.focus({ preventScroll: true }); }
+  // Page changes jump straight to the top. `behavior: 'instant'` overrides html { scroll-behavior: smooth }: a smooth
+  // scroll from the bottom of a long page (e.g. a "related products" card) could be cut short and leave the new page mid-way.
+  if (keepScroll) window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+  else if (path !== lastPath) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    requestAnimationFrame(() => { if (window.scrollY) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
+    if (lastPath !== null) main.focus({ preventScroll: true });
+  }
   lastPath = path;
 }
 
@@ -200,6 +206,7 @@ function boot() {
   initSkeletons();
   watchHeader();
   document.addEventListener('click', onAction);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // the router owns scroll position
   window.addEventListener('hashchange', () => render());
   const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.catIcons}`; // header re-renders when any changes
   let nav = navKey();
