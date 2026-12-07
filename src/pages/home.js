@@ -44,6 +44,31 @@ export function homePage() {
   const hanukkah = matching('חנוכה').filter((p) => p.kind === 'product'); // carousels show item cards only — collections (category tiles) stay in the category pages
   const link = (slug) => `#/category/${slug}`;
 
+  // Each product appears in one home carousel only: the first one in page order. Products listed twice in the
+  // catalog under different ids but with the same title count as one.
+  const seen = new Set();
+  const fresh = (list) => list.filter((p) => {
+    const k = p.title.trim();
+    if (seen.has(p.id) || seen.has(k)) return false;
+    seen.add(p.id); seen.add(k);
+    return true;
+  });
+  const isDonut = (p) => p.title.includes('סופגני');
+  // מתחם האוכל: doughnuts go last (kept in, the rest is trimmed to fit 16).
+  const foodItems = () => {
+    const list = fresh(productsOf('food'));
+    const donuts = list.filter(isDonut);
+    return [...list.filter((p) => !isDonut(p)).slice(0, Math.max(0, 16 - donuts.length)), ...donuts];
+  };
+  // הצגות ומופעים: Itay Levi and Shlomo Artzi lead (Itay Levi · Shlomo Artzi · Itay Levi, so the two Itay Levi cards are not side by side).
+  const showsItems = () => {
+    const list = fresh(productsOf('shows'));
+    const itay = list.filter((p) => p.title.includes('איתי לוי'));
+    const artzi = list.filter((p) => p.title.includes('שלמה ארצי'));
+    const lead = [itay[0], ...artzi, ...itay.slice(1)].filter(Boolean);
+    return [...lead, ...list.filter((p) => !lead.includes(p))];
+  };
+
   const fullSlider = get().config.slider === 'full'; // Theme Options → הגדרות סליידר → V2
   const main = [
     m.hero && !fullSlider && heroCarousel(campaigns),
@@ -54,17 +79,17 @@ export function homePage() {
           ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })).join('')}
         </div>
       </section>`,
-    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: hanukkah })}</div>`,
-    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: productsOf('picks') }),
-    m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: productsOf('food').slice(0, 16) }),
+    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: fresh(hanukkah) })}</div>`,
+    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: fresh(productsOf('picks')) }),
+    m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: foodItems() }),
     m.mall && `
       <section class="section-gap" aria-labelledby="sec-mall" data-module="mall">
         ${sectionHeading({ title: 'קניון המוצרים', href: link('mall'), hrefLabel: 'לכל הקניון', id: 'sec-mall' })}
         ${mallGroups()}
       </section>`,
-    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: productsOf('shows') }),
-    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: productsOf('leisure') }),
-    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: productsOf('finance') }),
+    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: showsItems() }),
+    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: fresh(productsOf('leisure')) }),
+    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: fresh(productsOf('finance')) }),
   ].filter(Boolean).join('');
 
   const html = `<div class="flex gap-8"><div class="min-w-0 flex-1">${main}</div>${showLeft ? leftSlot(hanukkah) : ''}</div>`;

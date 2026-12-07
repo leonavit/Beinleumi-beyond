@@ -494,3 +494,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.91 — New pages open at the top
 - Bug: clicking a related product at the bottom of a product page opened the new page mid-way. The router's `scrollTo(0,0)` was animated by `html { scroll-behavior: smooth }` and could be cut short. Route changes now scroll with `behavior: instant`, re-checked on the next frame, and `history.scrollRestoration` is set to `manual`.
+
+## v6.92 — Unique home carousels + ordering
+- Each product now appears in only one home carousel: the first in page order, so Hanukkah deals are no longer repeated under picks and food. Same-title duplicates count as one.
+- מתחם האוכל: doughnut packs (titles with "סופגני") go last, and the list is trimmed to 16 so they are kept.
+- הצגות ומופעים: leads with איתי לוי ירושלים · שלמה ארצי · איתי לוי מנורה. The two Itay Levi cards share a photo, so they are not placed side by side.
