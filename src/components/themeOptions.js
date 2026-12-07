@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', megaMenu: 'off', logoBg: 'off', pageBg: 'all', footerLogo: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -298,9 +298,9 @@ const BLOCKS = [
         </span>
       </label>
       <label class="theme-check mt-2">
-        <input type="checkbox" class="check" data-theme="megaMenu" ${get().config.megaMenu === 'on' ? 'checked' : ''}>
+        <input type="checkbox" class="check" data-theme="megaMenu" ${get().config.megaMenu !== 'off' ? 'checked' : ''}>
         <span class="min-w-0 flex-1">
-          <span class="block font-bold">מגה מניו</span>
+          <span class="block font-bold">מגה מניו <span class="text-sm font-normal text-ink-2">· ברירת מחדל</span></span>
           <span class="block text-sm text-ink-2">"קטגוריות" פותח פאנל ברוחב מלא עם הבלוקים של קטגוריות BEYOND, נכנסים מלמעלה אחד אחרי השני (מחליף את תת־התפריט, ניווט V3)</span>
         </span>
       </label>`;

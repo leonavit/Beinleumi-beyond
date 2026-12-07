@@ -21,7 +21,7 @@ const defaults = () => ({
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
-    megaMenu: 'off',        // on | off — "קטגוריות" opens a mega menu with the category tiles (Theme Options, nav V3)
+    megaMenu: 'on',         // on | off — "קטגוריות" opens a mega menu with the category tiles (Theme Options, nav V3)
     mobCarousel: 'peek',    // default | peek — home carousels on mobile (Theme Options)
     container: '1600',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
     slider: 'default',   // default (classic) | full (edge-to-edge hero) — Theme Options → הגדרות סליידר
@@ -38,7 +38,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 13,
+    themeVer: 14,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -68,6 +68,7 @@ function load() {
     if (s.config && s.config.themeVer < 11) Object.assign(s.config, { homeCard: 'full', themeVer: 11 }); // v6.82: full carousel cards are the default
     if (s.config && s.config.themeVer < 12) Object.assign(s.config, { pageBg: 'all', footerLogo: 'on', themeVer: 12 }); // v6.83: page gradient + footer wordmark are the default
     if (s.config && s.config.themeVer < 13) Object.assign(s.config, { btnGrad: 'outline', themeVer: 13 }); // v6.85: gradient-outline buy buttons are the default
+    if (s.config && s.config.themeVer < 14) Object.assign(s.config, { megaMenu: 'on', themeVer: 14 }); // v6.93: mega menu is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

@@ -499,3 +499,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Each product now appears in only one home carousel: the first in page order, so Hanukkah deals are no longer repeated under picks and food. Same-title duplicates count as one.
 - מתחם האוכל: doughnut packs (titles with "סופגני") go last, and the list is trimmed to 16 so they are kept.
 - הצגות ומופעים: leads with איתי לוי ירושלים · שלמה ארצי · איתי לוי מנורה. The two Itay Levi cards share a photo, so they are not placed side by side.
+
+## v6.93 — Mega menu by default
+- Theme Options → הגדרות ניווט → "מגה מניו" is now on by default (`megaMenu: on`; unchecking stores `off`). `themeVer` 14 migrates saved configs.

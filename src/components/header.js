@@ -45,7 +45,7 @@ const SUB_MAX = 8;
 /* Theme Options → הגדרות ניווט → "הצג תתי קטגוריות": an arrow beside each category opens its sub-categories. */
 const showSubs = () => get().config.navSubs === 'on';
 /* Theme Options → mega menu: "קטגוריות" opens a full-width panel with the home "קטגוריות BEYOND" tiles. */
-const megaOn = () => navV3() && get().config.megaMenu === 'on';
+const megaOn = () => navV3() && get().config.megaMenu !== 'off';
 const megaMenu = () => `
   <div id="mega-menu" class="mega-menu hidden" role="region" aria-label="קטגוריות">
     <div class="container-x py-5">
