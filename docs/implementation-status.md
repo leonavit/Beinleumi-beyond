@@ -502,3 +502,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.93 — Mega menu by default
 - Theme Options → הגדרות ניווט → "מגה מניו" is now on by default (`megaMenu: on`; unchecking stores `off`). `themeVer` 14 migrates saved configs.
+
+## v6.94 — Second Itay Levi photo
+- `shows-266092` (איתי לוי - מנורה) now uses the client's second photo (pool shot), cropped to a top-aligned square, so the two Itay Levi shows no longer share an image.
