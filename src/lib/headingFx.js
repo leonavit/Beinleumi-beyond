@@ -1,6 +1,7 @@
 /* Heading entrance effect (Theme Options → הגדרות עיצוב → אנימציית כותרות → Fade Up Words).
- * Main headings — page titles (h1.h1) and section titles (.section-heading__title h2) — split into words
- * with GSAP SplitText and fade up word by word the first time each one scrolls into view.
+ * Only the home page carousel titles (sections with [data-embla]) are animated. Page titles and other section
+ * headings stay static. Each title is split into words with GSAP SplitText, and the words fade up one by one
+ * the first time it scrolls into view.
  * Off by default; off for prefers-reduced-motion. Headings are hidden (data-fx-pending) only from JS,
  * so if anything fails they stay visible. */
 import { gsap } from 'gsap';
@@ -13,7 +14,8 @@ let io;
 export function initHeadingFx(root = document) {
   io?.disconnect();
   if (get().config.headingFx !== 'fadeUp' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const els = [...root.querySelectorAll('h1.h1, .section-heading__title h2')];
+  if (document.documentElement.dataset.page !== 'home') return;
+  const els = [...root.querySelectorAll('section[data-embla] .section-heading__title h2')];
   if (!els.length) return;
   els.forEach((el) => el.setAttribute('data-fx-pending', ''));
   io = new IntersectionObserver((entries) => entries.forEach((en) => {
