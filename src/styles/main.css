@@ -476,9 +476,9 @@ html[data-footerlogo="on"] #footer-root footer {
   --wm-w: min(86vw, 1000px); --wm-h: calc(var(--wm-w) * 160 / 823);
   position: relative; margin-top: calc(var(--wm-h) * .65 + 3rem) !important;
 }
-html[data-footerlogo="on"] #footer-root footer::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 50%; bottom: 100%; width: var(--wm-w); height: var(--wm-h);
-  transform: translate(-50%, 35%);
-  background: url('../assets/beyond-wordmark.webp') center / contain no-repeat;
+html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
+.footer-wordmark {
+  display: none; position: absolute; z-index: -1; left: 50%; bottom: 100%;
+  width: var(--wm-w); height: var(--wm-h); transform: translate(-50%, 35%);
 }
+.footer-wordmark__l { position: absolute; max-width: none; user-select: none; will-change: transform; }

@@ -7,6 +7,8 @@ import { LEGAL } from '../pages/legal.js';
 
 /* Footer sub-links per category: named subs (food, shows), mall groups, or the category's collections. Max 5. */
 
+import { footerWordmark } from '../lib/footerWordmark.js';
+
 export function footer() {
   const col = (c) => `
     <div>
@@ -16,6 +18,7 @@ export function footer() {
     </div>`;
   return `
   <footer class="mt-16 bg-primary text-ink-inverse">
+    ${footerWordmark()}
     <div class="brand-line"></div>
     <div class="container-x pt-10">${logo('', { invert: true })}</div>
     <nav class="container-x grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-8 sm:grid-cols-3 lg:grid-cols-6" aria-label="קטגוריות BEYOND">
