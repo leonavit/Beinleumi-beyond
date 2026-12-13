@@ -17,16 +17,19 @@ function warm(tile) {
     if (!tile.classList.contains('is-playing')) { v.pause(); v.currentTime = 0; }
   }).catch(() => { try { v.load(); } catch { /* ignore */ } });
 }
-let timer = 0;
-let cleanup = () => {};
+/* One loop per slot: 'page' (home "קטגוריות BEYOND" grid, replaced on every render) and 'mega' (the mega menu
+ * panel in the header). data-auto-hover="<ms>" overrides the 7s step. */
+const cleanups = {};
 
-export function initAutoHover(root = document) {
-  cleanup();
-  const grid = root.querySelector('[data-auto-hover]');
+export function initAutoHover(root = document, slot = 'page') {
+  cleanups[slot]?.();
+  const grid = root.matches?.('[data-auto-hover]') ? root : root.querySelector('[data-auto-hover]');
   if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const tiles = [...grid.children].filter((el) => el.matches('a'));
+  const every = +grid.dataset.autoHover || STEP;
+  const tiles = [...grid.querySelectorAll(':scope > a, :scope > * > a')];
   if (tiles.length < 2) return;
   let i = -1;
+  let timer = 0;
   let active = null;
   let paused = false;
   let visible = false;
@@ -38,7 +41,7 @@ export function initAutoHover(root = document) {
     active = null;
   };
   const step = () => {
-    if (!grid.isConnected) return cleanup();
+    if (!grid.isConnected) return cleanups[slot]?.();
     leave();
     i = (i + 1) % tiles.length;
     active = tiles[i];
@@ -51,7 +54,7 @@ export function initAutoHover(root = document) {
     if (timer || paused || !visible || document.hidden) return;
     warm(tiles[(i + 1) % tiles.length]);
     step();
-    timer = setInterval(step, STEP);
+    timer = setInterval(step, every);
   };
 
   const onEnter = () => { paused = true; stop(); };
@@ -68,5 +71,5 @@ export function initAutoHover(root = document) {
   const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }, { threshold: 0.4 });
   io.observe(grid);
 
-  cleanup = () => { stop(); io.disconnect(); near.disconnect(); document.removeEventListener('visibilitychange', onVis); cleanup = () => {}; };
+  cleanups[slot] = () => { stop(); io.disconnect(); near.disconnect(); document.removeEventListener('visibilitychange', onVis); delete cleanups[slot]; };
 }

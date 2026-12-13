@@ -564,3 +564,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
   2. אמצעי תשלום: card holder, card number, expiry, CVV, holder ID, number of installments and card brand chips. When the wallet covers the full amount, a note replaces the card fields.
   3. אישור: terms (pre-checked) and marketing opt-in.
 - No validation. The pay button places the order (orders and wallet transactions update as before) and goes to `#/checkout/success`. The "הדמיה" wording was removed from the cart and the payment step. The old popup `checkout()` was removed.
+
+## v7.09 — Auto-hover loop in the mega menu
+- The mega menu tiles now run the same automatic hover loop as the home "קטגוריות BEYOND" grid (lift, video, Lottie), right to left, every 3.5s (`data-auto-hover="3500"`; the home grid stays at 7s). It starts when the panel opens, pauses while the pointer or focus is inside it, and stops when the panel closes.
+- `autoHover.js` now keeps one loop per slot (`page` / `mega`, each with its own timer), so the two loops run independently. Tiles may be direct links or wrapped one level deep.
