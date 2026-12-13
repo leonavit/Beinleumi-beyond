@@ -1,7 +1,7 @@
 // Theme options — a floating gear that opens a side panel, like WordPress "Theme Options" on demo themes.
 // Settings are grouped into blocks. To add a setting: add a block to BLOCKS (render + bind) and its default to THEME_DEFAULTS.
 import { get, set } from '../lib/state.js';
-import { ic, qs } from '../lib/utils.js';
+import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
 export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on' };
@@ -569,19 +569,59 @@ export function initThemeOptions() {
           <button type="button" class="icon-btn" data-theme-close aria-label="סגירה">${ic('x')}</button>
         </header>
         <div class="flex-1 space-y-3 overflow-y-auto px-5 py-4" data-theme-body></div>
-        <footer class="border-t border-line px-5 py-3">
+        <footer class="space-y-3 border-t border-line px-5 py-3">
+          <form class="flex gap-2" data-version-form>
+            <label class="sr-only" for="version-name">שם הגרסה</label>
+            <input id="version-name" class="input min-w-0 flex-1 text-sm" maxlength="40" placeholder="שם לגרסה, למשל: הצעה ללקוח" autocomplete="off" required>
+            <button type="submit" class="btn btn-secondary shrink-0 gap-1.5 px-3 text-sm">${ic('save', 'size-4')}שמירת גרסה</button>
+          </form>
+          <div data-version-list></div>
           <button type="button" class="btn-navy inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm" data-theme-reset>${ic('rotate-ccw', 'size-4')}איפוס להגדרות ברירת המחדל</button>
         </footer>
       </aside>
     </div>`;
   renderBlocks();
+  renderVersions();
+
+  root.addEventListener('submit', (ev) => {
+    if (!ev.target.matches('[data-version-form]')) return;
+    ev.preventDefault();
+    const input = ev.target.querySelector('input');
+    const name = input.value.trim();
+    if (!name) return;
+    const list = loadVersions();
+    const snap = snapshot();
+    const i = list.findIndex((v) => v.name === name);
+    const entry = { id: i >= 0 ? list[i].id : `v${Date.now()}`, name, saved: new Date().toISOString(), config: snap };
+    if (i >= 0) list[i] = entry; else list.unshift(entry);
+    saveVersions(list);
+    input.value = '';
+    renderVersions();
+    toast(i >= 0 ? `הגרסה "${name}" עודכנה` : `הגרסה "${name}" נשמרה`);
+  });
 
   root.addEventListener('click', (ev) => {
+    const load = ev.target.closest('[data-version-load]');
+    const del = ev.target.closest('[data-version-del]');
+    if (load) {
+      const v = loadVersions().find((x) => x.id === load.dataset.versionLoad);
+      if (!v) return;
+      set((s) => { Object.assign(s.config, THEME_DEFAULTS, v.config); }, 'config');
+      renderBlocks(); renderVersions(v.id); toast(`נטענה הגרסה "${v.name}"`);
+      return;
+    }
+    if (del) {
+      const list = loadVersions();
+      const v = list.find((x) => x.id === del.dataset.versionDel);
+      saveVersions(list.filter((x) => x !== v));
+      renderVersions(); if (v) toast(`הגרסה "${v.name}" נמחקה`);
+      return;
+    }
     if (ev.target.closest('[data-theme-open]')) openPanel(true);
     else if (ev.target.closest('[data-theme-close]')) openPanel(false);
     else if (ev.target.closest('[data-theme-reset]')) {
       set((s) => { Object.assign(s.config, THEME_DEFAULTS); }, 'config');
-      renderBlocks(); toast('הגדרות התבנית אופסו');
+      renderBlocks(); renderVersions(); toast('הגדרות התבנית אופסו');
     }
   });
   root.addEventListener('change', (ev) => {
@@ -589,12 +629,44 @@ export function initThemeOptions() {
     if (!key) return;
     const val = ev.target.type === 'checkbox' ? (ev.target.checked ? 'on' : 'off') : ev.target.value;
     set((s) => { s.config[key] = val; }, 'config');
+    renderVersions();
     if (key === 'corners') { const open = [...document.querySelectorAll('.theme-block[open]')].map((d) => d.dataset.block); renderBlocks(open); }
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && !qs('#theme-panel').classList.contains('hidden')) openPanel(false);
   });
   refreshIcons(root);
+}
+
+/* Saved versions: named snapshots of every Theme Option (the THEME_DEFAULTS keys), kept in this browser.
+ * Loading one applies it in a single step; options added after it was saved fall back to their defaults. */
+const VERSIONS_KEY = 'beyond-theme-versions';
+const loadVersions = () => { try { return JSON.parse(localStorage.getItem(VERSIONS_KEY)) || []; } catch { return []; } };
+const saveVersions = (list) => { try { localStorage.setItem(VERSIONS_KEY, JSON.stringify(list)); } catch { toast('לא ניתן לשמור בדפדפן הזה'); } };
+const snapshot = () => Object.fromEntries(Object.keys(THEME_DEFAULTS).map((k) => [k, get().config[k] ?? THEME_DEFAULTS[k]]));
+const matchesCurrent = (v) => Object.keys(THEME_DEFAULTS).every((k) => (v.config[k] ?? THEME_DEFAULTS[k]) === (get().config[k] ?? THEME_DEFAULTS[k]));
+
+function renderVersions() {
+  const box = qs('[data-version-list]');
+  if (!box) return;
+  const list = loadVersions();
+  const fmt = (iso) => { try { return new Date(iso).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
+  box.innerHTML = list.length ? `
+    <p class="mb-1.5 text-xs font-bold text-ink-2">גרסאות שמורות</p>
+    <ul class="max-h-40 space-y-1 overflow-y-auto">
+      ${list.map((v) => {
+        const cur = matchesCurrent(v);
+        return `<li class="flex items-center gap-1 rounded-md border ${cur ? 'border-primary bg-sunken' : 'border-line'} ps-3 pe-1 py-1">
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-semibold">${e(v.name)}${cur ? ' <span class="text-xs font-normal text-ink-2">· פעילה</span>' : ''}</span>
+            <span class="block text-xs text-ink-3">${fmt(v.saved)}</span>
+          </span>
+          <button type="button" class="btn btn-secondary shrink-0 px-2.5 py-1 text-xs" data-version-load="${v.id}" ${cur ? 'disabled' : ''}>טעינה</button>
+          <button type="button" class="icon-btn shrink-0" data-version-del="${v.id}" aria-label="מחיקת הגרסה ${e(v.name)}">${ic('trash-2', 'size-4')}</button>
+        </li>`;
+      }).join('')}
+    </ul>` : '';
+  refreshIcons(box);
 }
 
 function renderBlocks(open = []) {
