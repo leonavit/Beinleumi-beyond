@@ -87,7 +87,7 @@ const primaryNav = () => `
 const sideMenu = () => (navV2() ? menu().filter(([h]) => !PERSONAL.includes(h)) : menu());
 const logoutBtn = (cls) => `<button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken ${cls}" ${authOn() ? 'data-action="logout"' : 'data-action="sim" data-what="התנתקות"'}>${ic('log-out', 'size-5')}להתנתק</button>`;
 /* Logged out (Theme Options → התחברות והרשמה): a "התחברות" button replaces the account menu. */
-const loginBtn = () => `<button type="button" class="btn btn-secondary btn-sm me-1 gap-1.5 px-3" data-action="login">${ic('circle-user-round', 'size-[18px]')}<span class="hidden sm:inline">התחברות</span><span class="sr-only sm:hidden">התחברות</span></button>`;
+const loginBtn = () => `<button type="button" class="btn btn-secondary btn-sm me-1 gap-1.5 px-3 max-sm:!size-10 max-sm:!border-0 max-sm:!bg-transparent max-sm:!p-0 max-sm:!shadow-none" data-action="login">${ic('circle-user-round', 'size-6 sm:size-[18px]')}<span class="hidden sm:inline">התחברות</span><span class="sr-only sm:hidden">התחברות</span></button>`;
 
 const menuList = (linkAttr = '') => `
   <ul class="space-y-0.5">

@@ -602,3 +602,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.18 — Mall tiles: one per row on mobile
 - Below `sm`, the home mall grid is a single column, so a flipped tile is wide enough to read its sub-category links. The big tile (מוצרי חשמל) stays square, and the four smaller tiles use 4:3. From `sm` up the layout is unchanged: 2 columns, then the md bento with the big tile spanning 2×2.
+
+## v7.19 — Mobile login icon without the extra ring
+- When logged out on mobile, the התחברות button loses its outline, background and padding (`max-sm:` overrides). Only the `circle-user-round` icon shows, at 24px, inside a 40px tap area. The icon already draws its own circle, so the outline was a second ring. From `sm` up it is still the outlined "התחברות" pill.
