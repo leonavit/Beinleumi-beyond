@@ -53,7 +53,6 @@ export function logout() {
   if (location.hash.match(/^#\/(wallet|orders|messages|profile|inquiries|favorites|cart|checkout)/)) location.hash = '#/';
 }
 
-const note = `<p class="rounded-md bg-sunken px-4 py-3 text-sm text-ink-2">${ic('flask-conical', 'me-1 inline size-4 align-[-3px]')}הדמיה בלבד: לא נשלחים SMS או דוא״ל, ואין אימות זהות. קוד ההדגמה הקבוע הוא <b dir="ltr">${DEMO_CODE}</b>.</p>`;
 
 const input = (name, label, { type = 'text', mode = '', auto = '', dir = '' } = {}) => `
   <div data-field="${name}">
@@ -120,10 +119,9 @@ function fieldError(form, name, msg) {
 
 export function openAuth({ tab = 'login', onDone } = {}) {
   openModal({
-    id: 'auth', size: 'md', title: 'כניסה לחשבון BEYOND',
+    id: 'auth', size: 'md', center: true, title: 'כניסה לחשבון BEYOND',
     body: `
       <div class="space-y-5" data-auth>
-        ${note}
         <div data-auth-tabs>
           <div class="auth-tabs" role="tablist" aria-label="כניסה או הרשמה">
             ${[['login', 'לקוח קיים'], ['register', 'להרשמה']].map(([k, l]) => `<button type="button" role="tab" id="at-${k}" aria-controls="ap-${k}" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}" data-value="${k}" class="auth-tab focus-ring">${l}</button>`).join('')}

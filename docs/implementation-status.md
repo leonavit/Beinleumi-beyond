@@ -641,3 +641,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.26 — Carousel item count on by default
 - Theme Options → "כמות פריטים ליד הכותרת" is now checked by default (carousel titles show the item count, e.g. "מתחם האוכל (16)"). `themeVer` 19 turns it on for saved states; it can still be switched off.
+
+## v7.27 — Login popup
+- Removed the "הדמיה בלבד" note from the login / registration popup (the demo code still arrives in the toast after sending).
+- On mobile the popup is a floating card in the middle of the screen with side margins, not a full-width bottom sheet (`openModal({ center: true })`; other modals unchanged).
