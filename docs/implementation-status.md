@@ -550,3 +550,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.05 — Favorites count fix
 - Bug: the header favorites badge showed 5 while 3 items were saved. Older saved states still held two placeholder ids from the original defaults (`h-dead-sea`, `e-rock`), and the badge counted them although no such products exist. `favIds()` now counts only ids of real products, and the next toggle drops the stale ids from storage.
+
+## v7.06 — Favorites count moves into the user menu
+- The header heart shortcut (next to the notifications bell) is removed. The count now shows as the yellow bubble on "המועדפים שלי" in the user menu and drawer (`[data-fav-count]`, same style as ההודעות שלי). It updates live when a heart is toggled.

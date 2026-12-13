@@ -30,8 +30,7 @@ function syncFav(id) {
     b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^[^:]+/, on ? 'הסרה מהמועדפים' : 'הוספה למועדפים'));
     if (on) { b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop'); }
   });
-  const badge = qs('#badge-fav');
-  if (badge) { badge.textContent = favIds().length; badge.classList.toggle('hidden', !favIds().length); }
+  qsa('[data-fav-count]').forEach((n) => { n.textContent = favIds().length || ''; });
 }
 
 export function toggleFav(id) {

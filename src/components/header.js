@@ -90,7 +90,7 @@ const loginBtn = () => `<button type="button" class="btn btn-secondary btn-sm me
 
 const menuList = (linkAttr = '') => `
   <ul class="space-y-0.5">
-    ${sideMenu().map(([h, i, l]) => `<li><a href="${h}" ${linkAttr} data-nav="${h.slice(1)}" class="focus-ring flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${h === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
+    ${sideMenu().map(([h, i, l]) => `<li><a href="${h}" ${linkAttr} data-nav="${h.slice(1)}" class="focus-ring flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${h === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}${h === '#/favorites' ? `<span data-fav-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden">${favIds().length || ''}</span>` : ''}</a></li>`).join('')}
     ${navV2() ? '' : `<li>${logoutBtn('')}</li>`}
   </ul>`;
 
@@ -106,7 +106,7 @@ const userMenu = () => {
         <span class="min-w-0"><span class="block font-bold">שלום, ${e(firstName())}</span><span class="block text-xs text-ink-3">החשבון שלי</span></span>
       </div>
       <ul class="space-y-1 p-2">
-        ${items.map(([href, i, l]) => `<li><a role="menuitem" href="${href}" data-nav="${href.slice(1)}" data-user-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${href === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
+        ${items.map(([href, i, l]) => `<li><a role="menuitem" href="${href}" data-nav="${href.slice(1)}" data-user-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${href === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}${href === '#/favorites' ? `<span data-fav-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden">${favIds().length || ''}</span>` : ''}</a></li>`).join('')}
       </ul>
       <div class="border-t border-line p-2">${logoutBtn('').replace('<button', '<button role="menuitem" data-user-link')}</div>
     </div>
@@ -200,7 +200,6 @@ export function renderHeader() {
       <div class="ms-auto flex items-center md:ms-0">
         <a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>
         ${navV2() ? (loggedIn() ? userMenu() : loginBtn()) : ''}
-        ${favsOn() && loggedIn() ? `<a href="#/favorites" class="icon-btn" aria-label="המועדפים שלי">${ic('heart')}<span id="badge-fav" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${favIds().length ? '' : 'hidden'}">${favIds().length}</span></a>` : ''}
         <a href="#/messages" class="icon-btn" aria-label="ההודעות שלי">${ic('bell')}<span id="badge-notif" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${unread ? '' : 'hidden'}">${unread}</span></a>
         <a href="#/cart" class="icon-btn" aria-label="עגלת קניות">${ic('shopping-cart')}<span id="badge-cart" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${cartCount() ? '' : 'hidden'}">${cartCount()}</span></a>
       </div>
