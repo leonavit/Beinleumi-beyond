@@ -13,6 +13,7 @@ import { legalPage } from './pages/legal.js';
 import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initFooterWordmark } from './lib/footerWordmark.js';
+import { initMallFlip } from './lib/mallFlip.js';
 import { initReview } from './components/reviewToolbar.js';
 import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode, pageBgMode, footerLogoMode } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
@@ -89,6 +90,7 @@ function render({ keepScroll = false } = {}) {
   initAutoHover(main);
   initHeadingFx(main);
   initScrollFade(main);
+  initMallFlip();
   out.after?.();
   syncHeader(path);
   closePopovers();

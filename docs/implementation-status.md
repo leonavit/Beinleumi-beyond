@@ -586,3 +586,12 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.15 — Hanukkah carousel removed from the home page
 - `DEFAULT_MODULES.hanukkah` is now `false`, and `themeVer` 16 switches it off in saved states. The carousel code stays, so it can be turned back on from the review toolbar's module list. Since it no longer runs first, its items (Hanukkah food deals, kids' shows) go back to מתחם האוכל / הצגות ומופעים / ספורט בילוי ופנאי.
+
+## v7.16 — Mall tiles flip to show sub-categories
+- Every קניון המוצרים tile on the home page has a small round button in its top-right corner (Lucide `rotate-3d`). Pressing it turns the tile over in 3D with GSAP: `rotationY` 0↔180 over 0.9s with power3.inOut, plus a slight dip in scale mid-turn. It snaps instantly under `prefers-reduced-motion`. The code is in `src/lib/mallFlip.js` (one delegated listener).
+- The back of each tile is navy and shows:
+  - the group name
+  - a scrollable list of its sub-categories, each linking to `#/collection/{id}` (two columns on the large tile from md up)
+  - a white "לכל {group}" pill that links to the group page
+- The front face is unchanged. The faces swap `inert` so keyboard focus only reaches the visible side. Esc flips the tile back, and the button's `aria-pressed` and label update with each flip.
+- The markup is `.mall-flip > .mall-flip__inner (preserve-3d) > front <a> + back <div>`, with the button as a sibling above both faces, so the image tile no longer has a link nested inside a link.

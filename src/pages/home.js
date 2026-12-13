@@ -20,16 +20,32 @@ function mallGroups() {
     const img = list[0]?.img;
     // Theme Options → הגדרות עיצוב → רקעים בקניון → V2: client atmosphere images per group.
     const src = mallV2 ? `mall/${g.id}.webp` : img ? `${img}-800.webp` : '';
-    return `<a href="#/category/mall?group=${g.id}" class="focus-ring group relative isolate block overflow-hidden rounded-2xl bg-primary shadow-card ${big ? 'col-span-2 row-span-2 aspect-square md:aspect-auto' : 'aspect-square'}">
-      ${src ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
-        <img src="${src}" alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-img />
-      </span>` : ''}
-      <span class="absolute inset-0 ${mallV2 ? 'bg-gradient-to-t from-primary/85 via-primary/25 via-40% to-transparent' : 'bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5'}" aria-hidden="true"></span>
-      <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 text-white ${big ? 'sm:p-6 md:p-8' : ''}">
-        <span class="font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
-        <span class="flex items-center gap-1 text-sm text-white/80">${list.length} תתי-קטגוריות ${ic('arrow-left', 'size-4 transition-transform group-hover:-translate-x-1')}</span>
-      </span>
-    </a>`;
+    const href = `#/category/mall?group=${g.id}`;
+    // 3D flip card: the front is the image tile, the back lists the group's sub-categories (src/lib/mallFlip.js).
+    return `<div class="mall-flip relative ${big ? 'col-span-2 row-span-2 aspect-square md:aspect-auto' : 'aspect-square'}" data-flip-card data-flipped="false">
+      <div class="mall-flip__inner absolute inset-0" data-flip-inner>
+        <a href="${href}" class="mall-flip__face focus-ring group absolute inset-0 isolate block overflow-hidden rounded-2xl bg-primary shadow-card" data-flip-front>
+          ${src ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
+            <img src="${src}" alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" data-img />
+          </span>` : ''}
+          <span class="absolute inset-0 ${mallV2 ? 'bg-gradient-to-t from-primary/85 via-primary/25 via-40% to-transparent' : 'bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5'}" aria-hidden="true"></span>
+          <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 text-white ${big ? 'sm:p-6 md:p-8' : ''}">
+            <span class="font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
+            <span class="flex items-center gap-1 text-sm text-white/80">${list.length} תתי-קטגוריות ${ic('arrow-left', 'size-4 transition-transform group-hover:-translate-x-1')}</span>
+          </span>
+        </a>
+        <div class="mall-flip__face mall-flip__back absolute inset-0 flex flex-col overflow-hidden rounded-2xl bg-primary text-white shadow-card" data-flip-back inert>
+          <div class="flex min-h-9 items-center gap-2 pt-4 !pr-14 pl-4 ${big ? 'sm:pl-6 sm:pt-6 md:pl-8 md:pt-[1.4rem]' : ''}">
+            <span class="font-bold leading-tight ${big ? 'text-xl md:text-3xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
+          </div>
+          <ul class="mall-flip__list mt-2 min-h-0 flex-1 overflow-y-auto px-4 ${big ? 'sm:px-6 md:grid md:grid-cols-2 md:content-start md:gap-x-6 md:px-8' : ''}">
+            ${list.map((x) => `<li><a href="#/collection/${x.id}" class="focus-ring flex items-center justify-between gap-2 rounded-md border-b border-white/15 py-2 text-sm text-white/90 transition-colors hover:text-white ${big ? 'md:text-base' : ''}"><span class="min-w-0 truncate">${e(x.title)}</span>${ic('chevron-left', 'size-4 shrink-0 opacity-60')}</a></li>`).join('')}
+          </ul>
+          <a href="${href}" class="focus-ring m-3 mt-2 inline-flex items-center justify-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-white/90 ${big ? 'sm:m-6 md:m-8 md:self-start' : ''}">לכל ${e(g.name)} ${ic('arrow-left', 'size-4')}</a>
+        </div>
+      </div>
+      <button type="button" class="mall-flip__btn focus-ring absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-primary shadow-card backdrop-blur transition-colors hover:bg-white" data-flip aria-pressed="false" aria-label="הצגת תתי-הקטגוריות">${ic('rotate-3d', 'size-[18px]')}</button>
+    </div>`;
   };
   return `<div class="grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-4">${c.groups.map(tile).join('')}</div>`;
 }

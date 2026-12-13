@@ -516,3 +516,12 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
 .otp.is-shake { animation: otp-shake .35s ease; }
 @keyframes otp-shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
 @media (prefers-reduced-motion: reduce) { .fav-btn.is-pop svg, .otp.is-shake { animation: none; } }
+
+/* Home → קניון המוצרים: 3D flip tiles (src/lib/mallFlip.js drives rotationY with GSAP). */
+.mall-flip { perspective: 1400px; }
+.mall-flip__inner { transform-style: preserve-3d; }
+.mall-flip__face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mall-flip__back { transform: rotateY(180deg); }
+.mall-flip__btn .lucide, .mall-flip__btn svg { transition: transform .5s ease; }
+.mall-flip[data-flipped="true"] .mall-flip__btn svg { transform: rotate(180deg); }
+.mall-flip__list { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .35) transparent; }
