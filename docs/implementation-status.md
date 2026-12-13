@@ -626,3 +626,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
   - **Dark tone:** new campaign field `tone: "dark"`. On desktop the slide gets a navy wash from the text side with white text, a gold eyebrow and the yellow CTA. On mobile the text stays below the image as usual.
 - **Mall flip:** the sub-category links on the back of a flipped tile turn gold (`--color-accent`) on hover or focus.
 - **Merge:** includes the V4 mall backgrounds option ("אווירה בהירה עם זהב", `public/mall/v4/*`). Another session published it to the artifact without pushing it to git; it was reconstructed here from the live bundle, with identical images (matching sha256).
+
+## v7.23 — Header counts reset on sign-out
+- `logout()` empties the cart as well as the auth state. If the user signs out on `#/cart` or `#/checkout`, they go back home, as they already did from the other personal pages.
+- While logged out, the notification bubble shows no count. `renderHeader` and `syncHeader` count unread notifications only when `loggedIn()`, and the same applies to `[data-msg-count]`. Signing back in brings the unread count back, since notifications belong to the account. A cart started as a guest still shows its own count.

@@ -181,7 +181,7 @@ function drawer() {
 }
 
 export function renderHeader() {
-  const unread = notifications().filter((n) => !n.read).length;
+  const unread = loggedIn() ? notifications().filter((n) => !n.read).length : 0; // notifications belong to the account: no count while logged out
   const root = qs('#header-root');
   const links = [[`#/search?q=${encodeURIComponent('חנוכה')}`, 'מבצעי חנוכה'], ['#/inquiries', 'הפניות שלי'], ['#/contact', 'צור קשר']];
   root.innerHTML = `
@@ -322,7 +322,7 @@ export function syncHeader(path) {
     if (path === a.dataset.nav || (a.dataset.nav !== '/' && path.startsWith(a.dataset.nav + '/'))) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  const unread = notifications().filter((n) => !n.read).length;
+  const unread = loggedIn() ? notifications().filter((n) => !n.read).length : 0; // notifications belong to the account: no count while logged out
   const set = (id, n) => { const b = qs('#' + id); if (b) { b.textContent = n; b.classList.toggle('hidden', !n); } };
   set('badge-cart', cartCount());
   set('badge-notif', unread);

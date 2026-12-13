@@ -47,9 +47,10 @@ export function toggleFav(id) {
 
 /* ---------- Login / registration (simulated OTP) ---------- */
 export function logout() {
-  set((s) => { s.auth = { loggedIn: false, firstName: '' }; }, 'auth');
+  // Signing out clears the session's cart too, so the header shows no leftover counts (notification count hides while logged out).
+  set((s) => { s.auth = { loggedIn: false, firstName: '' }; s.cart = []; }, 'auth');
   toast('התנתקת מהחשבון', { icon: 'log-out' });
-  if (location.hash.match(/^#\/(wallet|orders|messages|profile|inquiries|favorites)/)) location.hash = '#/';
+  if (location.hash.match(/^#\/(wallet|orders|messages|profile|inquiries|favorites|cart|checkout)/)) location.hash = '#/';
 }
 
 const note = `<p class="rounded-md bg-sunken px-4 py-3 text-sm text-ink-2">${ic('flask-conical', 'me-1 inline size-4 align-[-3px]')}הדמיה בלבד: לא נשלחים SMS או דוא״ל, ואין אימות זהות. קוד ההדגמה הקבוע הוא <b dir="ltr">${DEMO_CODE}</b>.</p>`;
