@@ -630,3 +630,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.23 — Header counts reset on sign-out
 - `logout()` empties the cart as well as the auth state. If the user signs out on `#/cart` or `#/checkout`, they go back home, as they already did from the other personal pages.
 - While logged out, the notification bubble shows no count. `renderHeader` and `syncHeader` count unread notifications only when `loggedIn()`, and the same applies to `[data-msg-count]`. Signing back in brings the unread count back, since notifications belong to the account. A cart started as a guest still shows its own count.
+
+## v7.24 — V4 mall images replace V2
+- The light pastel series with gold accents (formerly V4) now lives in `public/mall/` and is the V2 option (still the default). The previous V2 images remain in git history; `public/mall/v4/` and the V4 theme option are removed.
+- `themeVer` 18 moves saved states that picked V4 to V2.

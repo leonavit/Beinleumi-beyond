@@ -42,7 +42,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 17,
+    themeVer: 18,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -76,6 +76,7 @@ function load() {
     if (s.config && s.config.themeVer < 15) Object.assign(s.config, { favs: 'on', auth: 'on', themeVer: 15 }); // v7.02: favorites + login flow are the default
     if (s.config && s.config.themeVer < 16) { s.config.modules = { ...(s.config.modules || {}), hanukkah: false }; s.config.themeVer = 16; } // v7.15: Hanukkah carousel removed from the home page
     if (s.config && s.config.themeVer < 17) Object.assign(s.config, { mallBg: 'v2', themeVer: 17 }); // v7.17: V2 atmosphere images stay the default (resets anyone who got V3 from the preview)
+    if (s.config && s.config.themeVer < 18) Object.assign(s.config, { mallBg: s.config.mallBg === 'v4' ? 'v2' : s.config.mallBg, themeVer: 18 }); // v7.24: V4 images became V2
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

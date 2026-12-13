@@ -534,12 +534,11 @@ const BLOCKS = [
         <legend class="sr-only">רקעים בקניון</legend>
         ${[
           { id: 'default', label: 'תמונות מוצר', note: 'תמונת מוצר מהקבוצה', img: '' },
-          { id: 'v2', label: 'V2 · תמונות אווירה', note: 'ברירת מחדל · תמונת אווירה ייעודית לכל קבוצה, רקע בהיר', img: 'mall/electric.webp' },
+          { id: 'v2', label: 'V2 · תמונות אווירה', note: 'ברירת מחדל · אווירה בהירה בפסטל עם נגיעות זהב', img: 'mall/electric.webp' },
           { id: 'v3', label: 'V3 · באנרים בצבעי המותג', note: 'מוצרים ממלאים את הפריים, נייבי, סגול, קורל וזהב', img: 'mall/v3/electric.webp' },
-          { id: 'v4', label: 'V4 · אווירה בהירה עם זהב', note: 'בסגנון V2, פודיומים ופסטל עם נגיעות מוזהבות', img: 'mall/v4/electric.webp' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-mallbg" value="${o.id}" class="sr-only" data-theme="mallBg" ${(['default', 'v3', 'v4'].includes(get().config.mallBg) ? get().config.mallBg : 'v2') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-mallbg" value="${o.id}" class="sr-only" data-theme="mallBg" ${(['default', 'v3'].includes(get().config.mallBg) ? get().config.mallBg : 'v2') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="padding:0;overflow:hidden;background:${o.img ? `url(${o.img}) center/cover` : '#18285f'}">${o.img ? '' : ic('image', 'size-6 text-white/70 m-auto')}</span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>

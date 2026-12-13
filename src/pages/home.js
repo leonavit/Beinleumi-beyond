@@ -18,7 +18,7 @@ function mallGroups() {
   const cols = collectionsOf('mall');
   const mallBg = get().config.mallBg;
   const mallV2 = mallBg !== 'default';
-  const mallDir = ['v3', 'v4'].includes(mallBg) ? `mall/${mallBg}` : 'mall'; // V2 (default): light atmosphere · V3: brand-colour banners · V4: light pastel with gold
+  const mallDir = mallBg === 'v3' ? 'mall/v3' : 'mall'; // V2 (default): light pastel atmosphere with gold accents · V3: brand-colour banners
   const tile = (g, i) => {
     const list = cols.filter((x) => x.group === g.id);
     const big = i === 0;
