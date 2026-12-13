@@ -547,3 +547,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.04 — Login required before payment
 - Cart "לתשלום" (`data-action="checkout"`): while logged out it shows a toast and opens the login/registration modal. After a successful OTP, the payment step opens automatically. Viewing and editing the cart still works while logged out.
+
+## v7.05 — Favorites count fix
+- Bug: the header favorites badge showed 5 while 3 items were saved. Older saved states still held two placeholder ids from the original defaults (`h-dead-sea`, `e-rock`), and the badge counted them although no such products exist. `favIds()` now counts only ids of real products, and the next toggle drops the stale ids from storage.

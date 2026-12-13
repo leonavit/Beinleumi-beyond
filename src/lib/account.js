@@ -3,7 +3,7 @@
 //  • Login / registration with an OTP step — a SIMULATION: no SMS or e-mail is sent and nothing is verified.
 //    The demo code is always 123456. Details stay in this browser only.
 import { get, set } from './state.js';
-import { user } from './data.js';
+import { user, products } from './data.js';
 import { e, ic, qs, qsa } from './utils.js';
 import { openModal, closeModal, toast, refreshIcons, selectTab } from './ui.js';
 
@@ -12,7 +12,10 @@ export const favsOn = () => get().config.favs !== 'off';
 export const authOn = () => get().config.auth !== 'off';
 export const loggedIn = () => !authOn() || !!get().auth?.loggedIn;
 export const firstName = () => (authOn() ? get().auth?.firstName || '' : user.firstName);
-export const favIds = () => get().favorites || [];
+// Only ids of products that exist: older saved states carried two placeholder ids ('h-dead-sea', 'e-rock')
+// that the badge counted but the favorites page could not show.
+const known = new Set(products.map((p) => p.id));
+export const favIds = () => (get().favorites || []).filter((id) => known.has(id));
 export const isFav = (id) => favIds().includes(id);
 
 /* ---------- Favorites ---------- */
@@ -38,7 +41,7 @@ export function toggleFav(id) {
     return;
   }
   const on = !isFav(id);
-  set((s) => { s.favorites = on ? [...(s.favorites || []), id] : (s.favorites || []).filter((x) => x !== id); }, 'fav');
+  set((s) => { const cur = (s.favorites || []).filter((x) => known.has(x)); s.favorites = on ? [...cur, id] : cur.filter((x) => x !== id); }, 'fav');
   syncFav(id);
   toast(on ? 'נשמר במועדפים' : 'הוסר מהמועדפים', { icon: 'heart' });
 }
