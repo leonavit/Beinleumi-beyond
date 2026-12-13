@@ -194,13 +194,13 @@ export function renderHeader() {
       </nav>`}
       <form class="relative ms-auto hidden w-full max-w-xs md:block" role="search" data-search-form>
         <label for="q" class="sr-only">חיפוש</label>
-        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="${loggedIn() ? `היי ${e(firstName())}, ` : ''}מה לחפש לך?" data-search-input />
+        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="חפש מוצר…" data-search-input />
         <button class="absolute inset-y-0 end-1 grid w-9 place-items-center text-ink-2" aria-label="חיפוש">${ic('search', 'size-[18px]')}</button>
       </form>
       <div class="ms-auto flex items-center md:ms-0">
         <a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>
         ${navV2() ? (loggedIn() ? userMenu() : loginBtn()) : ''}
-        ${favsOn() ? `<a href="#/favorites" class="icon-btn" aria-label="המועדפים שלי">${ic('heart')}<span id="badge-fav" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${favIds().length ? '' : 'hidden'}">${favIds().length}</span></a>` : ''}
+        ${favsOn() && loggedIn() ? `<a href="#/favorites" class="icon-btn" aria-label="המועדפים שלי">${ic('heart')}<span id="badge-fav" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${favIds().length ? '' : 'hidden'}">${favIds().length}</span></a>` : ''}
         <a href="#/messages" class="icon-btn" aria-label="ההודעות שלי">${ic('bell')}<span id="badge-notif" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${unread ? '' : 'hidden'}">${unread}</span></a>
         <a href="#/cart" class="icon-btn" aria-label="עגלת קניות">${ic('shopping-cart')}<span id="badge-cart" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${cartCount() ? '' : 'hidden'}">${cartCount()}</span></a>
       </div>
@@ -211,6 +211,31 @@ export function renderHeader() {
   ${drawer()}`;
   refreshIcons(root);
   bindHeader();
+  typePlaceholder(qs('[data-search-input]', root));
+}
+
+/* Search placeholder that types itself: "חפש קטגוריה…", "חפש ביטוי…", "חפש מוצר…", letter by letter, then
+ * erases and moves on. It stops while the field has focus or text; with reduced motion it stays static. */
+const PHRASES = ['חפש קטגוריה…', 'חפש ביטוי…', 'חפש מוצר…'];
+let typeTimer;
+function typePlaceholder(input) {
+  clearTimeout(typeTimer);
+  if (!input) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { input.placeholder = PHRASES[2]; return; }
+  let p = 0, i = 0, deleting = false;
+  const tick = () => {
+    if (!input.isConnected) return;
+    if (document.activeElement === input || input.value) { input.placeholder = PHRASES[p]; typeTimer = setTimeout(tick, 600); return; }
+    const word = PHRASES[p];
+    i += deleting ? -1 : 1;
+    input.placeholder = word.slice(0, i) || '\u200f';
+    let wait = deleting ? 40 : 85 + Math.random() * 70; // a human-ish, uneven typing rhythm
+    if (!deleting && i >= word.length) { deleting = true; wait = 1600; }
+    else if (deleting && i <= 0) { deleting = false; p = (p + 1) % PHRASES.length; wait = 350; }
+    typeTimer = setTimeout(tick, wait);
+  };
+  input.placeholder = '\u200f';
+  typeTimer = setTimeout(tick, 600);
 }
 
 // Mobile drawer: slides in from the right edge (right → left) and out back to the right (left → right).

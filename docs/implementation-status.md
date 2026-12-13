@@ -540,3 +540,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - מבצעי חנוכה: every product with "חנוכ" in the title (holiday deals, hanukkiya tours, a hanukkiya craft kit), then kids' shows. The plain doughnut packs stay in מתחם האוכל.
 - המומלצים שלנו: the 5 picks, then priced mall items, one from each mall group in turn (electric, home, electronics, kids, fashion).
 - All six home carousels now have 3 full pages at every width (15 / 12 / 3), with no repeated items.
+
+## v7.03 — Typing search placeholder; header heart only when logged in
+- The header favorites heart shows only when the visitor is logged in.
+- The header search placeholder types itself letter by letter with an uneven rhythm: "חפש קטגוריה…" → "חפש ביטוי…" → "חפש מוצר…". Each phrase pauses, erases and moves to the next. It holds still while the field is focused or has text, and with reduced motion it shows "חפש מוצר…" statically.
