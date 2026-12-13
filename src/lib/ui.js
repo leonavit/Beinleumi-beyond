@@ -99,6 +99,8 @@ export function initCarousels(root = document) {
       direction: 'rtl', align: 'start', loop: el.dataset.loop !== 'false' /* every carousel is infinite; opt out with data-loop="false" */, containScroll: 'trimSnaps', slidesToScroll: 'auto',
       // Theme Options → V2 mobile peek: one centred slide, neighbours peeking on both sides.
       ...(el.hasAttribute('data-peek') ? { breakpoints: { '(max-width: 639px)': { align: 'center', slidesToScroll: 1, containScroll: false } } } : {}),
+      // data-embla-mobile (home mall, Theme Options): a carousel below sm only; from sm up the same slides lay out as a grid.
+      ...(el.hasAttribute('data-embla-mobile') ? { active: false, breakpoints: { '(max-width: 639px)': { active: true, align: 'center', slidesToScroll: 1, containScroll: false } } } : {}),
     });
     const prev = qs('[data-embla-prev]', el);
     const next = qs('[data-embla-next]', el);

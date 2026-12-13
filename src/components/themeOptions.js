@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'off', favs: 'on', auth: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'grid', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'off', favs: 'on', auth: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -394,6 +394,27 @@ const BLOCKS = [
               ${o.id === 'peek'
                 ? '<span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span><span style="flex:0 0 58%;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:0 0 18%;height:70%;border-radius:2px;background:#dde2ec"></span>'
                 : '<span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span><span style="flex:1;height:85%;border-radius:2px;background:#b9c2d6"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">קניון המוצרים · מובייל</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">קניון המוצרים במובייל</legend>
+        ${[
+          { id: 'grid', label: 'בלוק בכל שורה', note: 'ברירת מחדל · הבלוקים אחד מתחת לשני' },
+          { id: 'carousel', label: 'V2 · קרוסלה עם הצצה', note: 'בלוק אחד במרכז, הקודם מבצבץ מימין והבא משמאל' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-mallmobile" value="${o.id}" class="sr-only" data-theme="mallMobile" ${(get().config.mallMobile === 'carousel' ? 'carousel' : 'grid') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;${o.id === 'carousel' ? 'align-items:center;gap:3px;overflow:hidden;padding:4px 0' : 'flex-direction:column;gap:3px;padding:4px 10px'}">
+              ${o.id === 'carousel'
+                ? '<span style="flex:0 0 16%;height:68%;border-radius:2px;background:#dde2ec"></span><span style="flex:0 0 60%;height:88%;border-radius:2px;background:#18285f"></span><span style="flex:0 0 16%;height:68%;border-radius:2px;background:#dde2ec"></span>'
+                : '<span style="flex:1;border-radius:2px;background:#18285f"></span><span style="flex:1;border-radius:2px;background:#b9c2d6"></span>'}
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>

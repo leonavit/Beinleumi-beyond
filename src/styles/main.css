@@ -525,3 +525,17 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
 .mall-flip__btn .lucide, .mall-flip__btn svg { transition: transform .5s ease; }
 .mall-flip[data-flipped="true"] .mall-flip__btn svg { transform: rotate(180deg); }
 .mall-flip__list { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .35) transparent; }
+
+/* Home mall, Theme Options → קניון המוצרים · מובייל → קרוסלה: Embla below sm, the bento grid from sm up. */
+.mall-carousel .embla__slide { width: 78%; }
+@media (min-width: 640px) {
+  .mall-carousel { overflow: visible; }
+  .mall-carousel .embla__container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-grid); transform: none !important; }
+  .mall-carousel .embla__slide { width: auto; }
+}
+@media (min-width: 768px) { .mall-carousel .embla__container { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .mall-carousel .embla__container { gap: 0; }
+  .mall-carousel .embla__slide { padding-inline: .375rem; }
+  [data-peek] .mall-carousel .embla__slide { width: 78% !important; }
+}

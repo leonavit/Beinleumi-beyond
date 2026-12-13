@@ -605,3 +605,10 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.19 — Mobile login icon without the extra ring
 - When logged out on mobile, the התחברות button loses its outline, background and padding (`max-sm:` overrides). Only the `circle-user-round` icon shows, at 24px, inside a 40px tap area. The icon already draws its own circle, so the outline was a second ring. From `sm` up it is still the outlined "התחברות" pill.
+
+## v7.20 — Mall on mobile as a peek carousel (theme option)
+- New option under Theme Options → הגדרות עיצוב → "קניון המוצרים · מובייל", stored as `config.mallMobile`:
+  - `grid` (default): one tile per row, as in v7.18.
+  - `carousel` (V2): one tile centred at 78% width, with the previous and next tiles peeking in from both sides. It loops, swipes, and shows dots.
+- How it works: the section gets `data-embla data-embla-mobile data-peek`. `initCarousels` treats `data-embla-mobile` as `active:false` with a `(max-width: 639px)` breakpoint that sets `active:true, align:center`. From `sm` up, the same slides lay out as the usual bento grid (`.mall-carousel .embla__container` becomes a CSS grid), so tablet and desktop look the same in both modes.
+- In carousel mode the tiles are 4:5 on mobile, which leaves room for the sub-category list when a tile is flipped. The flip still works on every slide. `mallFlip` now clears GSAP's inline transform once the flip ends, so the peek carousel's scale applies again.

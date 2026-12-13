@@ -10,8 +10,11 @@ import { heroCarousel, leftSlot } from '../components/layout.js';
  * Mall groups as a bento of full-bleed image blocks (breaks the white-card rhythm of the page):
  * one large tile + four small ones, a navy wash over the image and light text on top.
  */
+export const mallCarouselOn = () => get().config.mallMobile === 'carousel';
+
 function mallGroups() {
   const c = category('mall');
+  const car = mallCarouselOn(); // Theme Options → קניון המוצרים במובייל → קרוסלה: Embla on mobile only, the same bento grid from sm up
   const cols = collectionsOf('mall');
   const mallBg = get().config.mallBg;
   const mallV2 = mallBg !== 'default';
@@ -24,7 +27,10 @@ function mallGroups() {
     const src = mallV2 ? `${mallDir}/${g.id}.webp` : img ? `${img}-800.webp` : '';
     const href = `#/category/mall?group=${g.id}`;
     // 3D flip card: the front is the image tile, the back lists the group's sub-categories (src/lib/mallFlip.js).
-    return `<div class="mall-flip relative ${big ? 'aspect-square sm:col-span-2 sm:row-span-2 md:aspect-auto' : 'aspect-[4/3] sm:aspect-square'}" data-flip-card data-flipped="false">
+    const pos = car
+      ? (big ? 'aspect-[4/5] sm:aspect-square md:aspect-auto md:h-full' : 'aspect-[4/5] sm:aspect-square')
+      : (big ? 'aspect-square sm:col-span-2 sm:row-span-2 md:aspect-auto' : 'aspect-[4/3] sm:aspect-square');
+    const card = `<div class="mall-flip relative ${pos}" data-flip-card data-flipped="false">
       <div class="mall-flip__inner absolute inset-0" data-flip-inner>
         <a href="${href}" class="mall-flip__face focus-ring group absolute inset-0 isolate block overflow-hidden rounded-2xl bg-primary shadow-card" data-flip-front>
           ${src ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
@@ -48,7 +54,12 @@ function mallGroups() {
       </div>
       <button type="button" class="mall-flip__btn focus-ring absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-primary shadow-card backdrop-blur transition-colors hover:bg-white" data-flip aria-pressed="false" aria-label="הצגת תתי-הקטגוריות">${ic('rotate-3d', 'size-[18px]')}</button>
     </div>`;
+    return car ? `<div class="embla__slide mall-slide ${big ? 'sm:col-span-2 sm:row-span-2' : ''}">${card}</div>` : card;
   };
+  if (car) {
+    return `<div class="embla mall-carousel"><div class="embla__container">${c.groups.map(tile).join('')}</div></div>
+      <div class="embla-dots sm:!hidden" data-embla-dots aria-label="מיקום בקרוסלה"></div>`;
+  }
   return `<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-[var(--gap-grid)] md:grid-cols-4">${c.groups.map(tile).join('')}</div>`;
 }
 
@@ -123,7 +134,7 @@ export function homePage() {
     m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: fresh(picksItems()), pages: 3 }),
     m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: foodItems() , pages: 3 }),
     m.mall && `
-      <section class="section-gap" aria-labelledby="sec-mall" data-module="mall">
+      <section class="section-gap" aria-labelledby="sec-mall" data-module="mall" ${mallCarouselOn() ? 'data-embla data-embla-mobile data-peek' : ''}>
         ${sectionHeading({ title: 'קניון המוצרים', href: link('mall'), hrefLabel: 'לכל הקניון', id: 'sec-mall' })}
         ${mallGroups()}
       </section>`,

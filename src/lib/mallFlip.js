@@ -17,7 +17,7 @@ function flip(card, open) {
   if (reduce()) { gsap.set(inner, { rotationY: open ? 180 : 0 }); return; }
   gsap.to(inner, { rotationY: open ? 180 : 0, duration: 0.9, ease: 'power3.inOut' });
   // A short lift mid-turn sells the depth.
-  gsap.timeline().to(card, { scale: 0.96, duration: 0.45, ease: 'power2.out' }).to(card, { scale: 1, duration: 0.45, ease: 'power2.in' });
+  gsap.timeline().to(card, { scale: 0.96, duration: 0.45, ease: 'power2.out' }).to(card, { scale: 1, duration: 0.45, ease: 'power2.in', clearProps: 'transform' }); // cleared so the mobile peek carousel's CSS scale applies again
 }
 
 let bound = false;
