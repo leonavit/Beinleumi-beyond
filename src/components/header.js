@@ -195,7 +195,7 @@ export function renderHeader() {
       </nav>`}
       <form class="relative ms-auto hidden w-full max-w-xs md:block" role="search" data-search-form>
         <label for="q" class="sr-only">חיפוש</label>
-        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="חפש מוצר…" data-search-input />
+        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full !border-primary bg-surface-2 pe-10 text-sm" placeholder="חפש מוצר…" data-search-input />
         <button class="absolute inset-y-0 end-1 grid w-9 place-items-center text-ink-2" aria-label="חיפוש">${ic('search', 'size-[18px]')}</button>
       </form>
       <div class="ms-auto flex items-center md:ms-0">
