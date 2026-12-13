@@ -599,3 +599,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.17 — Mall banners V3
 - 5 new banners for the home "קניון המוצרים" bento (`public/mall/v3/`: electric, electronics, home, fashion, kids). Products fill the frame with little empty space, on a navy / mauve / coral / gold palette matched to the brand gradient.
 - Theme Options → הגדרות עיצוב → רקעים בקניון now has three options: תמונות מוצר, V2 (light atmosphere images in `public/mall/`, still the default) and V3 (the new banners). `themeVer` 17 sets saved states back to V2.
+
+## v7.18 — Mall tiles: one per row on mobile
+- Below `sm`, the home mall grid is a single column, so a flipped tile is wide enough to read its sub-category links. The big tile (מוצרי חשמל) stays square, and the four smaller tiles use 4:3. From `sm` up the layout is unchanged: 2 columns, then the md bento with the big tile spanning 2×2.

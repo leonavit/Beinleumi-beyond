@@ -24,7 +24,7 @@ function mallGroups() {
     const src = mallV2 ? `${mallDir}/${g.id}.webp` : img ? `${img}-800.webp` : '';
     const href = `#/category/mall?group=${g.id}`;
     // 3D flip card: the front is the image tile, the back lists the group's sub-categories (src/lib/mallFlip.js).
-    return `<div class="mall-flip relative ${big ? 'col-span-2 row-span-2 aspect-square md:aspect-auto' : 'aspect-square'}" data-flip-card data-flipped="false">
+    return `<div class="mall-flip relative ${big ? 'aspect-square sm:col-span-2 sm:row-span-2 md:aspect-auto' : 'aspect-[4/3] sm:aspect-square'}" data-flip-card data-flipped="false">
       <div class="mall-flip__inner absolute inset-0" data-flip-inner>
         <a href="${href}" class="mall-flip__face focus-ring group absolute inset-0 isolate block overflow-hidden rounded-2xl bg-primary shadow-card" data-flip-front>
           ${src ? `<span class="img-frame absolute inset-0 !bg-primary" data-img-frame>
@@ -49,7 +49,7 @@ function mallGroups() {
       <button type="button" class="mall-flip__btn focus-ring absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-primary shadow-card backdrop-blur transition-colors hover:bg-white" data-flip aria-pressed="false" aria-label="הצגת תתי-הקטגוריות">${ic('rotate-3d', 'size-[18px]')}</button>
     </div>`;
   };
-  return `<div class="grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-4">${c.groups.map(tile).join('')}</div>`;
+  return `<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-[var(--gap-grid)] md:grid-cols-4">${c.groups.map(tile).join('')}</div>`;
 }
 
 // Background videos on hover for category tiles (client-supplied, re-encoded for web).
