@@ -71,7 +71,7 @@ const loginForm = () => `
 const registerForm = () => `
   <form class="space-y-4" data-auth-form="register" novalidate>
     <p class="text-sm text-ink-2">הפרטים נשמרים רק בהדגמה, בדפדפן הזה.</p>
-    <div class="grid gap-4 sm:grid-cols-2">${input('first', 'שם פרטי', { auto: 'given-name' })}${input('last', 'שם משפחה', { auto: 'family-name' })}</div>
+    <div class="grid grid-cols-2 gap-3 sm:gap-4">${input('first', 'שם פרטי', { auto: 'given-name' })}${input('last', 'שם משפחה', { auto: 'family-name' })}</div>
     ${input('email', 'דוא״ל', { type: 'email', auto: 'email', dir: 'ltr' })}
     <div class="grid gap-4 sm:grid-cols-2">${input('tz', 'תעודת זהות', { mode: 'numeric', dir: 'ltr' })}${input('phone', 'טלפון נייד', { type: 'tel', mode: 'numeric', auto: 'tel', dir: 'ltr' })}</div>
     <div data-field="terms">

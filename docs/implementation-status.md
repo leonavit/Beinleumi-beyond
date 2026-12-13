@@ -648,3 +648,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.28 — Header login icon stroke
 - On mobile the login icon is drawn at 24px while the other header icons are 20px, so its line looked thicker. Its stroke is now scaled to 1.46 so it renders with the same line weight as the search, bell and cart icons.
+
+## v7.29 — Registration form
+- שם פרטי and שם משפחה sit side by side in one row on mobile too (two-column grid at every width).
