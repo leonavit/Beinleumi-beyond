@@ -667,3 +667,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.34 — צ'וקה in the food carousel
 - Home "מתחם האוכל" carousel: the existing item "ארוחה משפחתית אסיאתית ברשת צ'וקה" (`food-270653`) replaces "Freshop- פרוזן יוגורט" in the same position. The Freshop item stays in the food category page.
+- "ארוחת בוקר זוגית ברשת קפה גרג" (`food-265466`) moves into the place of "Freshop- קרפ צרפתי", which leaves the home carousel (it stays in the food category page).

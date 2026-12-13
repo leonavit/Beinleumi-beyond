@@ -110,6 +110,9 @@ export function homePage() {
     const chooka = all.find((p) => p.id === 'food-270653');
     const fy = all.findIndex((p) => p.id === 'food-259125');
     if (chooka && fy > -1) { all.splice(all.indexOf(chooka), 1); all.splice(all.findIndex((p) => p.id === 'food-259125'), 1, chooka); }
+    // ארוחת בוקר זוגית בקפה גרג moves up into the place of Freshop- קרפ צרפתי (the crepe leaves the carousel).
+    const greg = all.find((p) => p.id === 'food-265466');
+    if (greg && all.some((p) => p.id === 'food-259126')) { all.splice(all.indexOf(greg), 1); all.splice(all.findIndex((p) => p.id === 'food-259126'), 1, greg); }
     return mark([...all.filter((p) => !isDonut(p)).slice(0, Math.max(0, MAX - donuts.length)), ...donuts].slice(-MAX));
   };
   // הצגות ומופעים: Itay Levi and Shlomo Artzi lead (Itay Levi · Shlomo Artzi · Itay Levi, so the two Itay Levi cards are not side by side).
