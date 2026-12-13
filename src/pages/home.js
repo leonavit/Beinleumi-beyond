@@ -99,7 +99,10 @@ export function homePage() {
     productsOf('mall').filter((p) => p.price).forEach((p) => { (groups[p.group] ||= []).push(p); });
     const lists = Object.values(groups); const spread = [];
     for (let i = 0; spread.length < 40 && lists.some((l) => l[i]); i += 1) lists.forEach((l) => { if (l[i]) spread.push(l[i]); });
-    return [...productsOf('picks'), ...spread];
+    // iPhone 18 Pro Max (existing mall item) takes the place of the FreshCup dishwasher pick.
+    const iphone = productsOf('mall').find((p) => p.id === 'mp-272284');
+    const picks = productsOf('picks').map((p) => (p.id === 'picks-271923' && iphone ? iphone : p));
+    return [...picks, ...spread.filter((p) => p !== iphone)];
   };
   const isDonut = (p) => p.title.includes('סופגני');
   // מתחם האוכל: doughnuts go last (kept in, the rest is trimmed to fit 16).

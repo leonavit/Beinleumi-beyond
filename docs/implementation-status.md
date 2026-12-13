@@ -669,3 +669,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Home "מתחם האוכל" carousel: the existing item "ארוחה משפחתית אסיאתית ברשת צ'וקה" (`food-270653`) replaces "Freshop- פרוזן יוגורט" in the same position. The Freshop item stays in the food category page.
 - "ארוחת בוקר זוגית ברשת קפה גרג" (`food-265466`) moves into the place of "Freshop- קרפ צרפתי", which leaves the home carousel (it stays in the food category page).
 - "מארז משולב של 4 סופגניות - 2 רגילות + 2 מיוחדות ברשת גולדה" (`food-272547`) takes the first place, instead of "פאפא גונס לחנוכה 2026" (`food-272569`), which leaves the home carousel.
+
+## v7.35 — iPhone 18 Pro Max in המומלצים שלנו
+- Home "המומלצים שלנו" carousel: the existing mall item "iPhone 18 Pro Max 256GB מבית Partner" (`mp-272284`) takes the place of "FreshCup – מדיח כוסות וכלים" (`picks-271923`), which leaves the carousel.
