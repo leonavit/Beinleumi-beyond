@@ -19,7 +19,7 @@ import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
 import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage, favoritesPage, loginGate } from './pages/account.js';
 import { toggleFav, openAuth, logout, loggedIn } from './lib/account.js';
-import { contactPage, cartPage, successPage, cartLines, unitPrice } from './pages/service.js';
+import { contactPage, cartPage, successPage, checkoutPage, cartLines, unitPrice } from './pages/service.js';
 
 /* ---------------- Router (hash-based, GitHub Pages friendly) ---------------- */
 const ROUTES = [
@@ -37,6 +37,7 @@ const ROUTES = [
   [/^\/contact$/, contactPage, 'צור קשר'],
   [/^\/legal\/([\w-]+)$/, legalPage, 'מידע משפטי', ['slug']],
   [/^\/cart$/, cartPage, 'עגלת קניות'],
+  [/^\/checkout$/, checkoutPage, 'תשלום'],
   [/^\/checkout\/success$/, successPage, 'אישור הזמנה'],
 ];
 
@@ -66,7 +67,7 @@ function render({ keepScroll = false } = {}) {
     if (m) {
       const params = Object.fromEntries(keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
       // Theme Options → התחברות והרשמה: personal pages ask the visitor to log in first.
-      const personal = /^\/(wallet|orders|favorites|messages|profile|inquiries)$/.test(path);
+      const personal = /^\/(wallet|orders|favorites|messages|profile|inquiries|checkout)$/.test(path);
       const r = personal && !loggedIn() ? loginGate(t) : fn({ params, query });
       out = typeof r === 'string' ? { html: r } : r;
       title = t;
@@ -123,20 +124,7 @@ function addSelected(id) {
   return true;
 }
 
-function checkout(subtotal, use) {
-  openModal({
-    title: 'אישור הזמנה',
-    body: `<ul class="divide-y divide-line rounded-md border border-line">${cartLines().map((l) => `<li class="flex justify-between gap-3 p-3 text-sm"><span>${e(l.p.title)} · ${e(optionById(l.p, l.optId).name)} × ${l.qty}</span><span class="font-semibold">${money(unitPrice(l) * l.qty)}</span></li>`).join('')}</ul>
-      <dl class="mt-4 space-y-1 text-sm">${use ? `<div class="flex justify-between"><dt>מימוש מהארנק</dt><dd>${money(use)}</dd></div>` : ''}<div class="flex justify-between font-bold"><dt>באשראי</dt><dd>${money(subtotal - use)}</dd></div></dl>
-      ${subtotal - use > 0 ? '<p class="mt-4 rounded-md bg-sunken p-3 text-sm">בגרסת הייצור יופיע כאן רכיב התשלום של ספק הסליקה. בפרוטוטייפ לא נאסף אמצעי תשלום.</p>' : ''}
-      <label class="mt-4 flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5" data-terms /> קראתי ואני מסכים/ה ל<a href="#/legal/terms" target="_blank" class="font-semibold text-primary underline">תקנון ביונד</a></label>
-      <p class="field-error hidden" data-terms-err>יש לאשר את התקנון כדי להמשיך</p>`,
-    footer: `<button class="btn btn-secondary" data-modal-close>חזרה</button><button class="btn btn-primary" data-action="place-order" data-use="${use}" data-subtotal="${subtotal}">אישור הזמנה</button>`,
-  });
-}
-
 function placeOrder(use, subtotal) {
-  if (!qs('[data-terms]')?.checked) { qs('[data-terms-err]').classList.remove('hidden'); qs('[data-terms]').focus(); return; }
   const lines = cartLines();
   const id = `BY-${240200 + orders().length + Math.floor(Math.random() * 50)}`;
   let left = use;
@@ -166,9 +154,9 @@ function onAction(ev) {
     case 'cart-qty': set((s) => { const l = s.cart.find((x) => x.key === el.dataset.key); if (l) l.qty = Math.max(1, l.qty + +el.dataset.d); }, 'cart'); render({ keepScroll: true }); break;
     case 'cart-remove': set((s) => { s.cart = s.cart.filter((x) => x.key !== el.dataset.key); }, 'cart'); render({ keepScroll: true }); toast('הפריט הוסר מהעגלה', { icon: 'trash-2' }); break;
     case 'checkout': {
-      // Paying requires being logged in (Theme Options → התחברות והרשמה); after login the payment step opens.
-      const go = () => checkout(+el.dataset.subtotal, +el.dataset.use);
-      if (loggedIn()) go(); else { toast('כדי להמשיך לתשלום צריך להתחבר', { icon: 'lock-keyhole' }); openAuth({ onDone: () => setTimeout(go, 50) }); }
+      // One-page checkout. Paying requires being logged in; after login the checkout page opens.
+      const go = () => { location.hash = `#/checkout?use=${+el.dataset.use || 0}`; };
+      if (loggedIn()) go(); else { toast('כדי להמשיך לתשלום צריך להתחבר', { icon: 'lock-keyhole' }); openAuth({ onDone: go }); }
       break;
     }
     case 'place-order': placeOrder(+el.dataset.use, +el.dataset.subtotal); break;

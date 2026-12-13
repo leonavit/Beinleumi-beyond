@@ -556,3 +556,11 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.07 — Cleaner mall tiles on the home page
 - The קניון המוצרים group tiles now show only the title and the "N תתי-קטגוריות →" line. The round icon badge is removed from every tile, and the sub-category chips are removed from the large tile (מוצרי חשמל).
+
+## v7.08 — One-page checkout
+- Cart "לתשלום" now goes to a page, `#/checkout?use=<wallet amount>`, instead of a popup (login is still required first, and after login the visitor lands on it).
+- The page has three numbered sections, with a sticky order summary beside them (thumbnails, total, wallet, amount to pay, a "תשלום ₪X" button and a link back to the cart):
+  1. פרטי המזמין, prefilled.
+  2. אמצעי תשלום: card holder, card number, expiry, CVV, holder ID, number of installments and card brand chips. When the wallet covers the full amount, a note replaces the card fields.
+  3. אישור: terms (pre-checked) and marketing opt-in.
+- No validation. The pay button places the order (orders and wallet transactions update as before) and goes to `#/checkout/success`. The "הדמיה" wording was removed from the cart and the payment step. The old popup `checkout()` was removed.

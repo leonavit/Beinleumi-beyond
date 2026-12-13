@@ -109,7 +109,6 @@ export function cartPage() {
           <div class="flex justify-between border-t border-line pt-2 text-base font-bold"><dt>לתשלום באשראי</dt><dd data-card-val>${money(total - fromWallet)}</dd></div>
         </dl>
         <button class="btn btn-primary mt-4 w-full" data-action="checkout" data-subtotal="${total}" data-use="${fromWallet}">לתשלום</button>
-        <p class="mt-2 text-center text-xs text-ink-3">הדמיה — לא יבוצע חיוב</p>
       </aside>
     </div>`;
   return { html, after: () => bindWallet(total, maxWallet) };
@@ -134,6 +133,78 @@ function bindWallet(total, max) {
   amt.addEventListener('input', sync);
   amt.addEventListener('change', () => { sync(); amt.value = walletPick.amount; });
   q('[data-wallet-max]').addEventListener('click', () => { amt.value = max; sync(); });
+}
+
+/* ======================= CHECKOUT (one page) ======================= */
+/* Cart → "לתשלום" opens this page (no popup): buyer details, payment, terms and a sticky order summary.
+ * Fields are prefilled where we know the customer and nothing is validated. "תשלום" places the order
+ * and goes to the success page. */
+export function checkoutPage({ query }) {
+  const lines = cartLines();
+  if (!lines.length) return { html: `${backTitle('תשלום')}${emptyState({ icon: 'shopping-cart', title: 'העגלה ריקה', action: '<a href="#/" class="btn btn-primary">לכל ההטבות</a>' })}` };
+  const total = lines.reduce((a, l) => a + unitPrice(l) * l.qty, 0);
+  const use = Math.max(0, Math.min(total, totalBalance(), Number(query.use) || 0));
+  const card = total - use;
+  const name = get().auth?.loggedIn ? get().auth.firstName : user.firstName;
+  const step = (n, title, body) => `
+    <section class="card p-5 md:p-6" aria-labelledby="co-${n}">
+      <h2 id="co-${n}" class="mb-4 flex items-center gap-3 text-lg font-bold"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm text-ink-inverse">${n}</span>${title}</h2>
+      ${body}
+    </section>`;
+  const inp = (id, label, { val = '', type = 'text', auto = '', mode = '', dir = '', ph = '', cls = '' } = {}) => `
+    <div class="${cls}"><label class="label" for="co-${id}">${label}</label>
+      <input id="co-${id}" type="${type}" class="input" value="${e(val)}" ${auto ? `autocomplete="${auto}"` : ''} ${mode ? `inputmode="${mode}"` : ''} ${dir ? `dir="${dir}"` : ''} ${ph ? `placeholder="${e(ph)}"` : ''} /></div>`;
+  const html = `
+    ${backTitle('תשלום', `${lines.reduce((a, l) => a + l.qty, 0)} פריטים · ${money(total)}`)}
+    <div class="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <form class="min-w-0 space-y-4" data-checkout-form novalidate>
+        ${step(1, 'פרטי המזמין', `
+          <div class="grid gap-4 sm:grid-cols-2">
+            ${inp('first', 'שם פרטי', { val: name, auto: 'given-name' })}
+            ${inp('last', 'שם משפחה', { val: user.lastName, auto: 'family-name' })}
+            ${inp('phone', 'טלפון נייד', { val: user.phone, type: 'tel', auto: 'tel', dir: 'ltr' })}
+            ${inp('email', 'דוא״ל', { val: user.email, type: 'email', auto: 'email', dir: 'ltr' })}
+          </div>
+          <p class="mt-3 text-sm text-ink-3">${ic('mail', 'me-1 inline size-4 align-[-3px]')}השוברים וקבלה יישלחו לדוא״ל ול־SMS.</p>`)}
+        ${step(2, 'אמצעי תשלום', card > 0 ? `
+          <div class="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-3">
+            ${['VISA', 'Mastercard', 'ישראכרט', 'MAX', 'AMEX'].map((b) => `<span class="rounded-md border border-line bg-surface-2 px-2.5 py-1">${b}</span>`).join('')}
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            ${inp('cc-name', 'שם בעל הכרטיס', { val: `${name} ${user.lastName}`, auto: 'cc-name', cls: 'sm:col-span-2' })}
+            ${inp('cc-num', 'מספר כרטיס', { auto: 'cc-number', mode: 'numeric', dir: 'ltr', ph: '0000 0000 0000 0000', cls: 'sm:col-span-2' })}
+            ${inp('cc-exp', 'תוקף', { auto: 'cc-exp', mode: 'numeric', dir: 'ltr', ph: 'MM/YY' })}
+            ${inp('cc-cvv', 'CVV', { auto: 'cc-csc', mode: 'numeric', dir: 'ltr', ph: '123' })}
+            ${inp('cc-id', 'תעודת זהות של בעל הכרטיס', { mode: 'numeric', dir: 'ltr' })}
+            <div><label class="label" for="co-pay">מספר תשלומים</label>
+              <select id="co-pay" class="input">${[1, 2, 3].map((n) => `<option>${n === 1 ? 'תשלום אחד' : `${n} תשלומים ללא ריבית`}</option>`).join('')}</select></div>
+          </div>
+          <p class="mt-3 flex items-center gap-1.5 text-sm text-ink-3">${ic('lock-keyhole', 'size-4')}התשלום מאובטח בתקן PCI DSS</p>`
+        : `<p class="flex items-center gap-2 rounded-md bg-sunken p-4 text-sm">${ic('wallet', 'size-5 text-primary')}<span>ההזמנה משולמת במלואה מהארנק הדיגיטלי. אין צורך בכרטיס אשראי.</span></p>`)}
+        ${step(3, 'אישור', `
+          <label class="flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5 shrink-0" checked /><span>קראתי ואני מסכים/ה ל<a href="#/legal/terms" target="_blank" class="font-semibold text-primary underline">תקנון ביונד</a> ול<a href="#/legal/terms-of-use" target="_blank" class="font-semibold text-primary underline">תנאי השימוש</a></span></label>
+          <label class="mt-3 flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5 shrink-0" /><span>אשמח לקבל עדכונים על הטבות חדשות</span></label>`)}
+      </form>
+      <aside class="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+        <div class="card p-5">
+          <h2 class="mb-3 font-bold">סיכום הזמנה</h2>
+          <ul class="divide-y divide-line">
+            ${lines.map((l) => `<li class="flex gap-3 py-3">
+              <span class="size-14 shrink-0 overflow-hidden rounded-md bg-sunken">${l.p.img ? `<img src="${l.p.img}-800.webp" alt="" class="size-full object-cover" loading="lazy" />` : ''}</span>
+              <span class="min-w-0 flex-1 text-sm"><span class="line-clamp-2 font-semibold">${e(l.p.title)}</span><span class="block text-ink-3">${e(optionById(l.p, l.optId).name)} · ${l.qty} יח׳</span></span>
+              <span class="shrink-0 text-sm font-semibold">${money(unitPrice(l) * l.qty)}</span></li>`).join('')}
+          </ul>
+          <dl class="mt-3 space-y-2 border-t border-line pt-3 text-sm">
+            <div class="flex justify-between"><dt>סה״כ</dt><dd class="font-semibold">${money(total)}</dd></div>
+            ${use ? `<div class="flex justify-between"><dt>מימוש מהארנק</dt><dd>${money(-use)}</dd></div>` : ''}
+            <div class="flex justify-between border-t border-line pt-2 text-base font-bold"><dt>לתשלום</dt><dd>${money(card)}</dd></div>
+          </dl>
+          <button type="button" class="btn btn-primary mt-4 w-full" data-action="place-order" data-use="${use}" data-subtotal="${total}">${card > 0 ? `תשלום ${money(card)}` : 'אישור הזמנה'}</button>
+          <a href="#/cart" class="mt-2 block text-center text-sm font-semibold text-primary hover:underline">חזרה לעגלה</a>
+        </div>
+      </aside>
+    </div>`;
+  return html;
 }
 
 export function successPage({ query }) {
