@@ -680,3 +680,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.37 — Typing search placeholder on the mobile search page
 - The mobile search page field (`#pq`) now runs the same self-typing placeholder as the header search ("חפש קטגוריה…", "חפש ביטוי…", "חפש מוצר…"); it pauses while the field has focus or text and stays static with reduced motion. Each field keeps its own timer, so the two never cut each other off.
+
+## v7.38 — Countdown in the mega menu
+- The mega menu category tiles show the same seconds countdown as home "קטגוריות BEYOND" on the auto-hovered tile (bottom corner), counting down its 3.5s step.

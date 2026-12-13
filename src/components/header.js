@@ -53,7 +53,7 @@ const megaOn = () => navV3() && get().config.megaMenu !== 'off';
 const megaMenu = () => `
   <div id="mega-menu" class="mega-menu hidden" role="region" aria-label="קטגוריות">
     <div class="container-x py-5">
-      <div class="grid grid-cols-3 gap-3 lg:grid-cols-6 lg:gap-4" data-auto-hover="3500">
+      <div class="grid grid-cols-3 gap-3 lg:grid-cols-6 lg:gap-4" data-auto-hover="3500" data-auto-countdown>
         ${categories.map((c, i) => `<div class="mega-menu__item" style="--i:${i}">${iconTile({ href: `#/category/${c.slug}`, icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })}</div>`).join('')}
       </div>
     </div>
