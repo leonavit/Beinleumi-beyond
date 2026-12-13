@@ -1,7 +1,6 @@
 /* Theme Options → לוגו מעל הפוטר: the BEYOND wordmark, built from six letter images (client files), sits on the
- * footer's top edge with its upper 65% showing. The letters rise from behind the footer one after another
- * (GSAP), then ride a short wave. On desktop the letters near the pointer lift a little as it moves over them.
- * Reduced motion: the letters are simply shown in place. */
+ * footer's top edge with its upper 65% showing. The letters rise from behind the footer one after another (GSAP),
+ * and that entrance is the only motion. Reduced motion: the letters are simply shown in place. */
 import { gsap } from 'gsap';
 import b from '../assets/wordmark/b.webp';
 import e from '../assets/wordmark/e.webp';
@@ -31,27 +30,12 @@ export function initFooterWordmark(root = document) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   gsap.set(letters, { yPercent: 110 }); // tucked fully behind the footer
-  const rise = () => gsap.timeline()
-    .to(letters, { yPercent: 0, duration: 1.1, ease: 'back.out(1.5)', stagger: 0.11 })
-    .to(letters, { y: -14, duration: 0.28, ease: 'sine.out', yoyo: true, repeat: 1, stagger: 0.07 }, '-=0.2')
-    .to(letters[3], { rotate: 360, duration: 1, ease: 'power2.inOut', transformOrigin: '50% 55%' }, '-=0.5'); // the O, with its spark, spins once
+  const rise = () => gsap.to(letters, { yPercent: 0, duration: 1.1, ease: 'back.out(1.5)', stagger: 0.11 });
 
   // Re-plays each time the footer comes back into view after leaving it.
   let shown = false;
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting && !shown) { shown = true; gsap.set(letters, { yPercent: 110, rotate: 0, y: 0 }); rise(); }
+    if (en.isIntersecting && !shown) { shown = true; gsap.set(letters, { yPercent: 110 }); rise(); }
     else if (!en.isIntersecting && en.boundingClientRect.top > 0) shown = false; // scrolled back up above it
   }, { threshold: 0.15 }).observe(wrap.closest('footer') || wrap);
-
-  // Desktop: a soft wave follows the pointer across the letters.
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const lift = letters.map((l) => gsap.quickTo(l, 'y', { duration: 0.45, ease: 'power3.out' }));
-  wrap.addEventListener('pointermove', (ev) => {
-    letters.forEach((l, i) => {
-      const r = l.getBoundingClientRect();
-      const dist = Math.abs(ev.clientX - (r.left + r.width / 2));
-      lift[i](-Math.max(0, 1 - dist / (r.width * 1.6)) * 16);
-    });
-  });
-  wrap.addEventListener('pointerleave', () => lift.forEach((f) => f(0)));
 }

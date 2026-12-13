@@ -512,3 +512,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v6.96 — Animated footer wordmark
 - The wordmark above the footer is now built from six letter images (client files b/e/y/o/n/d → `src/assets/wordmark/`). Each letter is positioned on the box it had in beyond_clean.svg, so the placement is unchanged (upper 65% visible, the rest behind the footer).
 - `src/lib/footerWordmark.js` (GSAP): when the footer scrolls into view, the letters rise from behind it one after another (back.out, 0.11s stagger), ride a short wave, and the O with its spark spins once. The animation replays after the visitor scrolls back up and returns. On desktop, a soft wave follows the pointer across the letters. With reduced motion, the letters are shown in place with no animation.
+
+## v6.97 — Footer wordmark: entrance only
+- Simplified per the client: the letters only rise from behind the footer one after another. The wave, the O spin and the pointer wave are removed. The entrance still replays after the visitor scrolls back up and returns.
