@@ -117,7 +117,8 @@ body { font-family: var(--font-sans); overflow-x: hidden; }
 
 /* Surfaces */
 @utility card { @apply rounded-lg border border-line/70 bg-surface shadow-card; }
-@utility card-hover { @apply transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-pop; }
+/* Card hover: nothing moves — only the image zooms gently inside its frame, as on the home mall tiles. */
+@utility card-hover { @apply transition-[border-color]; }
 @utility panel { @apply rounded-lg border border-line bg-surface; }
 
 /* Chips, badges */
@@ -401,8 +402,10 @@ html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
 .tile-video.is-playing > :not(video):not(.tile-video__shade) { color: #fff; filter: brightness(0) invert(1); }
 .tile-video.is-playing { border-color: transparent; }
 
-/* Simulated hover on the home category tiles (lib/autoHover.js) — mirrors .card-hover:hover */
-.card-hover.is-auto { translate: 0 -0.125rem; box-shadow: var(--shadow-pop); }
+/* Simulated hover on the home category tiles (lib/autoHover.js) — mirrors .card-hover:hover (no movement). */
+.card-hover [data-img] { transition: transform .5s ease-out; }
+.card-hover:hover [data-img], .card-hover.is-auto [data-img], .card-hover:focus-visible [data-img] { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .card-hover [data-img] { transition: none; } .card-hover:hover [data-img] { transform: none; } }
 
 /* Heading entrance effect — hidden until it scrolls into view and animates (lib/headingFx.js) */
 [data-fx-pending] { opacity: 0; }

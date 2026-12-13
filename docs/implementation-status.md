@@ -577,3 +577,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.12 — Product page: no gap between image and description
 - Bug: on products with a tall purchase panel (many seat types, e.g. shows-271700), a big empty gap opened between the image/title and "על ההטבה". The panel spans both grid rows, and the grid shared its extra height between them, so row 1 stretched. The grid is now `xl:grid-rows-[auto_1fr]`: row 1 hugs the image and title, and row 2 absorbs the panel's extra height. The description sits 24px under the image.
+
+## v7.13 — Hover: image zoom instead of lift
+- `card-hover` no longer lifts the card or adds a shadow. On hover, focus or the auto-hover loop, only the card image scales to 1.05 inside its frame (0.5s ease-out), as on the home mall tiles. The card itself does not move. This applies to all item cards (carousels, category grids, favorites) and to the auto-hover / mega menu tiles. No zoom with reduced motion.
