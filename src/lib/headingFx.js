@@ -24,12 +24,13 @@ export function initHeadingFx(root = document) {
     io.unobserve(el);
     el.removeAttribute('data-fx-pending');
     const split = SplitText.create(el, { type: 'words' });
-    gsap.from(split.words, {
-      y: 40, opacity: 0,
-      stagger: 0.15, duration: 0.8,
-      ease: 'power2.out',
-      onComplete: () => split.revert(), // back to plain text (copy, screen readers, re-wrap on resize)
-    });
+    // The item count "(N)" beside the title does not rise with the words: it fades in from transparent once they land.
+    const isCount = (w) => !!w.closest('.section-heading__count');
+    const words = split.words.filter((w) => !isCount(w));
+    const count = split.words.filter(isCount);
+    const tl = gsap.timeline({ onComplete: () => split.revert() }); // back to plain text (copy, screen readers, re-wrap on resize)
+    tl.from(words, { y: 40, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'power2.out' });
+    if (count.length) tl.from(count, { opacity: 0, duration: 0.7, ease: 'power1.out' }, '-=0.35');
   }), { threshold: 0.2 });
   els.forEach((el) => io.observe(el));
 }

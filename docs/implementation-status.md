@@ -571,3 +571,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.10 — Navy search border
 - The header search field border changed from the light grey `line-strong` to the brand navy (`--color-primary`, #18285f).
+
+## v7.11 — Item count fades in
+- With Fade Up Words on, the "(N)" count beside a carousel title no longer rises with the words. It fades in from transparent (opacity only, 0.7s), starting just as the last title word lands.
