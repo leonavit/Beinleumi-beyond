@@ -18,7 +18,7 @@ function mallGroups() {
   const cols = collectionsOf('mall');
   const mallBg = get().config.mallBg;
   const mallV2 = mallBg !== 'default';
-  const mallDir = mallBg === 'v3' ? 'mall/v3' : 'mall'; // V2 (default): light atmosphere images · V3: brand-colour banners
+  const mallDir = ['v3', 'v4'].includes(mallBg) ? `mall/${mallBg}` : 'mall'; // V2 (default): light atmosphere · V3: brand-colour banners · V4: light pastel with gold
   const tile = (g, i) => {
     const list = cols.filter((x) => x.group === g.id);
     const big = i === 0;
@@ -47,7 +47,7 @@ function mallGroups() {
             <span class="font-bold leading-tight ${big ? 'text-xl md:text-3xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
           </div>
           <ul class="mall-flip__list mt-2 min-h-0 flex-1 overflow-y-auto px-4 ${big ? 'sm:px-6 md:grid md:grid-cols-2 md:content-start md:gap-x-6 md:px-8' : ''}">
-            ${list.map((x) => `<li><a href="#/collection/${x.id}" class="focus-ring flex items-center justify-between gap-2 rounded-md border-b border-white/15 py-2 text-sm text-white/90 transition-colors hover:text-white ${big ? 'md:text-base' : ''}"><span class="min-w-0 truncate">${e(x.title)}</span>${ic('chevron-left', 'size-4 shrink-0 opacity-60')}</a></li>`).join('')}
+            ${list.map((x) => `<li><a href="#/collection/${x.id}" class="focus-ring flex items-center justify-between gap-2 rounded-md border-b border-white/15 py-2 text-sm text-white/90 transition-colors duration-300 hover:text-accent focus-visible:text-accent ${big ? 'md:text-base' : ''}"><span class="min-w-0 truncate">${e(x.title)}</span>${ic('chevron-left', 'size-4 shrink-0 opacity-60')}</a></li>`).join('')}
           </ul>
           <a href="${href}" class="focus-ring m-3 mt-2 inline-flex items-center justify-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-white/90 ${big ? 'sm:m-6 md:m-8 md:self-start' : ''}">לכל ${e(g.name)} ${ic('arrow-left', 'size-4')}</a>
         </div>

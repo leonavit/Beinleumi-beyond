@@ -45,16 +45,18 @@ export const heroCarousel = (campaigns, { full = false } = {}) => `
     <div class="embla overflow-hidden md:rounded-2xl ${full ? '' : 'md:shadow-card md:ring-1 md:ring-line'}">
       <div class="embla__container">
         ${campaigns.map((c, i) => {
-          const text = (cls) => `
-            <h2 class="text-[1.4rem] font-bold leading-tight text-primary md:text-[2.6rem]">${e(c.title)}</h2>
-            <p class="mt-1.5 text-ink-2 md:mt-2">${e(c.text)}</p>
+          const dark = c.tone === 'dark'; // navy wash + light text on desktop (e.g. the mall banner); mobile text sits below the image as usual
+          const text = (cls, onImg = false) => `
+            ${c.eyebrow ? `<p class="mb-1.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold md:mb-3 md:text-sm ${onImg && dark ? 'bg-white/10 text-accent ring-1 ring-white/20' : 'bg-accent/15 text-primary'}">${ic('sparkles', 'size-3.5')}${e(c.eyebrow)}</p>` : ''}
+            <h2 class="text-[1.4rem] font-bold leading-tight ${onImg && dark ? 'text-white' : 'text-primary'} md:text-[2.6rem]">${e(c.title)}</h2>
+            <p class="mt-1.5 ${onImg && dark ? 'text-white/80' : 'text-ink-2'} md:mt-2">${e(c.text)}</p>
             <div><a href="${c.href}" class="btn btn-primary ${cls} rounded-full px-6">${e(c.cta)}${ic('chevron-left', 'size-4')}</a></div>`;
           return `
           <div class="embla__slide w-full" role="group" aria-roledescription="slide" aria-label="${i + 1} מתוך ${campaigns.length}">
             <div class="relative aspect-[16/9] overflow-hidden bg-sunken md:aspect-[21/7] md:rounded-2xl">
-              ${c.img ? `<img src="${c.img}-1600.webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="${full ? '100vw' : '(min-width: 1024px) 75vw, 100vw'}" alt="${e(c.imgAlt || '')}" class="absolute inset-0 size-full object-cover" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />` : ''}
-              <div class="absolute inset-0 hidden bg-gradient-to-l from-white via-white/85 via-35% to-transparent to-65% md:block" aria-hidden="true"></div>
-              <div class="relative z-[1] hidden h-full flex-col justify-center md:flex ${full ? 'container-x' : 'max-w-xl px-14'}"><div class="${full ? 'max-w-xl ps-14' : ''}">${text('mt-4')}</div></div>
+              ${c.img ? `${c.imgWide ? '<picture>' : ''}${c.imgWide ? `<source media="(min-width: 768px)" srcset="${c.imgWide}-1600.webp 1600w, ${c.imgWide}-2400.webp 2400w" sizes="${full ? '100vw' : '75vw'}">` : ''}<img src="${c.img}-1600.webp" srcset="${c.img}-800.webp 800w, ${c.img}-1600.webp 1600w" sizes="${full ? '100vw' : '(min-width: 1024px) 75vw, 100vw'}" alt="${e(c.imgAlt || '')}" class="absolute inset-0 size-full object-cover" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />${c.imgWide ? '</picture>' : ''}` : ''}
+              <div class="absolute inset-0 hidden bg-gradient-to-l ${dark ? 'from-primary via-primary/75 via-30% to-transparent to-60%' : 'from-white via-white/85 via-35% to-transparent to-65%'} md:block" aria-hidden="true"></div>
+              <div class="relative z-[1] hidden h-full flex-col justify-center md:flex ${full ? 'container-x' : 'max-w-xl px-14'}"><div class="${full ? 'max-w-xl ps-14' : ''}">${text('mt-4', true)}</div></div>
             </div>
             <div class="px-4 pt-4 md:hidden">${text('mt-3 w-full')}</div>
           </div>`;

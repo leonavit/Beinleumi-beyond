@@ -13,13 +13,14 @@
  {
   "id": "c2",
   "title": "קניון המוצרים",
-  "text": "מוצרי חשמל, אלקטרוניקה ובית — במחירי מועדון.",
-  "cta": "לקניון",
+  "text": "חשמל, אלקטרוניקה, אופנה, בית וילדים — כל המותגים שאתם אוהבים, במקום אחד.",
+  "cta": "לקניון המוצרים",
   "href": "#/category/mall",
-  "img": "catalog/hero-c2",
-  "imgAlt": "מטבח מודרני מואר",
-  "imgSource": "https://www.rawpixel.com/image/5924444/photo-image-light-public-domain-shadow",
-  "imgCredit": " · CC0"
+  "img": "catalog/hero-c2m",
+  "imgAlt": "מוצרי חשמל, אלקטרוניקה, אופנה, בית וילדים על רקע בצבעי המותג",
+  "eyebrow": "5 עולמות · מחירי מועדון",
+  "tone": "dark",
+  "imgWide": "catalog/hero-c2m-wide"
  },
  {
   "id": "c3",

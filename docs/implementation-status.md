@@ -617,3 +617,12 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - **Countdown:** the home "קטגוריות BEYOND" grid has `data-auto-countdown`. While the automatic hover loop runs, the active tile shows the seconds left before the loop moves on (7 → 1) in its bottom-right corner. It uses 9px bold tabular figures in the button gold (`--color-accent`), and is `aria-hidden`.
 - The number refreshes every 200ms and disappears when the loop pauses (the user hovers or focuses the grid, the grid scrolls off-screen, or the tab is hidden). On video tiles it stays gold, because the white filter now skips `.auto-count`. The mega menu loop has no countdown.
 - **Mall hover:** hovering or focusing a קניון המוצרים tile turns its title and sub-category count gold (`group-hover:text-accent`), with a 300ms colour transition.
+
+## v7.22 — New mall hero banner · gold hover on flipped sub-category links
+- **Hero slide 2 (קניון המוצרים):**
+  - **Image:** replaced the kitchen photo, which read as "a living room", with a banner built from the project's own V3 mall images. Five tilted product cards (electronics, appliances, fashion, home, kids) sit on a brand gradient (coral → plum → navy) with gold light rays, bokeh and sparkles. The script is `/tmp/banner/make.py`, regenerated from `public/mall/v3/*`.
+  - **Files:** `catalog/hero-c2m-{800,1600}.webp` is 16:9 for mobile. `catalog/hero-c2m-wide-{1600,2400}.webp` is 3:1 for desktop, served through `<picture>` via the new campaign field `imgWide`, so desktop shows the whole composition instead of a crop.
+  - **Copy:** "קניון המוצרים" with the eyebrow chip "5 עולמות · מחירי מועדון", new body text, and the CTA "לקניון המוצרים".
+  - **Dark tone:** new campaign field `tone: "dark"`. On desktop the slide gets a navy wash from the text side with white text, a gold eyebrow and the yellow CTA. On mobile the text stays below the image as usual.
+- **Mall flip:** the sub-category links on the back of a flipped tile turn gold (`--color-accent`) on hover or focus.
+- **Merge:** includes the V4 mall backgrounds option ("אווירה בהירה עם זהב", `public/mall/v4/*`). Another session published it to the artifact without pushing it to git; it was reconstructed here from the live bundle, with identical images (matching sha256).
