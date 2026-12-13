@@ -553,3 +553,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.06 — Favorites count moves into the user menu
 - The header heart shortcut (next to the notifications bell) is removed. The count now shows as the yellow bubble on "המועדפים שלי" in the user menu and drawer (`[data-fav-count]`, same style as ההודעות שלי). It updates live when a heart is toggled.
+
+## v7.07 — Cleaner mall tiles on the home page
+- The קניון המוצרים group tiles now show only the title and the "N תתי-קטגוריות →" line. The round icon badge is removed from every tile, and the sub-category chips are removed from the large tile (מוצרי חשמל).

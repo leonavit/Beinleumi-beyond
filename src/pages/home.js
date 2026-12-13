@@ -26,10 +26,8 @@ function mallGroups() {
       </span>` : ''}
       <span class="absolute inset-0 ${mallV2 ? 'bg-gradient-to-t from-primary/85 via-primary/25 via-40% to-transparent' : 'bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5'}" aria-hidden="true"></span>
       <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 text-white ${big ? 'sm:p-6 md:p-8' : ''}">
-        <span class="grid ${big ? 'size-11' : 'size-9'} place-items-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur-sm">${ic(g.icon, big ? 'size-6' : 'size-5')}</span>
-        <span class="mt-1 font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
+        <span class="font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
         <span class="flex items-center gap-1 text-sm text-white/80">${list.length} תתי-קטגוריות ${ic('arrow-left', 'size-4 transition-transform group-hover:-translate-x-1')}</span>
-        ${big ? `<span class="mt-2 hidden flex-wrap gap-1.5 sm:flex">${list.slice(0, 5).map((x) => `<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs ring-1 ring-white/25 backdrop-blur-sm">${e(x.title)}</span>`).join('')}</span>` : ''}
       </span>
     </a>`;
   };
