@@ -658,3 +658,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.31 — Mall peek carousel is the mobile default
 - Theme Options → קניון המוצרים · מובייל: "V2 · קרוסלה עם הצצה" is now the default (one block in the centre, the neighbours peeking in). `themeVer` 20 moves saved states to it; "בלוק בכל שורה" is still selectable.
+
+## v7.32 — Mobile menu category tiles are the default
+- Theme Options → הגדרות ניווט → תפריט · מובייל: "V2 · בלוקים כמו קטגוריות BEYOND" is now the default ("קטגוריות" closed, tap opens the tiles two per row). `themeVer` 21 moves saved states to it; the list is still selectable.

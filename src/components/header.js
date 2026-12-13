@@ -163,7 +163,7 @@ const drawerCats = () => `
 
 /* Theme Options → הגדרות ניווט → תפריט · מובייל V2: "קטגוריות" (closed by default) opens the
    "קטגוריות BEYOND" tiles, two per row. */
-const drawerTilesOn = () => get().config.drawerCats === 'tiles';
+const drawerTilesOn = () => get().config.drawerCats !== 'list'; // tiles are the default
 const drawerCatTiles = () => `
   <div class="drawer-tiles mb-1 border-b border-line pb-2">
     <button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] hover:bg-sunken" aria-expanded="false" aria-controls="drawer-cat-tiles" data-drawer-cats>${ic('layout-grid', 'size-5')}<span class="flex-1 text-start">קטגוריות</span>${ic('chevron-down', 'size-4 transition-transform')}</button>

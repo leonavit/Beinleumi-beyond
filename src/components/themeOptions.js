@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'list', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', favs: 'on', auth: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', favs: 'on', auth: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -308,11 +308,11 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">קטגוריות בתפריט המובייל</legend>
         ${[
-          { id: 'list', label: 'רשימת קטגוריות', note: 'ברירת מחדל · "קטגוריות" נפתח לרשימה עם תתי־קטגוריות' },
-          { id: 'tiles', label: 'V2 · בלוקים כמו קטגוריות BEYOND', note: '"קטגוריות" סגור בברירת מחדל, ולחיצה פותחת את אריחי האייקונים מדף הבית, שני בלוקים בשורה' },
+          { id: 'list', label: 'רשימת קטגוריות', note: '"קטגוריות" נפתח לרשימה עם תתי־קטגוריות' },
+          { id: 'tiles', label: 'V2 · בלוקים כמו קטגוריות BEYOND', note: 'ברירת מחדל · "קטגוריות" סגור, ולחיצה פותחת את אריחי האייקונים מדף הבית, שני בלוקים בשורה' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-drawercats" value="${o.id}" class="sr-only" data-theme="drawerCats" ${(get().config.drawerCats === 'tiles' ? 'tiles' : 'list') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-drawercats" value="${o.id}" class="sr-only" data-theme="drawerCats" ${(get().config.drawerCats === 'list' ? 'list' : 'tiles') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;gap:3px;padding:4px 10px;${o.id === 'tiles' ? 'grid-template-columns:1fr 1fr' : 'grid-template-columns:1fr'}">
               ${o.id === 'tiles'
                 ? '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'
