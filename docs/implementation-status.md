@@ -638,3 +638,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.25 — All mall background series selectable; mobile menu category tiles
 - Theme Options → הגדרות עיצוב → רקעים בקניון now offers every series: תמונות מוצר, V2 (light pastel with gold, `public/mall/`, still the default), V2 מקורי (the first atmosphere images, restored to `public/mall/orig/`) and V3 (brand-colour banners, `public/mall/v3/`).
 - Theme Options → הגדרות ניווט → תפריט · מובייל: new option "V2 · בלוקים כמו קטגוריות BEYOND". In the mobile drawer, "קטגוריות" stays closed by default; tapping it opens the home page's category icon tiles, two per row (instead of the list). Default stays the list. Lottie icons start the first time the tiles open.
+
+## v7.26 — Carousel item count on by default
+- Theme Options → "כמות פריטים ליד הכותרת" is now checked by default (carousel titles show the item count, e.g. "מתחם האוכל (16)"). `themeVer` 19 turns it on for saved states; it can still be switched off.

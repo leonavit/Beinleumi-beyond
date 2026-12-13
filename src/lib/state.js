@@ -21,7 +21,7 @@ const defaults = () => ({
     sectionLayout: 'carousel', // carousel | grid
     favs: 'on',             // off | on — favorites (heart on cards + personal area) (Theme Options → חשבון משתמש)
     auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
-    carouselCount: 'off',   // off | on — item count in brackets after carousel titles (Theme Options)
+    carouselCount: 'on',    // on (default) | off — item count in brackets after carousel titles (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
@@ -43,7 +43,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 18,
+    themeVer: 19,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -78,6 +78,7 @@ function load() {
     if (s.config && s.config.themeVer < 16) { s.config.modules = { ...(s.config.modules || {}), hanukkah: false }; s.config.themeVer = 16; } // v7.15: Hanukkah carousel removed from the home page
     if (s.config && s.config.themeVer < 17) Object.assign(s.config, { mallBg: 'v2', themeVer: 17 }); // v7.17: V2 atmosphere images stay the default (resets anyone who got V3 from the preview)
     if (s.config && s.config.themeVer < 18) Object.assign(s.config, { mallBg: s.config.mallBg === 'v4' ? 'v2' : s.config.mallBg, themeVer: 18 }); // v7.24: V4 images became V2
+    if (s.config && s.config.themeVer < 19) Object.assign(s.config, { carouselCount: 'on', themeVer: 19 }); // v7.26: carousel item count is on by default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
