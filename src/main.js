@@ -213,7 +213,7 @@ function boot() {
   document.addEventListener('carousel:rebuilt', (ev) => attachSkeletons(ev.detail));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // the router owns scroll position
   window.addEventListener('hashchange', () => render());
-  const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.catIcons}|${get().config.favs}|${get().config.auth}|${loggedIn()}`; // header re-renders when any changes
+  const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.drawerCats}|${get().config.catIcons}|${get().config.favs}|${get().config.auth}|${loggedIn()}`; // header re-renders when any changes
   let nav = navKey();
   subscribe((type) => {
     if (type === 'config' || type === 'reset' || type === 'auth') { applyContainer(); render({ keepScroll: true }); }

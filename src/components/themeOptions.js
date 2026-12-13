@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'grid', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'off', favs: 'on', auth: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'grid', drawerCats: 'list', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'off', favs: 'on', auth: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -423,6 +423,27 @@ const BLOCKS = [
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
       </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">תפריט · מובייל</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">קטגוריות בתפריט המובייל</legend>
+        ${[
+          { id: 'list', label: 'רשימת קטגוריות', note: 'ברירת מחדל · "קטגוריות" נפתח לרשימה עם תתי־קטגוריות' },
+          { id: 'tiles', label: 'V2 · בלוקים כמו קטגוריות BEYOND', note: 'אריחי האייקונים מדף הבית, שני בלוקים בשורה, בראש התפריט' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-drawercats" value="${o.id}" class="sr-only" data-theme="drawerCats" ${(get().config.drawerCats === 'tiles' ? 'tiles' : 'list') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;gap:3px;padding:4px 10px;${o.id === 'tiles' ? 'grid-template-columns:1fr 1fr' : 'grid-template-columns:1fr'}">
+              ${o.id === 'tiles'
+                ? '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'
+                : '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
       <p class="mb-2 mt-5 text-sm font-bold">רקע עמוד</p>
       <fieldset class="space-y-2">
         <legend class="sr-only">רקע עמוד</legend>
@@ -535,10 +556,11 @@ const BLOCKS = [
         ${[
           { id: 'default', label: 'תמונות מוצר', note: 'תמונת מוצר מהקבוצה', img: '' },
           { id: 'v2', label: 'V2 · תמונות אווירה', note: 'ברירת מחדל · אווירה בהירה בפסטל עם נגיעות זהב', img: 'mall/electric.webp' },
+          { id: 'orig', label: 'V2 מקורי · תמונות אווירה', note: 'סדרת האווירה הראשונה, בהירה ללא זהב', img: 'mall/orig/electric.webp' },
           { id: 'v3', label: 'V3 · באנרים בצבעי המותג', note: 'מוצרים ממלאים את הפריים, נייבי, סגול, קורל וזהב', img: 'mall/v3/electric.webp' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-mallbg" value="${o.id}" class="sr-only" data-theme="mallBg" ${(['default', 'v3'].includes(get().config.mallBg) ? get().config.mallBg : 'v2') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-mallbg" value="${o.id}" class="sr-only" data-theme="mallBg" ${(['default', 'orig', 'v3'].includes(get().config.mallBg) ? get().config.mallBg : 'v2') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="padding:0;overflow:hidden;background:${o.img ? `url(${o.img}) center/cover` : '#18285f'}">${o.img ? '' : ic('image', 'size-6 text-white/70 m-auto')}</span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>

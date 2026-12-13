@@ -25,6 +25,7 @@ const defaults = () => ({
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
+    drawerCats: 'list',     // list (default) | tiles — mobile drawer categories (Theme Options → תפריט · מובייל)
     megaMenu: 'on',         // on | off — "קטגוריות" opens a mega menu with the category tiles (Theme Options, nav V3)
     mobCarousel: 'peek',    // default | peek — home carousels on mobile (Theme Options)
     container: '1600',      // full (fluid) | 1600 | 1440 — set from Theme Options (gear)
@@ -35,7 +36,7 @@ const defaults = () => ({
     headings: 'center',
     headingFx: 'fadeUp',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
-    mallBg: 'v2',          // v2 (default) | v3 | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
+    mallBg: 'v2',          // v2 (default) | orig | v3 | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
     btnGrad: 'outline',    // default | v2 (BEYOND wordmark gradient) | outline (white + gradient border) — buy buttons (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)

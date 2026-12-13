@@ -161,6 +161,16 @@ const drawerCats = () => `
     </ul>
   </div>`;
 
+/* Theme Options → תפריט מובייל V2: the "קטגוריות BEYOND" tiles, two per row, at the top of the drawer. */
+const drawerTilesOn = () => get().config.drawerCats === 'tiles';
+const drawerCatTiles = () => `
+  <div class="drawer-tiles mb-2 border-b border-line pb-3">
+    <p class="px-1 pb-2 pt-1 text-sm font-bold text-ink-2">קטגוריות BEYOND</p>
+    <div class="grid grid-cols-2 gap-2">
+      ${categories.map((c) => iconTile({ href: `#/category/${c.slug}`, icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie' }).replace('<a ', '<a data-drawer-link ')).join('')}
+    </div>
+  </div>`;
+
 function drawer() {
   return `
   <div id="drawer" class="fixed inset-0 z-[55] hidden" aria-hidden="true">
@@ -172,7 +182,7 @@ function drawer() {
       </div>
       <nav class="flex-1 overflow-y-auto p-3" aria-label="תפריט ראשי">
         <a href="#/" data-drawer-link class="focus-ring mb-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] hover:bg-sunken">${ic('house', 'size-5')}דף הבית</a>
-        ${navV3() ? drawerCats() : ''}
+        ${drawerTilesOn() ? drawerCatTiles() : navV3() ? drawerCats() : ''}
         ${menuList('data-drawer-link')}
       </nav>
       <div class="p-4">${helpCard()}</div>
@@ -249,6 +259,7 @@ function openDrawer(open) {
   if (open) {
     d.classList.remove('hidden');
     requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
+    if (drawerTilesOn() && !d.dataset.lottieReady) { d.dataset.lottieReady = '1'; initLottieIcons(d); }
     qs('[data-drawer-close].icon-btn', d).focus();
   } else {
     d.classList.remove('is-open');

@@ -634,3 +634,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.24 — V4 mall images replace V2
 - The light pastel series with gold accents (formerly V4) now lives in `public/mall/` and is the V2 option (still the default). The previous V2 images remain in git history; `public/mall/v4/` and the V4 theme option are removed.
 - `themeVer` 18 moves saved states that picked V4 to V2.
+
+## v7.25 — All mall background series selectable; mobile menu category tiles
+- Theme Options → הגדרות עיצוב → רקעים בקניון now offers every series: תמונות מוצר, V2 (light pastel with gold, `public/mall/`, still the default), V2 מקורי (the first atmosphere images, restored to `public/mall/orig/`) and V3 (brand-colour banners, `public/mall/v3/`).
+- Theme Options → תפריט · מובייל: new option "V2 · בלוקים כמו קטגוריות BEYOND". The mobile drawer then opens with the home page's category icon tiles, two per row, above the personal menu (instead of the collapsible "קטגוריות" list). Default stays the list. Lottie icons start on first drawer open.
