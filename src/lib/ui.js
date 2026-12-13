@@ -89,7 +89,8 @@ export function initCarousels(root = document) {
       box.innerHTML = all.join('');
       const first = box.firstElementChild;
       const per = Math.max(1, Math.round(viewport.clientWidth / (first?.getBoundingClientRect().width || 1)));
-      const keep = Math.min(all.length, pages * per);
+      // Mobile (one slide per view): 6 slides instead of pages × 1 = 3.
+      const keep = Math.min(all.length, matchMedia('(max-width: 639px)').matches ? Math.max(6, pages * per) : pages * per);
       if (keep === box.childElementCount) return true;
       box.innerHTML = all.slice(0, keep).join('');
       const cnt = qs('[data-embla-count]', el); if (cnt) cnt.textContent = keep;
