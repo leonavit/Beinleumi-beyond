@@ -139,6 +139,11 @@ function bindWallet(total, max) {
 /* Cart → "לתשלום" opens this page (no popup): buyer details, payment, terms and a sticky order summary.
  * Fields are prefilled where we know the customer and nothing is validated. "תשלום" places the order
  * and goes to the success page. */
+/* Physical goods that are shipped to the customer: mall products, and any item whose title says it is delivered.
+ * Benefits, vouchers, tickets and digital products are not shipped (they arrive by e-mail / SMS). */
+const NOT_SHIPPED = /שובר|תו |תו-|גיפט|gift|כרטיס|קוד|דיגיטל|מנוי|קורס|סדנ|כניסה/i;
+export const isShipped = (p) => !!p && (/משלוח עד הבית|הובלה/.test(p.title) || (p.category === 'mall' && !NOT_SHIPPED.test(p.title)));
+
 export function checkoutPage({ query }) {
   const lines = cartLines();
   if (!lines.length) return { html: `${backTitle('תשלום')}${emptyState({ icon: 'shopping-cart', title: 'העגלה ריקה', action: '<a href="#/" class="btn btn-primary">לכל ההטבות</a>' })}` };
@@ -146,6 +151,8 @@ export function checkoutPage({ query }) {
   const use = Math.max(0, Math.min(total, totalBalance(), Number(query.use) || 0));
   const card = total - use;
   const name = get().auth?.loggedIn ? get().auth.firstName : user.firstName;
+  const shipped = lines.filter((l) => isShipped(l.p));
+  let n = 0; const num = () => (n += 1);
   const step = (n, title, body) => `
     <section class="card p-5 md:p-6" aria-labelledby="co-${n}">
       <h2 id="co-${n}" class="mb-4 flex items-center gap-3 text-lg font-bold"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm text-ink-inverse">${n}</span>${title}</h2>
@@ -158,7 +165,7 @@ export function checkoutPage({ query }) {
     ${backTitle('תשלום', `${lines.reduce((a, l) => a + l.qty, 0)} פריטים · ${money(total)}`)}
     <div class="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       <form class="min-w-0 space-y-4" data-checkout-form novalidate>
-        ${step(1, 'פרטי המזמין', `
+        ${step(num(), 'פרטי המזמין', `
           <div class="grid gap-4 sm:grid-cols-2">
             ${inp('first', 'שם פרטי', { val: name, auto: 'given-name' })}
             ${inp('last', 'שם משפחה', { val: user.lastName, auto: 'family-name' })}
@@ -166,7 +173,21 @@ export function checkoutPage({ query }) {
             ${inp('email', 'דוא״ל', { val: user.email, type: 'email', auto: 'email', dir: 'ltr' })}
           </div>
           <p class="mt-3 text-sm text-ink-3">${ic('mail', 'me-1 inline size-4 align-[-3px]')}השוברים וקבלה יישלחו לדוא״ל ול־SMS.</p>`)}
-        ${step(2, 'אמצעי תשלום', card > 0 ? `
+        ${shipped.length ? step(num(), 'כתובת למשלוח', `
+          <p class="mb-4 flex items-start gap-2 rounded-md bg-sunken p-3 text-sm">${ic('truck', 'size-5 shrink-0 text-primary')}<span>${shipped.length === lines.length ? 'המוצרים בהזמנה' : `${shipped.length} מתוך ${lines.length} הפריטים בהזמנה`} יישלחו עד הבית. הטבות, שוברים ומוצרים דיגיטליים יישלחו לדוא״ל ול־SMS.</span></p>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-6">
+            ${inp('city', 'עיר / יישוב', { auto: 'address-level2', cls: 'col-span-2 sm:col-span-3' })}
+            ${inp('street', 'רחוב', { auto: 'address-line1', cls: 'col-span-2 sm:col-span-3' })}
+            ${inp('house', 'מספר בית', { mode: 'numeric', cls: 'sm:col-span-2' })}
+            ${inp('apt', 'דירה', { mode: 'numeric', cls: 'sm:col-span-2' })}
+            ${inp('floor', 'קומה', { mode: 'numeric', cls: 'sm:col-span-2' })}
+            ${inp('zip', 'מיקוד (לא חובה)', { auto: 'postal-code', mode: 'numeric', dir: 'ltr', cls: 'sm:col-span-2' })}
+            ${inp('ship-phone', 'טלפון לתיאום משלוח', { val: user.phone, type: 'tel', auto: 'tel', dir: 'ltr', cls: 'col-span-2 sm:col-span-4' })}
+            <div class="col-span-2 sm:col-span-6"><label class="label" for="co-ship-note">הערות לשליח (לא חובה)</label>
+              <textarea id="co-ship-note" rows="2" class="input" placeholder="קוד כניסה לבניין, שעות נוחות למסירה…"></textarea></div>
+          </div>
+          <p class="mt-3 text-sm text-ink-3">${ic('clock-3', 'me-1 inline size-4 align-[-3px]')}זמן אספקה משוער: עד 14 ימי עסקים. השליח יתאם מראש בטלפון.</p>`) : ''}
+        ${step(num(), 'אמצעי תשלום', card > 0 ? `
           <div class="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-3">
             ${['VISA', 'Mastercard', 'ישראכרט', 'MAX', 'AMEX'].map((b) => `<span class="rounded-md border border-line bg-surface-2 px-2.5 py-1">${b}</span>`).join('')}
           </div>
@@ -181,7 +202,7 @@ export function checkoutPage({ query }) {
           </div>
           <p class="mt-3 flex items-center gap-1.5 text-sm text-ink-3">${ic('lock-keyhole', 'size-4')}התשלום מאובטח בתקן PCI DSS</p>`
         : `<p class="flex items-center gap-2 rounded-md bg-sunken p-4 text-sm">${ic('wallet', 'size-5 text-primary')}<span>ההזמנה משולמת במלואה מהארנק הדיגיטלי. אין צורך בכרטיס אשראי.</span></p>`)}
-        ${step(3, 'אישור', `
+        ${step(num(), 'אישור', `
           <label class="flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5 shrink-0" checked /><span>קראתי ואני מסכים/ה ל<a href="#/legal/terms" target="_blank" class="font-semibold text-primary underline">תקנון ביונד</a> ול<a href="#/legal/terms-of-use" target="_blank" class="font-semibold text-primary underline">תנאי השימוש</a></span></label>
           <label class="mt-3 flex items-start gap-3 text-sm"><input type="checkbox" class="check mt-0.5 shrink-0" /><span>אשמח לקבל עדכונים על הטבות חדשות</span></label>`)}
       </form>
@@ -191,7 +212,7 @@ export function checkoutPage({ query }) {
           <ul class="divide-y divide-line">
             ${lines.map((l) => `<li class="flex gap-3 py-3">
               <span class="size-14 shrink-0 overflow-hidden rounded-md bg-sunken">${l.p.img ? `<img src="${l.p.img}-800.webp" alt="" class="size-full object-cover" loading="lazy" />` : ''}</span>
-              <span class="min-w-0 flex-1 text-sm"><span class="line-clamp-2 font-semibold">${e(l.p.title)}</span><span class="block text-ink-3">${e(optionById(l.p, l.optId).name)} · ${l.qty} יח׳</span></span>
+              <span class="min-w-0 flex-1 text-sm"><span class="line-clamp-2 font-semibold">${e(l.p.title)}</span><span class="block text-ink-3">${e(optionById(l.p, l.optId).name)} · ${l.qty} יח׳</span>${shipped.length && isShipped(l.p) ? `<span class="mt-0.5 flex items-center gap-1 text-xs font-semibold text-primary">${ic('truck', 'size-3.5')}משלוח עד הבית</span>` : ''}</span>
               <span class="shrink-0 text-sm font-semibold">${money(unitPrice(l) * l.qty)}</span></li>`).join('')}
           </ul>
           <dl class="mt-3 space-y-2 border-t border-line pt-3 text-sm">
