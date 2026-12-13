@@ -91,9 +91,18 @@ export function initCarousels(root = document) {
     const sync = () => {
       if (prev) prev.disabled = !api.canScrollPrev();
       if (next) next.disabled = !api.canScrollNext();
-      if (dots) {
+      if (dots && dots.hasAttribute('data-embla-progress-ok') && api.scrollSnapList().length > 12) {
+        // Too many positions for dots (e.g. one-per-slide on mobile): a slim progress track instead.
+        const n = api.scrollSnapList().length;
+        if (!dots.querySelector('.embla-progress')) dots.innerHTML = '<span class="embla-progress" aria-hidden="true"><span class="embla-progress__bar"></span></span>';
+        const bar = dots.querySelector('.embla-progress__bar');
+        const w = Math.max(100 / n, 14); // keep the thumb visible even with many positions
+        bar.style.width = `${w}%`;
+        bar.style.insetInlineStart = `${(api.selectedScrollSnap() / (n - 1)) * (100 - w)}%`;
+      } else if (dots) {
         const snaps = api.scrollSnapList();
-        if (dots.childElementCount !== snaps.length) {
+        if (snaps.length <= 1) { dots.innerHTML = ''; }
+        else if (dots.childElementCount !== snaps.length || dots.querySelector('.embla-progress')) {
           dots.innerHTML = snaps.map((_, i) => `<button type="button" class="focus-ring h-2 rounded-full bg-line-strong transition-all" aria-label="מעבר לשקופית ${i + 1}" data-i="${i}"></button>`).join('');
           qsa('button', dots).forEach((b) => b.addEventListener('click', () => api.scrollTo(+b.dataset.i)));
         }

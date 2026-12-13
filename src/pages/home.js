@@ -46,13 +46,19 @@ export function homePage() {
 
   // Each product appears in one home carousel only: the first one in page order. Products listed twice in the
   // catalog under different ids but with the same title count as one.
+  // A carousel never drops below 5 items: if de-duplication would leave fewer, repeats fill it back up.
   const seen = new Set();
-  const fresh = (list) => list.filter((p) => {
-    const k = p.title.trim();
-    if (seen.has(p.id) || seen.has(k)) return false;
-    seen.add(p.id); seen.add(k);
-    return true;
-  });
+  const MIN = 5;
+  const fresh = (list) => {
+    const out = list.filter((p) => {
+      const k = p.title.trim();
+      if (seen.has(p.id) || seen.has(k)) return false;
+      seen.add(p.id); seen.add(k);
+      return true;
+    });
+    for (const p of list) { if (out.length >= MIN) break; if (!out.includes(p)) out.push(p); }
+    return out;
+  };
   const isDonut = (p) => p.title.includes('סופגני');
   // מתחם האוכל: doughnuts go last (kept in, the rest is trimmed to fit 16).
   const foodItems = () => {

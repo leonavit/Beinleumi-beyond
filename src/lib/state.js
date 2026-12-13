@@ -18,6 +18,7 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
+    carouselCount: 'off',   // off | on — item count in brackets after carousel titles (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu

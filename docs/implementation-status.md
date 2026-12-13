@@ -521,3 +521,9 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.99 — GitHub Pages link in Theme Options
 - Under the Theme Options subtitle: a "לאתר ב־GitHub Pages" link (https://leonavit.github.io/Beinleumi-beyond/), opening in a new tab.
+
+## v7.00 — Carousel indicators, item counts, minimum 5 items
+- Home carousels never drop below 5 items. If de-duplication would leave fewer, repeats fill the carousel back up (ספורט בילוי ופנאי: 4 → 5; the Cinematheque series also appears under shows).
+- Position indicator under every product carousel (`[data-embla-dots]`): one dot per page of slides, for example 25 items at 5 per view → 5 dots, with the active dot wide. Dots are clickable. Above 12 positions (mostly the one-per-slide mobile carousels), a slim progress track replaces the dots. The indicator is hidden when everything fits on one page.
+- Theme Options → כותרות: checkbox "כמות פריטים ליד הכותרת" (`carouselCount`, default off) shows "(N)" after each home carousel title, as on category pages.
+- All carousels are infinite (Embla `loop`), except where every item already fits on screen (e.g. 5 items at 1920px).

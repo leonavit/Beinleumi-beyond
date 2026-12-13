@@ -482,3 +482,10 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
   width: var(--wm-w); height: var(--wm-h); transform: translate(-50%, 35%);
 }
 .footer-wordmark__l { position: absolute; max-width: none; user-select: none; will-change: transform; }
+
+/* Carousel position: dots (one per page of slides) or, past 12 positions, a slim progress track. */
+.embla-dots { display: flex; justify-content: center; align-items: center; gap: .375rem; margin-top: 1rem; min-height: .5rem; }
+.embla-dots:empty { display: none; }
+.embla-progress { position: relative; display: block; width: min(12rem, 50%); height: 4px; border-radius: 999px; background: var(--color-line); overflow: hidden; }
+.embla-progress__bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--color-primary); transition: inset-inline-start .35s ease, width .35s ease; }
+.section-heading__count { font-size: .875rem; font-weight: 400; color: var(--color-ink-3); }
