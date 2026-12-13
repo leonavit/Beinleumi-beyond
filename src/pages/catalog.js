@@ -6,6 +6,7 @@ import { e, ic, money } from '../lib/utils.js';
 import { productCarousel, sectionHeading, emptyState, errorState, skeletonGrid } from '../components/common.js';
 import { listingCard, collectionCard, pimg } from '../components/cards.js';
 import { brandIcon } from '../components/brandIcons.js';
+import { typePlaceholder } from '../components/header.js';
 
 const backTitle = (title, sub = '', icon = '') => `
   <div class="mb-6 flex items-center gap-3">
@@ -438,16 +439,19 @@ export function searchPage({ query }) {
     ${backTitle(q ? `תוצאות חיפוש: "${e(q)}"` : 'חיפוש', q ? `${r.products.length} תוצאות` : '')}
     <form class="relative mb-6 max-w-xl md:hidden" role="search" data-page-search>
       <label for="pq" class="sr-only">חיפוש</label>
-      <input id="pq" type="search" class="input rounded-full pe-11" value="${e(q)}" placeholder="מה לחפש לך?" />
+      <input id="pq" type="search" class="input rounded-full pe-11" value="${e(q)}" placeholder="חפש מוצר…" />
       <button class="absolute inset-y-0 end-1 grid w-10 place-items-center" aria-label="חיפוש">${ic('search', 'size-5')}</button>
     </form>
     ${body}`;
   return {
     html,
-    after: () => document.querySelector('[data-page-search]')?.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      location.hash = `#/search?q=${encodeURIComponent(document.getElementById('pq').value.trim())}`;
-    }),
+    after: () => {
+      document.querySelector('[data-page-search]')?.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        location.hash = `#/search?q=${encodeURIComponent(document.getElementById('pq').value.trim())}`;
+      });
+      typePlaceholder(document.getElementById('pq')); // same typing placeholder as the header search (mobile search page)
+    },
   };
 }
 

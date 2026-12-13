@@ -228,25 +228,27 @@ export function renderHeader() {
 /* Search placeholder that types itself: "חפש קטגוריה…", "חפש ביטוי…", "חפש מוצר…", letter by letter, then
  * erases and moves on. It stops while the field has focus or text; with reduced motion it stays static. */
 const PHRASES = ['חפש קטגוריה…', 'חפש ביטוי…', 'חפש מוצר…'];
-let typeTimer;
-function typePlaceholder(input) {
-  clearTimeout(typeTimer);
+const typeTimers = new WeakMap(); // one timer per field: the header field and the mobile search page field run side by side
+export function typePlaceholder(input) {
   if (!input) return;
+  clearTimeout(typeTimers.get(input));
+  let typeTimer;
+  const later = (fn, ms) => { typeTimer = setTimeout(fn, ms); typeTimers.set(input, typeTimer); return typeTimer; };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { input.placeholder = PHRASES[2]; return; }
   let p = 0, i = 0, deleting = false;
   const tick = () => {
     if (!input.isConnected) return;
-    if (document.activeElement === input || input.value) { input.placeholder = PHRASES[p]; typeTimer = setTimeout(tick, 600); return; }
+    if (document.activeElement === input || input.value) { input.placeholder = PHRASES[p]; later(tick, 600); return; }
     const word = PHRASES[p];
     i += deleting ? -1 : 1;
     input.placeholder = word.slice(0, i) || '\u200f';
     let wait = deleting ? 40 : 85 + Math.random() * 70; // a human-ish, uneven typing rhythm
     if (!deleting && i >= word.length) { deleting = true; wait = 1600; }
     else if (deleting && i <= 0) { deleting = false; p = (p + 1) % PHRASES.length; wait = 350; }
-    typeTimer = setTimeout(tick, wait);
+    later(tick, wait);
   };
   input.placeholder = '\u200f';
-  typeTimer = setTimeout(tick, 600);
+  later(tick, 600);
 }
 
 // Mobile drawer: slides in from the right edge (right → left) and out back to the right (left → right).

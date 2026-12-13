@@ -677,3 +677,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Hero slide 2 (קניון המוצרים) now matches slides 1 and 3: a photo on the left, the light fade on the right, dark title and text, no eyebrow and no dark tone.
 - Photo: the V2 "electric" image (fridge, washer, vacuum, laptop, mixer, espresso machine on marble podiums with gold accents), extended to the right with its own background colour so the products stay on the left. Files: `catalog/hero-c2-{800,1600}.webp` (16:9, mobile) and `catalog/hero-c2-wide-{1600,2400}.webp` (3:1, desktop, so the whole group shows uncropped).
 - The previous tilted-cards banner (`hero-c2m-*`) is removed; `tools/hero-mall-banner.py` can still rebuild it.
+
+## v7.37 — Typing search placeholder on the mobile search page
+- The mobile search page field (`#pq`) now runs the same self-typing placeholder as the header search ("חפש קטגוריה…", "חפש ביטוי…", "חפש מוצר…"); it pauses while the field has focus or text and stays static with reduced motion. Each field keeps its own timer, so the two never cut each other off.
