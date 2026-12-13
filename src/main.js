@@ -165,7 +165,12 @@ function onAction(ev) {
     case 'buy-now': if (addSelected(el.dataset.id)) location.hash = '#/cart'; break;
     case 'cart-qty': set((s) => { const l = s.cart.find((x) => x.key === el.dataset.key); if (l) l.qty = Math.max(1, l.qty + +el.dataset.d); }, 'cart'); render({ keepScroll: true }); break;
     case 'cart-remove': set((s) => { s.cart = s.cart.filter((x) => x.key !== el.dataset.key); }, 'cart'); render({ keepScroll: true }); toast('הפריט הוסר מהעגלה', { icon: 'trash-2' }); break;
-    case 'checkout': checkout(+el.dataset.subtotal, +el.dataset.use); break;
+    case 'checkout': {
+      // Paying requires being logged in (Theme Options → התחברות והרשמה); after login the payment step opens.
+      const go = () => checkout(+el.dataset.subtotal, +el.dataset.use);
+      if (loggedIn()) go(); else { toast('כדי להמשיך לתשלום צריך להתחבר', { icon: 'lock-keyhole' }); openAuth({ onDone: () => setTimeout(go, 50) }); }
+      break;
+    }
     case 'place-order': placeOrder(+el.dataset.use, +el.dataset.subtotal); break;
     case 'read-notif': {
       ev.preventDefault();

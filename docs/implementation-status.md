@@ -544,3 +544,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.03 — Typing search placeholder; header heart only when logged in
 - The header favorites heart shows only when the visitor is logged in.
 - The header search placeholder types itself letter by letter with an uneven rhythm: "חפש קטגוריה…" → "חפש ביטוי…" → "חפש מוצר…". Each phrase pauses, erases and moves to the next. It holds still while the field is focused or has text, and with reduced motion it shows "חפש מוצר…" statically.
+
+## v7.04 — Login required before payment
+- Cart "לתשלום" (`data-action="checkout"`): while logged out it shows a toast and opens the login/registration modal. After a successful OTP, the payment step opens automatically. Viewing and editing the cart still works while logged out.
