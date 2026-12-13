@@ -17,7 +17,7 @@ export const orderCard = (o) => `
   <li class="card overflow-hidden">
     <div class="flex gap-4 p-4">
       <dl class="grid flex-1 grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-        <dt class="font-semibold">מספר הזמנה:</dt><dd dir="ltr" class="text-end sm:text-start">${o.id}</dd>
+        <dt class="font-semibold">מספר הזמנה:</dt><dd><bdi dir="ltr">${o.id}</bdi></dd>
         <dt class="font-semibold">תאריך הזמנה:</dt><dd>${o.date}</dd>
         <dt class="font-semibold">סטטוס:</dt><dd>${STATUS[o.status]}</dd>
       </dl>

@@ -683,3 +683,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.38 — Countdown in the mega menu
 - The mega menu category tiles show the same seconds countdown as home "קטגוריות BEYOND" on the auto-hovered tile (bottom corner), counting down its 3.5s step.
+
+## v7.39 — Order history: order number beside its label
+- In the order cards the order number now sits right after "מספר הזמנה:" (right-aligned like the date and status), instead of being pushed to the left edge. The number itself stays left-to-right inside a `<bdi dir="ltr">`.
