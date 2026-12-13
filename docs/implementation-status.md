@@ -664,3 +664,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.33 — 6 slides in home carousels on mobile
 - Home carousels are trimmed to 3 pages (`data-pages`). On mobile a page is one slide, so they showed only 3 items. Below 640px they now keep 6 slides (or all the items if there are fewer); the title count follows.
+
+## v7.34 — צ'וקה in the food carousel
+- Home "מתחם האוכל" carousel: the existing item "ארוחה משפחתית אסיאתית ברשת צ'וקה" (`food-270653`) replaces "Freshop- פרוזן יוגורט" in the same position. The Freshop item stays in the food category page.

@@ -106,6 +106,10 @@ export function homePage() {
   const foodItems = () => {
     const all = productsOf('food').filter((p) => !seen.has(p.id) && !seen.has(key(p)));
     const donuts = all.filter(isDonut);
+    // צ'וקה (Asian family meal) takes the place of the second Freshop item (frozen yogurt), so there are fewer Freshop cards in a row.
+    const chooka = all.find((p) => p.id === 'food-270653');
+    const fy = all.findIndex((p) => p.id === 'food-259125');
+    if (chooka && fy > -1) { all.splice(all.indexOf(chooka), 1); all.splice(all.findIndex((p) => p.id === 'food-259125'), 1, chooka); }
     return mark([...all.filter((p) => !isDonut(p)).slice(0, Math.max(0, MAX - donuts.length)), ...donuts].slice(-MAX));
   };
   // הצגות ומופעים: Itay Levi and Shlomo Artzi lead (Itay Levi · Shlomo Artzi · Itay Levi, so the two Itay Levi cards are not side by side).
