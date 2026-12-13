@@ -303,7 +303,28 @@ const BLOCKS = [
           <span class="block font-bold">מגה מניו <span class="text-sm font-normal text-ink-2">· ברירת מחדל</span></span>
           <span class="block text-sm text-ink-2">"קטגוריות" פותח פאנל ברוחב מלא עם הבלוקים של קטגוריות BEYOND, נכנסים מלמעלה אחד אחרי השני (מחליף את תת־התפריט, ניווט V3)</span>
         </span>
-      </label>`;
+      </label>
+      <p class="mb-2 mt-5 text-sm font-bold">תפריט · מובייל</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">קטגוריות בתפריט המובייל</legend>
+        ${[
+          { id: 'list', label: 'רשימת קטגוריות', note: 'ברירת מחדל · "קטגוריות" נפתח לרשימה עם תתי־קטגוריות' },
+          { id: 'tiles', label: 'V2 · בלוקים כמו קטגוריות BEYOND', note: '"קטגוריות" סגור בברירת מחדל, ולחיצה פותחת את אריחי האייקונים מדף הבית, שני בלוקים בשורה' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-drawercats" value="${o.id}" class="sr-only" data-theme="drawerCats" ${(get().config.drawerCats === 'tiles' ? 'tiles' : 'list') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;gap:3px;padding:4px 10px;${o.id === 'tiles' ? 'grid-template-columns:1fr 1fr' : 'grid-template-columns:1fr'}">
+              ${o.id === 'tiles'
+                ? '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'
+                : '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>`;
     },
   },
   {
@@ -415,27 +436,6 @@ const BLOCKS = [
               ${o.id === 'carousel'
                 ? '<span style="flex:0 0 16%;height:68%;border-radius:2px;background:#dde2ec"></span><span style="flex:0 0 60%;height:88%;border-radius:2px;background:#18285f"></span><span style="flex:0 0 16%;height:68%;border-radius:2px;background:#dde2ec"></span>'
                 : '<span style="flex:1;border-radius:2px;background:#18285f"></span><span style="flex:1;border-radius:2px;background:#b9c2d6"></span>'}
-            </span></span>
-            <span class="min-w-0 flex-1">
-              <span class="block font-bold">${o.label}</span>
-              <span class="block text-sm text-ink-2">${o.note}</span>
-            </span>
-            <span class="theme-option__check">${ic('check', 'size-4')}</span>
-          </label>`).join('')}
-      </fieldset>
-      <p class="mb-2 mt-5 text-sm font-bold">תפריט · מובייל</p>
-      <fieldset class="space-y-2">
-        <legend class="sr-only">קטגוריות בתפריט המובייל</legend>
-        ${[
-          { id: 'list', label: 'רשימת קטגוריות', note: 'ברירת מחדל · "קטגוריות" נפתח לרשימה עם תתי־קטגוריות' },
-          { id: 'tiles', label: 'V2 · בלוקים כמו קטגוריות BEYOND', note: 'אריחי האייקונים מדף הבית, שני בלוקים בשורה, בראש התפריט' },
-        ].map((o) => `
-          <label class="theme-option">
-            <input type="radio" name="theme-drawercats" value="${o.id}" class="sr-only" data-theme="drawerCats" ${(get().config.drawerCats === 'tiles' ? 'tiles' : 'list') === o.id ? 'checked' : ''}>
-            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;gap:3px;padding:4px 10px;${o.id === 'tiles' ? 'grid-template-columns:1fr 1fr' : 'grid-template-columns:1fr'}">
-              ${o.id === 'tiles'
-                ? '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'
-                : '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'}
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>

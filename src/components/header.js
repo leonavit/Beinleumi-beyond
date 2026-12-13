@@ -161,12 +161,13 @@ const drawerCats = () => `
     </ul>
   </div>`;
 
-/* Theme Options → תפריט מובייל V2: the "קטגוריות BEYOND" tiles, two per row, at the top of the drawer. */
+/* Theme Options → הגדרות ניווט → תפריט · מובייל V2: "קטגוריות" (closed by default) opens the
+   "קטגוריות BEYOND" tiles, two per row. */
 const drawerTilesOn = () => get().config.drawerCats === 'tiles';
 const drawerCatTiles = () => `
-  <div class="drawer-tiles mb-2 border-b border-line pb-3">
-    <p class="px-1 pb-2 pt-1 text-sm font-bold text-ink-2">קטגוריות BEYOND</p>
-    <div class="grid grid-cols-2 gap-2">
+  <div class="drawer-tiles mb-1 border-b border-line pb-2">
+    <button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] hover:bg-sunken" aria-expanded="false" aria-controls="drawer-cat-tiles" data-drawer-cats>${ic('layout-grid', 'size-5')}<span class="flex-1 text-start">קטגוריות</span>${ic('chevron-down', 'size-4 transition-transform')}</button>
+    <div id="drawer-cat-tiles" class="hidden grid-cols-2 gap-2 pb-1 pt-2 [&:not(.hidden)]:grid">
       ${categories.map((c) => iconTile({ href: `#/category/${c.slug}`, icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie' }).replace('<a ', '<a data-drawer-link ')).join('')}
     </div>
   </div>`;
@@ -259,7 +260,6 @@ function openDrawer(open) {
   if (open) {
     d.classList.remove('hidden');
     requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
-    if (drawerTilesOn() && !d.dataset.lottieReady) { d.dataset.lottieReady = '1'; initLottieIcons(d); }
     qs('[data-drawer-close].icon-btn', d).focus();
   } else {
     d.classList.remove('is-open');
@@ -313,6 +313,8 @@ function bindHeader() {
       tg.setAttribute('aria-expanded', String(open));
       qs(`#${tg.getAttribute('aria-controls')}`).classList.toggle('hidden', !open);
       [...tg.querySelectorAll('svg, i')].pop()?.classList.toggle('rotate-180', open);
+      const tiles = tg.getAttribute('aria-controls') === 'drawer-cat-tiles' && qs('#drawer-cat-tiles');
+      if (open && tiles && !tiles.dataset.lottieReady) { tiles.dataset.lottieReady = '1'; initLottieIcons(tiles); }
       return;
     }
     if (ev.target.closest('[data-drawer-close]') || ev.target.closest('[data-drawer-link]')) openDrawer(false);
