@@ -518,3 +518,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v6.98 — Saved theme versions
 - Theme Options footer: a name field and a "שמירת גרסה" button save a snapshot of every theme option (the `THEME_DEFAULTS` keys) under that name. The list "גרסאות שמורות" shows each version with its save time, a "טעינה" button (applies the whole snapshot in one step) and delete. The version that matches the current settings is marked "פעילה". Saving under an existing name updates it. Options added after a version was saved load with their defaults. Versions are kept in this browser only (localStorage `beyond-theme-versions`) and survive a reset. "איפוס להגדרות ברירת המחדל" is unchanged.
+
+## v6.99 — GitHub Pages link in Theme Options
+- Under the Theme Options subtitle: a "לאתר ב־GitHub Pages" link (https://leonavit.github.io/Beinleumi-beyond/), opening in a new tab.

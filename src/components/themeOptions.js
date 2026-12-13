@@ -565,6 +565,7 @@ export function initThemeOptions() {
           <div>
             <p id="theme-title" class="flex items-center gap-2 text-lg font-black">${ic('settings', 'size-5')}הגדרות תבנית</p>
             <p class="mt-0.5 text-sm text-ink-2">Theme Options · שינויים נשמרים בדפדפן הזה</p>
+            <a href="https://leonavit.github.io/Beinleumi-beyond/" target="_blank" rel="noopener noreferrer" class="focus-ring mt-1 inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-primary underline-offset-2 hover:underline">${ic('external-link', 'size-3.5')}לאתר ב־GitHub Pages<span class="sr-only"> (נפתח בטאב חדש)</span></a>
           </div>
           <button type="button" class="icon-btn" data-theme-close aria-label="סגירה">${ic('x')}</button>
         </header>
