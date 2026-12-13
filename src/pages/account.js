@@ -3,7 +3,9 @@
 import { user, orders, transactions, budgets, totalBalance, notifications } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { e, ic, money } from '../lib/utils.js';
-import { emptyState, errorState, field, simNote } from '../components/common.js';
+import { emptyState, errorState, field, simNote, productGrid } from '../components/common.js';
+import { products } from '../lib/data.js';
+import { favIds, favsOn } from '../lib/account.js';
 import { backTitle } from './catalog.js';
 
 const ui = () => get().config.uiState;
@@ -151,3 +153,30 @@ export async function bindForm(sel, onOk) {
     if (ok) onOk?.(form);
   });
 }
+
+/** המועדפים שלי — items saved with the heart (Theme Options → חשבון משתמש → הוספה למועדפים). */
+export function favoritesPage() {
+  const ids = favIds();
+  const items = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+  const body = !favsOn()
+    ? emptyState({ icon: 'heart', title: 'המועדפים כבויים', text: 'אפשר להפעיל אותם בהגדרות התבנית, תחת "חשבון משתמש".' })
+    : items.length
+      ? productGrid(items, 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4')
+      : emptyState({ icon: 'heart', title: 'עוד לא שמרת מועדפים', text: 'לוחצים על הלב בכרטיס של הטבה כדי לשמור אותה כאן.', action: '<a href="#/" class="btn btn-primary">לגלות הטבות</a>' });
+  return `
+    ${backTitle('המועדפים שלי', items.length === 1 ? 'הטבה אחת שמורה' : items.length ? `${items.length} הטבות שמורות` : '', 'heart')}
+    ${body}`;
+}
+
+/** Personal pages while logged out (Theme Options → התחברות והרשמה). */
+export const loginGate = (title) => `
+  ${backTitle(title)}
+  <div class="flex flex-col items-center rounded-lg border border-line bg-surface px-6 py-14 text-center">
+    <span class="grid size-14 place-items-center rounded-full bg-sunken text-primary">${ic('lock-keyhole', 'size-7')}</span>
+    <p class="h3 mt-4">צריך להתחבר כדי לראות את העמוד הזה</p>
+    <p class="mt-1 max-w-sm text-ink-2">התחברות עם קוד חד־פעמי לנייד. בהדגמה הקוד הוא 123456.</p>
+    <div class="mt-5 flex flex-wrap justify-center gap-2">
+      <button type="button" class="btn btn-primary" data-action="login">התחברות</button>
+      <button type="button" class="btn btn-secondary" data-action="login" data-tab="register">הרשמה</button>
+    </div>
+  </div>`;

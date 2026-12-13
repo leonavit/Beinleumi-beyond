@@ -1,5 +1,5 @@
 // Homepage — sections built from the real catalogue.
-import { categories, campaigns, category, productsOf, collectionsOf, inCategory, matching } from '../lib/data.js';
+import { categories, campaigns, category, productsOf, collectionsOf, collectionItems, inCategory, matching } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { e, ic } from '../lib/utils.js';
 import { productSection, sectionHeading } from '../components/common.js';
@@ -47,33 +47,36 @@ export function homePage() {
   // Each product appears in one home carousel only: the first one in page order. Products listed twice in the
   // catalog under different ids but with the same title count as one.
   // A carousel never drops below 5 items: if de-duplication would leave fewer, repeats fill it back up.
+  // Every carousel shows exactly 3 pages (ui.js trims to 3 × items-per-view), so at most 15 items (5 per view)
+  // are ever visible: only those count as "used", and the rest stay free for later carousels.
   const seen = new Set();
-  const MIN = 5;
+  const MIN = 5, MAX = 15;
+  const key = (p) => p.title.trim();
   const fresh = (list) => {
-    const out = list.filter((p) => {
-      const k = p.title.trim();
-      if (seen.has(p.id) || seen.has(k)) return false;
-      seen.add(p.id); seen.add(k);
-      return true;
-    });
+    const out = [];
+    for (const p of list) { if (out.length >= MAX) break; if (!seen.has(p.id) && !seen.has(key(p)) && !out.includes(p)) out.push(p); }
     for (const p of list) { if (out.length >= MIN) break; if (!out.includes(p)) out.push(p); }
-    return out;
+    return mark(out);
   };
+  const mark = (list) => { list.forEach((p) => { seen.add(p.id); seen.add(key(p)); }); return list; };
   const isDonut = (p) => p.title.includes('סופגני');
   // מתחם האוכל: doughnuts go last (kept in, the rest is trimmed to fit 16).
   const foodItems = () => {
-    const list = fresh(productsOf('food'));
-    const donuts = list.filter(isDonut);
-    return [...list.filter((p) => !isDonut(p)).slice(0, Math.max(0, 16 - donuts.length)), ...donuts];
+    const all = productsOf('food').filter((p) => !seen.has(p.id) && !seen.has(key(p)));
+    const donuts = all.filter(isDonut);
+    return mark([...all.filter((p) => !isDonut(p)).slice(0, Math.max(0, MAX - donuts.length)), ...donuts].slice(-MAX));
   };
   // הצגות ומופעים: Itay Levi and Shlomo Artzi lead (Itay Levi · Shlomo Artzi · Itay Levi, so the two Itay Levi cards are not side by side).
   const showsItems = () => {
-    const list = fresh(productsOf('shows'));
+    const list = productsOf('shows').filter((p) => !seen.has(p.id) && !seen.has(key(p)));
     const itay = list.filter((p) => p.title.includes('איתי לוי'));
     const artzi = list.filter((p) => p.title.includes('שלמה ארצי'));
     const lead = [itay[0], ...artzi, ...itay.slice(1)].filter(Boolean);
-    return [...lead, ...list.filter((p) => !lead.includes(p))];
+    return mark([...lead, ...list.filter((p) => !lead.includes(p))].slice(0, MAX));
   };
+  // ספורט בילוי ופנאי: its own 5 products are topped up with the items its sub-category tiles link to
+  // (kids' shows, culinary tours, lectures, cooking courses, card discounts), so it also fills 3 pages.
+  const leisureItems = () => fresh([...productsOf('leisure'), ...collectionsOf('leisure').flatMap((c) => collectionItems(c))]);
 
   const fullSlider = get().config.slider === 'full'; // Theme Options → הגדרות סליידר → V2
   const main = [
@@ -85,17 +88,17 @@ export function homePage() {
           ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })).join('')}
         </div>
       </section>`,
-    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: fresh(hanukkah) })}</div>`,
-    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: fresh(productsOf('picks')) }),
-    m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: foodItems() }),
+    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: fresh(hanukkah) , pages: 3 })}</div>`,
+    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: fresh(productsOf('picks')) , pages: 3 }),
+    m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: foodItems() , pages: 3 }),
     m.mall && `
       <section class="section-gap" aria-labelledby="sec-mall" data-module="mall">
         ${sectionHeading({ title: 'קניון המוצרים', href: link('mall'), hrefLabel: 'לכל הקניון', id: 'sec-mall' })}
         ${mallGroups()}
       </section>`,
-    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: showsItems() }),
-    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: fresh(productsOf('leisure')) }),
-    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: fresh(productsOf('finance')) }),
+    m.shows && productSection({ key: 'shows', title: 'הצגות ומופעים', href: link('shows'), items: showsItems() , pages: 3 }),
+    m.leisure && productSection({ key: 'leisure', title: 'ספורט בילוי ופנאי', href: link('leisure'), items: leisureItems(), pages: 3 }),
+    m.finance && productSection({ key: 'finance', title: 'רכב ביטוח ופיננסיים', href: link('finance'), items: fresh(productsOf('finance')) , pages: 3 }),
   ].filter(Boolean).join('');
 
   const html = `<div class="flex gap-8"><div class="min-w-0 flex-1">${main}</div>${showLeft ? leftSlot(hanukkah) : ''}</div>`;

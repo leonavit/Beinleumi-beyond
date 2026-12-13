@@ -78,6 +78,23 @@ export function initCarousels(root = document) {
   emblas = [];
   qsa('[data-embla]', root).forEach((el) => {
     const viewport = qs('.embla', el);
+    // data-pages="3": keep exactly that many pages of slides — 3 × items-per-view at the current width
+    // (one item per page in the mobile peek layout), rebuilt when the breakpoint changes.
+    const pages = +el.dataset.pages || 0;
+    const box = qs('.embla__container', viewport);
+    const all = pages ? [...box.children].map((n) => n.outerHTML) : null;
+    const fit = () => {
+      if (!pages) return false;
+      box.innerHTML = all.join('');
+      const first = box.firstElementChild;
+      const per = Math.max(1, Math.round(viewport.clientWidth / (first?.getBoundingClientRect().width || 1)));
+      const keep = Math.min(all.length, pages * per);
+      if (keep === box.childElementCount) return true;
+      box.innerHTML = all.slice(0, keep).join('');
+      const cnt = qs('[data-embla-count]', el); if (cnt) cnt.textContent = keep;
+      return true;
+    };
+    fit();
     const api = EmblaCarousel(viewport, {
       direction: 'rtl', align: 'start', loop: el.dataset.loop !== 'false' /* every carousel is infinite; opt out with data-loop="false" */, containScroll: 'trimSnaps', slidesToScroll: 'auto',
       // Theme Options → V2 mobile peek: one centred slide, neighbours peeking on both sides.
@@ -121,6 +138,20 @@ export function initCarousels(root = document) {
     };
     api.on('select', sync).on('reInit', sync).on('init', sync);
     sync();
+    if (pages) {
+      let w = viewport.clientWidth, t;
+      const ro = new ResizeObserver(() => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          if (Math.abs(viewport.clientWidth - w) < 2) return;
+          w = viewport.clientWidth;
+          fit(); api.reInit(); refreshIcons(viewport);
+          document.dispatchEvent(new CustomEvent('carousel:rebuilt', { detail: viewport }));
+        }, 150);
+      });
+      ro.observe(viewport);
+      api.on('destroy', () => ro.disconnect());
+    }
     emblas.push(api);
   });
 }

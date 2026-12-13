@@ -8,6 +8,7 @@ import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons } from '../lib/ui.js';
 import { iconTile, TILE_VIDEOS, initTileVideos } from './cards.js';
 import { initLottieIcons } from '../lib/lottieIcons.js';
+import { favsOn, authOn, loggedIn, firstName, favIds } from '../lib/account.js';
 
 // Official Beyond logo ("מקבוצת הבינלאומי", updated version supplied by the client 01.12.2026).
 import logoUrl from '../assets/beyond-logo.png';
@@ -30,7 +31,9 @@ export const MENU = [
 
 /* Navigation V2 (Theme Options → הגדרות ניווט): personal links move to the user menu in the header;
    the side menus keep only the general links. */
-const PERSONAL = ['#/wallet', '#/orders', '#/messages', '#/profile'];
+const PERSONAL = ['#/wallet', '#/orders', '#/favorites', '#/messages', '#/profile'];
+/* Theme Options → חשבון משתמש → מועדפים adds "המועדפים שלי" after the order history. */
+const menu = () => (favsOn() ? MENU.flatMap((m) => (m[0] === '#/orders' ? [m, ['#/favorites', 'heart', 'המועדפים שלי']] : [m])) : MENU);
 const navV2 = () => ['v2', 'v3'].includes(get().config.nav); // V3 keeps V2's personal/general split
 const navV3 = () => get().config.nav === 'v3';
 
@@ -80,8 +83,10 @@ const primaryNav = () => `
     </div>
     <a href="#/contact" data-nav="/contact" class="primary-nav__link">צור קשר</a>
   </nav>`;
-const sideMenu = () => (navV2() ? MENU.filter(([h]) => !PERSONAL.includes(h)) : MENU);
-const logoutBtn = (cls) => `<button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken ${cls}" data-action="sim" data-what="התנתקות">${ic('log-out', 'size-5')}להתנתק</button>`;
+const sideMenu = () => (navV2() ? menu().filter(([h]) => !PERSONAL.includes(h)) : menu());
+const logoutBtn = (cls) => `<button type="button" class="focus-ring flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken ${cls}" ${authOn() ? 'data-action="logout"' : 'data-action="sim" data-what="התנתקות"'}>${ic('log-out', 'size-5')}להתנתק</button>`;
+/* Logged out (Theme Options → התחברות והרשמה): a "התחברות" button replaces the account menu. */
+const loginBtn = () => `<button type="button" class="btn btn-secondary btn-sm me-1 gap-1.5 px-3" data-action="login">${ic('circle-user-round', 'size-[18px]')}<span class="hidden sm:inline">התחברות</span><span class="sr-only sm:hidden">התחברות</span></button>`;
 
 const menuList = (linkAttr = '') => `
   <ul class="space-y-0.5">
@@ -91,14 +96,14 @@ const menuList = (linkAttr = '') => `
 
 /* Header user menu (navigation V2) — a small account dropdown, as on e-commerce sites. */
 const userMenu = () => {
-  const items = MENU.filter(([h]) => PERSONAL.includes(h));
+  const items = menu().filter(([h]) => PERSONAL.includes(h));
   return `
   <div class="relative" data-user-menu>
     <button type="button" class="icon-btn" aria-label="החשבון שלי" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-user-toggle>${ic('circle-user-round')}</button>
     <div id="user-menu" class="user-menu hidden" role="menu" aria-label="החשבון שלי">
       <div class="flex items-center gap-3 border-b border-line px-4 py-3">
-        <span class="grid size-10 place-items-center rounded-full bg-sunken font-bold text-primary">${e(user.firstName.slice(0, 1))}</span>
-        <span class="min-w-0"><span class="block font-bold">שלום, ${e(user.firstName)}</span><span class="block text-xs text-ink-3">החשבון שלי</span></span>
+        <span class="grid size-10 place-items-center rounded-full bg-sunken font-bold text-primary">${e(firstName().slice(0, 1))}</span>
+        <span class="min-w-0"><span class="block font-bold">שלום, ${e(firstName())}</span><span class="block text-xs text-ink-3">החשבון שלי</span></span>
       </div>
       <ul class="space-y-1 p-2">
         ${items.map(([href, i, l]) => `<li><a role="menuitem" href="${href}" data-nav="${href.slice(1)}" data-user-link class="focus-ring flex items-center gap-3 rounded-md px-3 py-2 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-semibold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${href === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}</a></li>`).join('')}
@@ -127,7 +132,7 @@ const helpCard = () => `
 export const personalSidebar = () => `
   <aside class="hidden w-[220px] shrink-0 lg:block" aria-label="תפריט אישי" data-slot="right">
     <div class="sticky top-[calc(var(--header-h)+1.5rem)] space-y-5">
-      <p class="px-3 text-xl font-semibold">שלום, ${e(user.firstName)}</p>
+      ${loggedIn() ? `<p class="px-3 text-xl font-semibold">שלום, ${e(firstName())}</p>` : '<button type="button" class="btn btn-primary w-full" data-action="login">התחברות</button>'}
       <nav aria-label="תפריט אישי">${menuList()}</nav>
       ${helpCard()}
     </div>
@@ -161,7 +166,7 @@ function drawer() {
     <div class="drawer-backdrop absolute inset-0 bg-black/45" data-drawer-close></div>
     <aside class="drawer-panel absolute inset-y-0 start-0 flex w-[min(86vw,320px)] flex-col bg-surface shadow-pop" role="dialog" aria-modal="true" aria-label="תפריט">
       <div class="flex items-center justify-between border-b border-line px-4 py-3">
-        <p class="text-lg font-bold">שלום, ${e(user.firstName)}</p>
+        ${loggedIn() ? `<p class="text-lg font-bold">שלום, ${e(firstName())}</p>` : '<button type="button" class="btn btn-primary btn-sm" data-action="login" data-drawer-close>התחברות</button>'}
         <button class="icon-btn" data-drawer-close aria-label="סגירת התפריט">${ic('x')}</button>
       </div>
       <nav class="flex-1 overflow-y-auto p-3" aria-label="תפריט ראשי">
@@ -189,12 +194,13 @@ export function renderHeader() {
       </nav>`}
       <form class="relative ms-auto hidden w-full max-w-xs md:block" role="search" data-search-form>
         <label for="q" class="sr-only">חיפוש</label>
-        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="היי ${e(user.firstName)}, מה לחפש לך?" data-search-input />
+        <input id="q" type="search" autocomplete="off" class="input h-10 !min-h-10 rounded-full border-line-strong bg-surface-2 pe-10 text-sm" placeholder="${loggedIn() ? `היי ${e(firstName())}, ` : ''}מה לחפש לך?" data-search-input />
         <button class="absolute inset-y-0 end-1 grid w-9 place-items-center text-ink-2" aria-label="חיפוש">${ic('search', 'size-[18px]')}</button>
       </form>
       <div class="ms-auto flex items-center md:ms-0">
         <a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>
-        ${navV2() ? userMenu() : ''}
+        ${navV2() ? (loggedIn() ? userMenu() : loginBtn()) : ''}
+        ${favsOn() ? `<a href="#/favorites" class="icon-btn" aria-label="המועדפים שלי">${ic('heart')}<span id="badge-fav" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${favIds().length ? '' : 'hidden'}">${favIds().length}</span></a>` : ''}
         <a href="#/messages" class="icon-btn" aria-label="ההודעות שלי">${ic('bell')}<span id="badge-notif" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${unread ? '' : 'hidden'}">${unread}</span></a>
         <a href="#/cart" class="icon-btn" aria-label="עגלת קניות">${ic('shopping-cart')}<span id="badge-cart" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${cartCount() ? '' : 'hidden'}">${cartCount()}</span></a>
       </div>

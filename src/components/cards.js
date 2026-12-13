@@ -1,4 +1,5 @@
 // Cards — minimal, following the reference templates. Images come from the real catalogue.
+import { favButton } from '../lib/account.js';
 import { e, ic, money } from '../lib/utils.js';
 import { fromPrice, perfDate } from '../lib/data.js';
 import { get } from '../lib/state.js';
@@ -104,7 +105,7 @@ export const itemCard = (p, variant = 'full') => {
   if (variant === 'compact') {
     return `
   <article class="card card-hover group relative flex h-full flex-col overflow-hidden">
-    ${pimg(p)}
+    ${pimg(p)}${favButton(p)}
     <div class="flex flex-1 flex-col p-4">
       ${title}
       ${hasMarket(p) ? `<p class="mt-1 text-sm text-ink-3"><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</p>` : ''}
@@ -117,7 +118,7 @@ export const itemCard = (p, variant = 'full') => {
   }
   return `
   <article class="@container card card-hover group relative flex h-full flex-col overflow-hidden">
-    ${pimg(p)}
+    ${pimg(p)}${favButton(p)}
     <div class="flex flex-1 flex-col p-4">
       ${title}
       <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3">${hasMarket(p) ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</span>` : e(p.short || '')}</p>

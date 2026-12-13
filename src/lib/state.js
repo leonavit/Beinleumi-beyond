@@ -10,7 +10,8 @@ export const DEFAULT_MODULES = {
 
 const defaults = () => ({
   cart: [],
-  favorites: ['h-dead-sea', 'e-rock'],
+  favorites: [],
+  auth: { loggedIn: false, firstName: '' }, // Theme Options → חשבון משתמש → login simulation
   read: notifications.filter((n) => n.read).map((n) => n.id),
   newOrders: [],
   newTx: [],
@@ -18,6 +19,8 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
+    favs: 'off',            // off | on — favorites (heart on cards + personal area) (Theme Options → חשבון משתמש)
+    auth: 'off',            // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'off',   // off | on — item count in brackets after carousel titles (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)

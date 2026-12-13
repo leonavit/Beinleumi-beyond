@@ -7,7 +7,7 @@ import { productCard } from './cards.js';
 export const sectionHeading = ({ title, desc = '', href = '', hrefLabel = 'לכל ההטבות', controls = false, id = '', cls = '', count = null }) => `
   <div class="section-heading mb-5 flex items-center justify-between gap-3 ${cls}">
     <div class="section-heading__title min-w-0">
-      <h2 class="h2" ${id ? `id="${id}"` : ''}>${e(title)}${count != null ? ` <span class="section-heading__count">(${count})</span>` : ''}</h2>
+      <h2 class="h2" ${id ? `id="${id}"` : ''}>${e(title)}${count != null ? ` <span class="section-heading__count">(<span data-embla-count>${count}</span>)</span>` : ''}</h2>
       ${desc ? `<p class="mt-1 text-ink-2">${e(desc)}</p>` : ''}
     </div>
     <div class="section-heading__actions flex shrink-0 items-center gap-2">
@@ -32,7 +32,7 @@ export const productCarousel = (items) => `
   </div>`;
 
 /** Product section: honours the reviewer's grid/carousel setting and UI-state preview. */
-export function productSection({ key, title, desc, href, items, layout }) {
+export function productSection({ key, title, desc, href, items, layout, pages = 0 }) {
   const mode = layout || get().config.sectionLayout;
   const id = `sec-${key}`;
   const state = get().config.uiState;
@@ -43,7 +43,7 @@ export function productSection({ key, title, desc, href, items, layout }) {
   else body = mode === 'carousel' ? productCarousel(items) : productGrid(items.slice(0, 10));
   const carousel = mode === 'carousel' && state === 'normal' && items.length;
   return `
-  <section class="section-gap" aria-labelledby="${id}" ${carousel ? 'data-embla' : ''} ${carousel && get().config.mobCarousel !== 'default' ? 'data-peek' : ''} data-module="${key}">
+  <section class="section-gap" aria-labelledby="${id}" ${carousel ? 'data-embla' : ''} ${carousel && get().config.mobCarousel !== 'default' ? 'data-peek' : ''} ${carousel && pages ? `data-pages="${pages}"` : ''} data-module="${key}">
     ${sectionHeading({ title, desc, href, controls: carousel, id, cls: 'section-heading--carousel', count: carousel && get().config.carouselCount === 'on' ? items.length : null })}
     ${body}
     ${carousel ? '<div class="embla-dots" data-embla-dots data-embla-progress-ok aria-label="מיקום בקרוסלה"></div>' : ''}

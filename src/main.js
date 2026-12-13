@@ -17,7 +17,8 @@ import { initReview } from './components/reviewToolbar.js';
 import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode, pageBgMode, footerLogoMode } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
-import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage } from './pages/account.js';
+import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage, favoritesPage, loginGate } from './pages/account.js';
+import { toggleFav, openAuth, logout, loggedIn } from './lib/account.js';
 import { contactPage, cartPage, successPage, cartLines, unitPrice } from './pages/service.js';
 
 /* ---------------- Router (hash-based, GitHub Pages friendly) ---------------- */
@@ -29,6 +30,7 @@ const ROUTES = [
   [/^\/search$/, searchPage, 'חיפוש'],
   [/^\/wallet$/, walletPage, 'ארנק דיגיטלי'],
   [/^\/orders$/, ordersPage, 'היסטוריית הזמנות'],
+  [/^\/favorites$/, favoritesPage, 'המועדפים שלי'],
   [/^\/messages$/, messagesPage, 'ההודעות שלי'],
   [/^\/profile$/, profilePage, 'פרטים אישיים'],
   [/^\/inquiries$/, inquiriesPage, 'הפניות שלי'],
@@ -63,7 +65,9 @@ function render({ keepScroll = false } = {}) {
     const m = path.match(re);
     if (m) {
       const params = Object.fromEntries(keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
-      const r = fn({ params, query });
+      // Theme Options → התחברות והרשמה: personal pages ask the visitor to log in first.
+      const personal = /^\/(wallet|orders|favorites|messages|profile|inquiries)$/.test(path);
+      const r = personal && !loggedIn() ? loginGate(t) : fn({ params, query });
       out = typeof r === 'string' ? { html: r } : r;
       title = t;
       break;
@@ -172,6 +176,9 @@ function onAction(ev) {
     }
     case 'mark-all-read': set((s) => { s.read = [...new Set([...s.read, 'n1', 'n2', 'n3', 'n4', 'n5'])]; }, 'notif'); render({ keepScroll: true }); break;
     case 'sim': ev.preventDefault(); simulated(el.dataset.what); break;
+    case 'fav': ev.preventDefault(); ev.stopPropagation(); toggleFav(el.dataset.id); if (parseHash().path === '/favorites') render({ keepScroll: true }); break;
+    case 'login': ev.preventDefault(); openAuth({ tab: el.dataset.tab || 'login' }); break;
+    case 'logout': ev.preventDefault(); logout(); break;
     case 'show-voucher': {
       const o = orders().find((x) => x.id === el.dataset.id);
       openModal({ title: `שובר — הזמנה ${o.id}`, size: 'sm', body: `<div class="text-center"><p class="font-semibold">${e(o.items[0].title)}</p><div class="mx-auto mt-4 grid aspect-square w-44 place-items-center rounded-md border-2 border-dashed border-line-strong bg-sunken text-ink-3">${ic('qr-code', 'size-16')}</div><p class="mt-4 font-mono text-lg tracking-widest" dir="ltr">${e(o.voucher.code)}</p></div>`, footer: '<button class="btn btn-primary" data-modal-close>סגירה</button>' });
@@ -208,12 +215,13 @@ function boot() {
   initSkeletons();
   watchHeader();
   document.addEventListener('click', onAction);
+  document.addEventListener('carousel:rebuilt', (ev) => attachSkeletons(ev.detail));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // the router owns scroll position
   window.addEventListener('hashchange', () => render());
-  const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.catIcons}`; // header re-renders when any changes
+  const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.catIcons}|${get().config.favs}|${get().config.auth}|${loggedIn()}`; // header re-renders when any changes
   let nav = navKey();
   subscribe((type) => {
-    if (type === 'config' || type === 'reset') { applyContainer(); render({ keepScroll: true }); }
+    if (type === 'config' || type === 'reset' || type === 'auth') { applyContainer(); render({ keepScroll: true }); }
     if (type === 'reset' || navKey() !== nav) { nav = navKey(); renderHeader(); watchHeader(); }
     syncHeader(parseHash().path);
   });
