@@ -318,7 +318,7 @@ export function productPage({ params }) {
       ${p.coll ? (() => { const col = byId(p.coll); const g = c.groups?.find((x) => x.id === col?.group); return `${g ? `<li class="flex items-center gap-1">${ic('chevron-left', 'size-3.5')}<a href="#/category/${c.slug}?group=${g.id}" class="focus-ring rounded-sm hover:text-ink hover:underline">${e(g.name)}</a></li>` : ''}<li class="flex items-center gap-1">${ic('chevron-left', 'size-3.5')}<a href="#/collection/${p.coll}" class="focus-ring rounded-sm hover:text-ink hover:underline">${e(col?.title || '')}</a></li>`; })()
       : p.subs[0] ? `<li class="flex items-center gap-1">${ic('chevron-left', 'size-3.5')}<a href="#/category/${c.slug}?sub=${encodeURIComponent(p.subs[0])}" class="focus-ring rounded-sm hover:text-ink hover:underline">${e(p.subs[0])}</a></li>` : ''}
     </ol></nav>
-    <div class="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:grid-rows-[auto_1fr]">
       <div class="min-w-0 xl:col-start-1 xl:row-start-1">
         <div class="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:items-start">
           <figure><div class="overflow-hidden rounded-xl ring-1 ring-line">${pimg(p, 'aspect-square', '(min-width: 768px) 320px, 100vw')}</div>${p.imgStock ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">תמונה להמחשה${p.imgCredit ? ` · ${e(p.imgCredit)}` : ''}</figcaption>` : ''}${p.imgWeb ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">מקור התמונה: ${e(new URL(p.imgSource).hostname.replace(/^www\./, ''))}</figcaption>` : ''}</figure>
