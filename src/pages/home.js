@@ -10,7 +10,7 @@ import { heroCarousel, leftSlot } from '../components/layout.js';
  * Mall groups as a bento of full-bleed image blocks (breaks the white-card rhythm of the page):
  * one large tile + four small ones, a navy wash over the image and light text on top.
  */
-export const mallCarouselOn = () => get().config.mallMobile === 'carousel';
+export const mallCarouselOn = () => get().config.mallMobile !== 'grid'; // peek carousel is the default
 
 function mallGroups() {
   const c = category('mall');

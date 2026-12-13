@@ -655,3 +655,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.30 — Mall hero slide uses the V2 images
 - Hero slide 2 (קניון המוצרים) is rebuilt from the current V2 mall images (`public/mall/*.webp`, light pastel with gold) instead of the V3 ones. Same composition: five tilted white-framed cards on the dark brand gradient (coral → plum → navy) with gold rays, bokeh and sparkles; the right side stays clean navy for the text.
 - Files: `catalog/hero-c2m-{800,1600}.webp` (16:9, mobile) and `catalog/hero-c2m-wide-{1600,2400}.webp` (3:1, desktop). The generator is now in the repo: `python3 tools/hero-mall-banner.py public/mall public/catalog`.
+
+## v7.31 — Mall peek carousel is the mobile default
+- Theme Options → קניון המוצרים · מובייל: "V2 · קרוסלה עם הצצה" is now the default (one block in the centre, the neighbours peeking in). `themeVer` 20 moves saved states to it; "בלוק בכל שורה" is still selectable.
