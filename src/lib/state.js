@@ -19,8 +19,8 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
-    favs: 'off',            // off | on — favorites (heart on cards + personal area) (Theme Options → חשבון משתמש)
-    auth: 'off',            // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
+    favs: 'on',             // off | on — favorites (heart on cards + personal area) (Theme Options → חשבון משתמש)
+    auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'off',   // off | on — item count in brackets after carousel titles (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
@@ -42,7 +42,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 14,
+    themeVer: 15,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -73,6 +73,7 @@ function load() {
     if (s.config && s.config.themeVer < 12) Object.assign(s.config, { pageBg: 'all', footerLogo: 'on', themeVer: 12 }); // v6.83: page gradient + footer wordmark are the default
     if (s.config && s.config.themeVer < 13) Object.assign(s.config, { btnGrad: 'outline', themeVer: 13 }); // v6.85: gradient-outline buy buttons are the default
     if (s.config && s.config.themeVer < 14) Object.assign(s.config, { megaMenu: 'on', themeVer: 14 }); // v6.93: mega menu is the default
+    if (s.config && s.config.themeVer < 15) Object.assign(s.config, { favs: 'on', auth: 'on', themeVer: 15 }); // v7.02: favorites + login flow are the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

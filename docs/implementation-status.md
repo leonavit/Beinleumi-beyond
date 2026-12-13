@@ -534,3 +534,9 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - **Theme Options → new block "חשבון משתמש"** (both off by default):
   - **הוספה למועדפים** (`favs`): a heart on every item card (`favButton`, pop animation; also marks it pressed), a heart shortcut with a count in the header, "המועדפים שלי" in the user menu / drawer, and a `#/favorites` page (grid + empty state). Stored in `state.favorites`.
   - **התחברות והרשמה עם קוד OTP** (`auth`): the site starts logged out. A "התחברות" button replaces the account menu. The modal (`src/lib/account.js`) has the tabs לקוח קיים (mobile number) / להרשמה (first/last name, e-mail, ID, mobile, required terms + optional marketing consent, with field validation). Then an OTP step: 6 boxes with auto-advance, backspace and paste, a 30s resend timer, "עריכת הפרטים", and a shake on a wrong code. The demo code is always **123456** and no SMS is sent. After login the header shows the usual account bubble "שלום, <name>" (registration uses the entered first name, an existing customer is דנה). Logout is real. Personal pages show a login gate while logged out. Clicking a heart while logged out opens the login and saves the item afterwards.
+
+## v7.02 — Login flow + favorites by default; Hanukkah and picks fill 3 pages
+- `favs` and `auth` are now on by default: the site opens logged out with "התחברות" in the header, and hearts on the cards. `themeVer` 15 migrates saved configs. Both can still be switched off in "חשבון משתמש".
+- מבצעי חנוכה: every product with "חנוכ" in the title (holiday deals, hanukkiya tours, a hanukkiya craft kit), then kids' shows. The plain doughnut packs stay in מתחם האוכל.
+- המומלצים שלנו: the 5 picks, then priced mall items, one from each mall group in turn (electric, home, electronics, kids, fashion).
+- All six home carousels now have 3 full pages at every width (15 / 12 / 3), with no repeated items.

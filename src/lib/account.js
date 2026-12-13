@@ -8,8 +8,8 @@ import { e, ic, qs, qsa } from './utils.js';
 import { openModal, closeModal, toast, refreshIcons, selectTab } from './ui.js';
 
 export const DEMO_CODE = '123456';
-export const favsOn = () => get().config.favs === 'on';
-export const authOn = () => get().config.auth === 'on';
+export const favsOn = () => get().config.favs !== 'off';
+export const authOn = () => get().config.auth !== 'off';
 export const loggedIn = () => !authOn() || !!get().auth?.loggedIn;
 export const firstName = () => (authOn() ? get().auth?.firstName || '' : user.firstName);
 export const favIds = () => get().favorites || [];

@@ -1,5 +1,5 @@
 // Homepage — sections built from the real catalogue.
-import { categories, campaigns, category, productsOf, collectionsOf, collectionItems, inCategory, matching } from '../lib/data.js';
+import { categories, campaigns, category, products, productsOf, collectionsOf, collectionItems, inCategory, matching } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { e, ic } from '../lib/utils.js';
 import { productSection, sectionHeading } from '../components/common.js';
@@ -59,6 +59,21 @@ export function homePage() {
     return mark(out);
   };
   const mark = (list) => { list.forEach((p) => { seen.add(p.id); seen.add(key(p)); }); return list; };
+  // מבצעי חנוכה: everything with "חנוכ" in the title (deals, hanukkiya tours, a hanukkiya craft kit), then kids'
+  // shows for the holiday — enough for 3 pages. The plain doughnut packs stay in מתחם האוכל.
+  const hanukkahItems = () => {
+    const holiday = products.filter((p) => p.kind === 'product' && p.title.includes('חנוכ'));
+    const kids = productsOf('shows').filter((p) => p.subs.some((x) => x === 'הצגות ילדים' || x === 'מופעים לילדים ונוער'));
+    return [...holiday, ...kids];
+  };
+  // המומלצים שלנו: the 5 picks, then a spread of priced mall items — one from each mall group in turn.
+  const picksItems = () => {
+    const groups = {};
+    productsOf('mall').filter((p) => p.price).forEach((p) => { (groups[p.group] ||= []).push(p); });
+    const lists = Object.values(groups); const spread = [];
+    for (let i = 0; spread.length < 40 && lists.some((l) => l[i]); i += 1) lists.forEach((l) => { if (l[i]) spread.push(l[i]); });
+    return [...productsOf('picks'), ...spread];
+  };
   const isDonut = (p) => p.title.includes('סופגני');
   // מתחם האוכל: doughnuts go last (kept in, the rest is trimmed to fit 16).
   const foodItems = () => {
@@ -88,8 +103,8 @@ export function homePage() {
           ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })).join('')}
         </div>
       </section>`,
-    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: fresh(hanukkah) , pages: 3 })}</div>`,
-    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: fresh(productsOf('picks')) , pages: 3 }),
+    m.hanukkah && `<div class="${showLeft ? 'xl:hidden' : ''}">${productSection({ key: 'hanukkah', title: 'מבצעי חנוכה', href: `#/search?q=${encodeURIComponent('חנוכה')}`, items: fresh(hanukkahItems()), pages: 3 })}</div>`,
+    m.picks && productSection({ key: 'picks', title: 'המומלצים שלנו', href: link('picks'), items: fresh(picksItems()), pages: 3 }),
     m.food && productSection({ key: 'food', title: 'מתחם האוכל', href: link('food'), items: foodItems() , pages: 3 }),
     m.mall && `
       <section class="section-gap" aria-labelledby="sec-mall" data-module="mall">
