@@ -13,13 +13,15 @@ import { heroCarousel, leftSlot } from '../components/layout.js';
 function mallGroups() {
   const c = category('mall');
   const cols = collectionsOf('mall');
-  const mallV2 = get().config.mallBg !== 'default';
+  const mallBg = get().config.mallBg;
+  const mallV2 = mallBg !== 'default';
+  const mallDir = mallBg === 'v3' ? 'mall/v3' : 'mall'; // V2 (default): light atmosphere images · V3: brand-colour banners
   const tile = (g, i) => {
     const list = cols.filter((x) => x.group === g.id);
     const big = i === 0;
     const img = list[0]?.img;
-    // Theme Options → הגדרות עיצוב → רקעים בקניון → V2: client atmosphere images per group.
-    const src = mallV2 ? `mall/${g.id}.webp` : img ? `${img}-800.webp` : '';
+    // Theme Options → הגדרות עיצוב → רקעים בקניון → V2 / V3: atmosphere images per group.
+    const src = mallV2 ? `${mallDir}/${g.id}.webp` : img ? `${img}-800.webp` : '';
     const href = `#/category/mall?group=${g.id}`;
     // 3D flip card: the front is the image tile, the back lists the group's sub-categories (src/lib/mallFlip.js).
     return `<div class="mall-flip relative ${big ? 'col-span-2 row-span-2 aspect-square md:aspect-auto' : 'aspect-square'}" data-flip-card data-flipped="false">

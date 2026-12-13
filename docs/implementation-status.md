@@ -595,3 +595,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
   - a white "לכל {group}" pill that links to the group page
 - The front face is unchanged. The faces swap `inert` so keyboard focus only reaches the visible side. Esc flips the tile back, and the button's `aria-pressed` and label update with each flip.
 - The markup is `.mall-flip > .mall-flip__inner (preserve-3d) > front <a> + back <div>`, with the button as a sibling above both faces, so the image tile no longer has a link nested inside a link.
+
+## v7.17 — Mall banners V3
+- 5 new banners for the home "קניון המוצרים" bento (`public/mall/v3/`: electric, electronics, home, fashion, kids). Products fill the frame with little empty space, on a navy / mauve / coral / gold palette matched to the brand gradient.
+- Theme Options → הגדרות עיצוב → רקעים בקניון now has three options: תמונות מוצר, V2 (light atmosphere images in `public/mall/`, still the default) and V3 (the new banners). `themeVer` 17 sets saved states back to V2.

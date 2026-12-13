@@ -35,14 +35,14 @@ const defaults = () => ({
     headings: 'center',
     headingFx: 'fadeUp',     // none | fadeUp — heading entrance effect (Theme Options → הגדרות עיצוב)
     colCard: 'v2',         // v2 (default) | default — sub-category tile style (Theme Options → הגדרות עיצוב)
-    mallBg: 'v2',          // v2 (default) | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
+    mallBg: 'v2',          // v2 (default) | v3 | default — home mall block backgrounds (Theme Options → הגדרות עיצוב)
     btnGrad: 'outline',    // default | v2 (BEYOND wordmark gradient) | outline (white + gradient border) — buy buttons (Theme Options → הגדרות עיצוב)
     border: 'v2',          // v2 (default) | default — item card border colour (Theme Options → הגדרות עיצוב)
     navSubs: 'off',        // on | off — sub-categories in the V3 categories menu (Theme Options → הגדרות ניווט)
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 16,
+    themeVer: 17,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -75,6 +75,7 @@ function load() {
     if (s.config && s.config.themeVer < 14) Object.assign(s.config, { megaMenu: 'on', themeVer: 14 }); // v6.93: mega menu is the default
     if (s.config && s.config.themeVer < 15) Object.assign(s.config, { favs: 'on', auth: 'on', themeVer: 15 }); // v7.02: favorites + login flow are the default
     if (s.config && s.config.themeVer < 16) { s.config.modules = { ...(s.config.modules || {}), hanukkah: false }; s.config.themeVer = 16; } // v7.15: Hanukkah carousel removed from the home page
+    if (s.config && s.config.themeVer < 17) Object.assign(s.config, { mallBg: 'v2', themeVer: 17 }); // v7.17: V2 atmosphere images stay the default (resets anyone who got V3 from the preview)
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
