@@ -38,8 +38,8 @@ function mallGroups() {
           </span>` : ''}
           <span class="absolute inset-0 ${mallV2 ? 'bg-gradient-to-t from-primary/85 via-primary/25 via-40% to-transparent' : 'bg-gradient-to-t from-primary/90 via-primary/45 to-primary/5'}" aria-hidden="true"></span>
           <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4 text-white ${big ? 'sm:p-6 md:p-8' : ''}">
-            <span class="font-bold leading-tight ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
-            <span class="flex items-center gap-1 text-sm text-white/80">${list.length} תתי-קטגוריות ${ic('arrow-left', 'size-4 transition-transform group-hover:-translate-x-1')}</span>
+            <span class="font-bold leading-tight transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent ${big ? 'text-2xl md:text-4xl' : 'text-base sm:text-lg'}">${e(g.name)}</span>
+            <span class="flex items-center gap-1 text-sm text-white/80 transition-colors duration-300 group-hover:text-accent group-focus-visible:text-accent">${list.length} תתי-קטגוריות ${ic('arrow-left', 'size-4 transition-transform group-hover:-translate-x-1')}</span>
           </span>
         </a>
         <div class="mall-flip__face mall-flip__back absolute inset-0 flex flex-col overflow-hidden rounded-2xl bg-primary text-white shadow-card" data-flip-back inert>
@@ -126,7 +126,7 @@ export function homePage() {
     m.categories && `
       <section class="section-gap" aria-labelledby="sec-cats" data-module="categories">
         ${sectionHeading({ title: 'קטגוריות BEYOND', id: 'sec-cats', cls: 'section-heading--carousel' })}
-        <div class="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6" data-auto-hover>
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 md:grid-cols-6" data-auto-hover data-auto-countdown>
           ${categories.map((c) => iconTile({ href: link(c.slug), icon: c.icon, label: c.name, animated: get().config.catIcons === 'lottie', video: TILE_VIDEOS[c.slug] || '' })).join('')}
         </div>
       </section>`,

@@ -33,10 +33,18 @@ export function initAutoHover(root = document, slot = 'page') {
   let active = null;
   let paused = false;
   let visible = false;
+  // data-auto-countdown: seconds left on the active tile, in its bottom-right corner (home "קטגוריות BEYOND").
+  const counting = grid.hasAttribute('data-auto-countdown');
+  let due = 0, tick = 0;
+  const count = document.createElement('span');
+  count.className = 'auto-count';
+  count.setAttribute('aria-hidden', 'true');
+  const paint = () => { count.textContent = String(Math.max(1, Math.ceil((due - Date.now()) / 1000))); };
 
   const leave = () => {
     if (!active) return;
     active.classList.remove('is-auto');
+    count.remove();
     active.dispatchEvent(new MouseEvent('mouseleave'));
     active = null;
   };
@@ -46,15 +54,17 @@ export function initAutoHover(root = document, slot = 'page') {
     i = (i + 1) % tiles.length;
     active = tiles[i];
     active.classList.add('is-auto');
+    if (counting) { due = Date.now() + every; paint(); active.append(count); }
     active.dispatchEvent(new MouseEvent('mouseenter'));
     warm(tiles[(i + 1) % tiles.length]); // the next one gets the whole 7s to buffer
   };
-  const stop = () => { clearInterval(timer); timer = 0; leave(); };
+  const stop = () => { clearInterval(timer); clearInterval(tick); timer = 0; tick = 0; leave(); };
   const start = () => {
     if (timer || paused || !visible || document.hidden) return;
     warm(tiles[(i + 1) % tiles.length]);
     step();
     timer = setInterval(step, every);
+    if (counting) tick = setInterval(paint, 200);
   };
 
   const onEnter = () => { paused = true; stop(); };

@@ -612,3 +612,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
   - `carousel` (V2): one tile centred at 78% width, with the previous and next tiles peeking in from both sides. It loops, swipes, and shows dots.
 - How it works: the section gets `data-embla data-embla-mobile data-peek`. `initCarousels` treats `data-embla-mobile` as `active:false` with a `(max-width: 639px)` breakpoint that sets `active:true, align:center`. From `sm` up, the same slides lay out as the usual bento grid (`.mall-carousel .embla__container` becomes a CSS grid), so tablet and desktop look the same in both modes.
 - In carousel mode the tiles are 4:5 on mobile, which leaves room for the sub-category list when a tile is flipped. The flip still works on every slide. `mallFlip` now clears GSAP's inline transform once the flip ends, so the peek carousel's scale applies again.
+
+## v7.21 — Seconds countdown on קטגוריות BEYOND · mall hover text in gold
+- **Countdown:** the home "קטגוריות BEYOND" grid has `data-auto-countdown`. While the automatic hover loop runs, the active tile shows the seconds left before the loop moves on (7 → 1) in its bottom-right corner. It uses 9px bold tabular figures in the button gold (`--color-accent`), and is `aria-hidden`.
+- The number refreshes every 200ms and disappears when the loop pauses (the user hovers or focuses the grid, the grid scrolls off-screen, or the tab is hidden). On video tiles it stays gold, because the white filter now skips `.auto-count`. The mega menu loop has no countdown.
+- **Mall hover:** hovering or focusing a קניון המוצרים tile turns its title and sub-category count gold (`group-hover:text-accent`), with a 300ms colour transition.
