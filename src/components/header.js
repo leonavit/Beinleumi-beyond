@@ -129,6 +129,28 @@ const helpCard = () => `
     <a href="#/contact" class="btn btn-secondary btn-sm mt-3 w-full">צור קשר</a>
   </div>`;
 
+/** Account pages (the user-menu pages: ארנק, הזמנות, מועדפים, הודעות, פרטים אישיים): a right-hand navigation bar with the same
+ * pages and icons as the header user menu. The current page is bold (aria-current, set by syncHeader). Desktop only. */
+export const ACCOUNT_PATHS = PERSONAL.map((h) => h.slice(1));
+export const accountSidebar = () => {
+  const items = menu().filter(([h]) => PERSONAL.includes(h));
+  return `
+  <aside class="hidden w-[240px] shrink-0 lg:block" aria-label="החשבון שלי" data-slot="account">
+    <div class="sticky top-[calc(var(--header-h)+1.5rem)] overflow-hidden rounded-lg border border-line bg-surface shadow-card">
+      <div class="flex items-center gap-3 border-b border-line px-4 py-3">
+        <span class="grid size-10 place-items-center rounded-full bg-sunken font-bold text-primary">${e(firstName().slice(0, 1))}</span>
+        <span class="min-w-0"><span class="block font-bold">שלום, ${e(firstName())}</span><span class="block text-xs text-ink-3">החשבון שלי</span></span>
+      </div>
+      <nav aria-label="החשבון שלי">
+        <ul class="space-y-1 p-2">
+          ${items.map(([href, i, l]) => `<li><a href="${href}" data-nav="${href.slice(1)}" class="focus-ring flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] text-ink-2 hover:bg-sunken hover:text-primary aria-[current=page]:bg-sunken aria-[current=page]:font-bold aria-[current=page]:text-primary">${ic(i, 'size-5')}<span class="flex-1">${l}</span>${href === '#/messages' ? '<span data-msg-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden"></span>' : ''}${href === '#/favorites' ? `<span data-fav-count class="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-bold leading-5 text-primary empty:hidden">${favIds().length || ''}</span>` : ''}</a></li>`).join('')}
+        </ul>
+      </nav>
+      <div class="border-t border-line p-2">${logoutBtn('')}</div>
+    </div>
+  </aside>`;
+};
+
 /** Right slot: greeting + personal menu + help card. */
 export const personalSidebar = () => `
   <aside class="hidden w-[220px] shrink-0 lg:block" aria-label="תפריט אישי" data-slot="right">

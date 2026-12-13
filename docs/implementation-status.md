@@ -693,3 +693,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.41 — Darker item border on hover
 - Product and collection cards: on hover (and keyboard focus) the whole card's border turns darker (#8592ab), together with the existing image zoom. Category icon tiles are unchanged.
+
+## v7.42 — Account pages: right-hand navigation
+- The user-menu pages (ארנק דיגיטלי, היסטוריית הזמנות, המועדפים שלי, ההודעות שלי, פרטים אישיים) get a navigation bar on the right (desktop, ≥1024px) with the same greeting, pages, icons, counters and "להתנתק" as the header user menu. The current page is bold and highlighted. It shows only when logged in, and not when the old personal right column (Theme Options → layout) is on.

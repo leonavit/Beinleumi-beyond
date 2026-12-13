@@ -10,7 +10,7 @@ import { initScrollFade } from './lib/scrollFade.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
 import { legalPage } from './pages/legal.js';
-import { renderHeader, syncHeader, personalSidebar, bindDrawerEsc } from './components/header.js';
+import { renderHeader, syncHeader, personalSidebar, accountSidebar, ACCOUNT_PATHS, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initFooterWordmark } from './lib/footerWordmark.js';
 import { initMallFlip } from './lib/mallFlip.js';
@@ -79,7 +79,8 @@ function render({ keepScroll = false } = {}) {
   const showRight = slots === 'both' || slots === 'right';
   const main = qs('#main');
   const y = window.scrollY;
-  main.innerHTML = `${out.top || ''}<div class="container-x flex gap-8 py-6 md:py-8">${showRight ? personalSidebar() : ''}<div class="min-w-0 flex-1">${out.html}</div></div>${out.bottom || ''}`;
+  const accountBar = !showRight && loggedIn() && ACCOUNT_PATHS.includes(path); // user-menu pages get their own right-hand nav
+  main.innerHTML = `${out.top || ''}<div class="container-x flex gap-8 py-6 md:py-8">${showRight ? personalSidebar() : accountBar ? accountSidebar() : ''}<div class="min-w-0 flex-1">${out.html}</div></div>${out.bottom || ''}`;
   document.title = `${title} · Beyond`;
   document.documentElement.dataset.page = path.split('/')[1] || 'home'; // used by page-scoped theme options (e.g. contact background)
   refreshIcons(main);
