@@ -580,3 +580,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.13 — Hover: image zoom instead of lift
 - `card-hover` no longer lifts the card or adds a shadow. On hover, focus or the auto-hover loop, only the card image scales to 1.05 inside its frame (0.5s ease-out), as on the home mall tiles. The card itself does not move. This applies to all item cards (carousels, category grids, favorites) and to the auto-hover / mega menu tiles. No zoom with reduced motion.
+
+## v7.14 — Description rule lines removed
+- Decorative rule lines from the source descriptions ("_____", 4+ of `_ = ~ — – - *`) are cleaned. Each is replaced by a plain paragraph break, both in `public/data/descriptions.json` (2 of 378 descriptions: shows-271700 היסטריה, leisure-265642) and at render time in `fillDesc()` as a safety net for future imports.

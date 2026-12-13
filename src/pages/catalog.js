@@ -292,7 +292,8 @@ function fillDesc(p) {
     if (!box || location.hash.indexOf(p.id) === -1) return;
     const el = document.createElement('p');
     el.className = 'whitespace-pre-line leading-relaxed text-ink-2';
-    el.textContent = all[p.id] || '';
+    // Source descriptions sometimes carry decorative rule lines ("_____"); they become a plain paragraph break.
+    el.textContent = (all[p.id] || '').replace(/[ \t]*[_=~—–*-]{4,}[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     box.replaceChildren(el);
   });
 }
