@@ -645,3 +645,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.27 — Login popup
 - Removed the "הדמיה בלבד" note from the login / registration popup (the demo code still arrives in the toast after sending).
 - On mobile the popup is a floating card in the middle of the screen with side margins, not a full-width bottom sheet (`openModal({ center: true })`; other modals unchanged).
+
+## v7.28 — Header login icon stroke
+- On mobile the login icon is drawn at 24px while the other header icons are 20px, so its line looked thicker. Its stroke is now scaled to 1.46 so it renders with the same line weight as the search, bell and cart icons.
