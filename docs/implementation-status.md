@@ -583,3 +583,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.14 — Description rule lines removed
 - Decorative rule lines from the source descriptions ("_____", 4+ of `_ = ~ — – - *`) are cleaned. Each is replaced by a plain paragraph break, both in `public/data/descriptions.json` (2 of 378 descriptions: shows-271700 היסטריה, leisure-265642) and at render time in `fillDesc()` as a safety net for future imports.
+
+## v7.15 — Hanukkah carousel removed from the home page
+- `DEFAULT_MODULES.hanukkah` is now `false`, and `themeVer` 16 switches it off in saved states. The carousel code stays, so it can be turned back on from the review toolbar's module list. Since it no longer runs first, its items (Hanukkah food deals, kids' shows) go back to מתחם האוכל / הצגות ומופעים / ספורט בילוי ופנאי.

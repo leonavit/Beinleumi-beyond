@@ -5,7 +5,7 @@ import notifications from '../data/notifications.json';
 const KEY = 'beyond-greybox-v5';
 
 export const DEFAULT_MODULES = {
-  hero: true, categories: true, hanukkah: true, picks: true, food: true, mall: true, shows: true, leisure: true, finance: true,
+  hero: true, categories: true, hanukkah: false, picks: true, food: true, mall: true, shows: true, leisure: true, finance: true,
 };
 
 const defaults = () => ({
@@ -42,7 +42,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 15,
+    themeVer: 16,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -74,6 +74,7 @@ function load() {
     if (s.config && s.config.themeVer < 13) Object.assign(s.config, { btnGrad: 'outline', themeVer: 13 }); // v6.85: gradient-outline buy buttons are the default
     if (s.config && s.config.themeVer < 14) Object.assign(s.config, { megaMenu: 'on', themeVer: 14 }); // v6.93: mega menu is the default
     if (s.config && s.config.themeVer < 15) Object.assign(s.config, { favs: 'on', auth: 'on', themeVer: 15 }); // v7.02: favorites + login flow are the default
+    if (s.config && s.config.themeVer < 16) { s.config.modules = { ...(s.config.modules || {}), hanukkah: false }; s.config.themeVer = 16; } // v7.15: Hanukkah carousel removed from the home page
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
