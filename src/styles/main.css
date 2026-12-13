@@ -391,6 +391,10 @@ body:has(.related-band) #footer-root footer { margin-top: 0; }
 
 /* Item card border — Theme Options → הגדרות עיצוב → צבע בורדר לאייטמים → V2 */
 html[data-border="v2"] .card.card-hover { border-color: #c3cedb; }
+/* Item cards on hover / keyboard focus: besides the image zoom, the whole card's border darkens (product + collection cards;
+   category icon tiles keep their own hover). */
+html article.card.card-hover:hover, html article.card.card-hover:focus-within,
+html a.card.card-hover[href^="#/collection/"]:not(.\!border-transparent):hover, html a.card.card-hover[href^="#/collection/"]:not(.\!border-transparent):focus-visible { border-color: #8592ab; }
 
 /* Category tile with a background video on hover (מתחם האוכל) */
 .tile-video { position: relative; isolation: isolate; overflow: hidden; }

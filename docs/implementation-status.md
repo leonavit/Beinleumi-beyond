@@ -690,3 +690,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.40 — Shipping address on the checkout page
 - When the cart holds physical goods that are shipped (mall products, or items whose title says "משלוח עד הבית" / "הובלה"), the checkout gets a "כתובת למשלוח" step after "פרטי המזמין": city, street, house no., apartment, floor, postal code (optional), a phone for delivery coordination and a note for the courier, plus an estimated delivery time. Steps renumber automatically.
 - Benefits, vouchers, tickets and digital items (e.g. שובר, תו, כרטיס, קוד, דיגיטלי) do not trigger it. In the order summary, shipped lines get a small "משלוח עד הבית" label. `isShipped(p)` in `src/pages/service.js` holds the rule.
+
+## v7.41 — Darker item border on hover
+- Product and collection cards: on hover (and keyboard focus) the whole card's border turns darker (#8592ab), together with the existing image zoom. Category icon tiles are unchanged.
