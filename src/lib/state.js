@@ -24,7 +24,7 @@ const defaults = () => ({
     auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'on',    // on (default) | off — item count in brackets after carousel titles (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
-    productPanel: 'default', // default | wide — product page purchase panel 380 / 530px on xl (Theme Options → הגדרות פריסה)
+    productPanel: 'wide', // default | wide (wide is the default since v7.54) — product page purchase panel 380 / 530px on xl (Theme Options → הגדרות פריסה)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
     mallMobile: 'carousel', // carousel (default) | grid — home mall block on mobile (Theme Options)
@@ -46,7 +46,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 21,
+    themeVer: 22,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -84,6 +84,7 @@ function load() {
     if (s.config && s.config.themeVer < 19) Object.assign(s.config, { carouselCount: 'on', themeVer: 19 }); // v7.26: carousel item count is on by default
     if (s.config && s.config.themeVer < 20) Object.assign(s.config, { mallMobile: 'carousel', themeVer: 20 }); // v7.31: mall peek carousel is the mobile default
     if (s.config && s.config.themeVer < 21) Object.assign(s.config, { drawerCats: 'tiles', themeVer: 21 }); // v7.32: category tiles are the mobile menu default
+    if (s.config && s.config.themeVer < 22) Object.assign(s.config, { productPanel: 'wide', themeVer: 22 }); // v7.54: wide product purchase panel is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

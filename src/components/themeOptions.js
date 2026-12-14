@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', productPanel: 'default', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -66,7 +66,7 @@ export const PAGE_BGS = [
   { id: 'all', label: 'V2 · גרדיאנט בכל האתר', note: 'ברירת מחדל · תכלת #e5ecf5 בראש העמוד שהולך ללבן בתחתיתו, בכל העמודים' },
   { id: 'contact', label: 'V3 · גרדיאנט בצור קשר', note: 'אותו גרדיאנט, רק בעמוד צור קשר' },
 ];
-export const productPanelMode = () => (get().config.productPanel === 'wide' ? 'wide' : 'default');
+export const productPanelMode = () => (get().config.productPanel === 'default' ? 'default' : 'wide');
 export const pageBgMode = () => (['none', 'contact'].includes(get().config.pageBg) ? get().config.pageBg : 'all');
 /* BEYOND wordmark peeking above the footer: the top 65% shows, the rest hides behind the footer block. */
 export const FOOTER_LOGOS = [
@@ -252,8 +252,8 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">רוחב בלוק הרכישה בעמוד מוצר</legend>
         ${[
-          { id: 'default', label: 'בלוק רכישה רגיל', note: 'ברירת מחדל · 380px משמאל, התוכן מימין' },
-          { id: 'wide', label: 'V2 · בלוק רכישה רחב', note: 'במסכים רחבים הבלוק השמאלי רחב ב־150px (530px) ועמודת התוכן מימין צרה בהתאם' },
+          { id: 'wide', label: 'V2 · בלוק רכישה רחב', note: 'ברירת מחדל · במסכים רחבים הבלוק השמאלי רחב ב־150px (530px) ועמודת התוכן מימין צרה בהתאם' },
+          { id: 'default', label: 'בלוק רכישה רגיל', note: '380px משמאל, התוכן מימין' },
         ].map((o) => `
           <label class="theme-option">
             <input type="radio" name="theme-ppanel" value="${o.id}" class="sr-only" data-theme="productPanel" ${productPanelMode() === o.id ? 'checked' : ''}>

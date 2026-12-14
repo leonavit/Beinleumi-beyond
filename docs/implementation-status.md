@@ -728,3 +728,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.53 — Notes eye on the bubble · bank-style login
 - The eye (show / hide note pins) is now yellow like the notes bubble and peeks out of the bubble's middle, tucked under it (`.notes-dock` holds both). Pins hidden = paler yellow with the crossed eye.
 - Theme Options → חשבון משתמש → סגנון התחברות (`authStyle`): "פופאפ לקוח קיים / הרשמה" (default, unchanged) or "V2 · כמו אתר הבנק": a dark navy card built like the bank's login — user icon, "כניסה עם קוד משתמש וסיסמה", "שכחת? ניתן לשחזר באתר הבנק", underlined fields with floating labels and a yellow "?" that opens a hint, and a yellow gradient "המשך לאתר Beyond". Simulation: any user code and password log in. "הרשמה עם טלפון נייד" opens the regular registration with OTP.
+
+## v7.54 — Wide product purchase panel is the default
+- Theme Options → הגדרות פריסה → עמוד מוצר: "V2 · בלוק רכישה רחב" (530px on ≥1280px) is now the default and listed first; themeVer 22 moves saved states to it. "בלוק רכישה רגיל" (380px) is still selectable.
