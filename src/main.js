@@ -16,7 +16,7 @@ import { initFooterWordmark } from './lib/footerWordmark.js';
 import { initMallFlip } from './lib/mallFlip.js';
 import { initReview } from './components/reviewToolbar.js';
 import { initNotes, refreshNotes } from './lib/notes.js';
-import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode, pageBgMode, footerLogoMode } from './components/themeOptions.js';
+import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode, pageBgMode, footerLogoMode, productPanelMode } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
 import { walletPage, ordersPage, messagesPage, profilePage, inquiriesPage, favoritesPage, loginGate } from './pages/account.js';
@@ -198,6 +198,7 @@ function applyContainer() {
   document.documentElement.dataset.btn = btnGradMode();
   document.documentElement.dataset.logobg = logoBgMode();
   document.documentElement.dataset.pagebg = pageBgMode();
+  document.documentElement.dataset.ppanel = productPanelMode();
   document.documentElement.dataset.footerlogo = footerLogoMode();
 }
 

@@ -24,6 +24,7 @@ const defaults = () => ({
     auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'on',    // on (default) | off — item count in brackets after carousel titles (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
+    productPanel: 'default', // default | wide — product page purchase panel 380 / 530px on xl (Theme Options → הגדרות פריסה)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
     mallMobile: 'carousel', // carousel (default) | grid — home mall block on mobile (Theme Options)

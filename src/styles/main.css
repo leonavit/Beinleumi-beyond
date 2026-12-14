@@ -577,3 +577,7 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
 .notes-eye[aria-pressed="true"] { background: #fbbc2c; }
 .notes-eye:hover, .notes-eye:focus-visible { width: 2.75rem; }
 @media (max-width: 767px) { .notes-eye { top: auto; bottom: .75rem; width: 2.25rem; } }
+
+/* Theme Options → הגדרות פריסה → עמוד מוצר → V2: the purchase panel (left) is 150px wider on wide screens (380 → 530px);
+   the content column on the right is 1fr, so it gives up the same 150px. */
+@media (min-width: 1280px) { html[data-ppanel="wide"] .product-layout { grid-template-columns: minmax(0, 1fr) 530px; } }

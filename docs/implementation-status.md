@@ -717,3 +717,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Pins can be dragged to a new spot (press, move, release). The note re-anchors to the element under the drop point and the new position is saved (shared db + local copy). A plain click still opens the note.
 - The add-note form has a required "ההערה עבור" choice: דסקטופ / ניידים / גם וגם (single choice; saving without it shows an error). Pins show only in the matching layout (desktop ≥1024px, mobile below); the panel lists every note with its tag and marks the ones hidden in the current layout. The CSV has an "עבור" column. Older notes count as "גם וגם".
 - v7.50: an eye button under the yellow "הערות" tab hides / shows the note pins on the site (remembered per browser; the notes themselves are kept). Saving a new note shows the pins again.
+
+## v7.51 — Wider purchase panel option on the product page
+- Theme Options → הגדרות פריסה → עמוד מוצר: "V2 · בלוק רכישה רחב". On screens ≥1280px the left purchase block grows by 150px (380 → 530px) and the right content column shrinks by the same amount (it is the 1fr column). Default stays 380px. Via `html[data-ppanel="wide"] .product-layout`.
