@@ -731,3 +731,5 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.54 — Wide product purchase panel is the default
 - Theme Options → הגדרות פריסה → עמוד מוצר: "V2 · בלוק רכישה רחב" (530px on ≥1280px) is now the default and listed first; themeVer 22 moves saved states to it. "בלוק רכישה רגיל" (380px) is still selectable.
+
+- v7.55: the notes eye now peeks out from under the bubble (below it, centred) instead of from its side.
