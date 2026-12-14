@@ -733,3 +733,9 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Theme Options → הגדרות פריסה → עמוד מוצר: "V2 · בלוק רכישה רחב" (530px on ≥1280px) is now the default and listed first; themeVer 22 moves saved states to it. "בלוק רכישה רגיל" (380px) is still selectable.
 
 - v7.55: the notes eye now peeks out from under the bubble (below it, centred) instead of from its side.
+
+## v7.56 — Missing sub-category items · editing notes · footer
+- `scripts/import_grok.py` imports the supplementary sheet `scripts/source/grok-items.csv` (+ images in `scripts/source/grok-images/`, saved as `catalog/gk-<id>-800.webp`). 53 items added: קוראים ונהנים 7, ספרים וכתבי עת 8, אתרים ופארקים 7, מוזיאונים 8, Food Appeal 8, קורסי בישול +7, מופעים לילדים ונוער +8. 3 rows were already in the catalogue and skipped (הספרים הראשונים שלי – מארז לפעוטות, מעורב ירושלמי, שישי משפחתי עם קרן).
+- Rows marked "אתר אשמורת" are real Ashmoret items (ids `<cat>-<ite>`, `mp-<ite>`); "מועדון N / מוזל M" options become club / reduced options. Rows marked "מחקר רשת" (6 cooking courses, 5 kids' shows) are businesses from the web, not club benefits: ids `<cat>-wNN`, `webItem: true`, and the product page says "פריט להמחשה מאתר … · עדיין לא הטבה במועדון, המחיר משוער". One of them (מבשלים חוויה) has no image.
+- Review notes can be edited: "עריכה" on the pin's popover and in the notes panel opens the same form filled in (text, name, desktop / mobile). The note keeps its place and status; it shows "נערכה".
+- Footer: removed "אבטיפוס Greybox — כל הנתונים פיקטיביים" (only "© 2026 Beyond" remains).

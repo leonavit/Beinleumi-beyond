@@ -323,7 +323,7 @@ export function productPage({ params }) {
     <div class="product-layout grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:grid-rows-[auto_1fr]">
       <div class="min-w-0 xl:col-start-1 xl:row-start-1">
         <div class="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:items-start">
-          <figure><div class="overflow-hidden rounded-xl ring-1 ring-line">${pimg(p, 'aspect-square', '(min-width: 768px) 320px, 100vw')}</div>${p.imgStock ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">תמונה להמחשה${p.imgCredit ? ` · ${e(p.imgCredit)}` : ''}</figcaption>` : ''}${p.imgWeb ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">מקור התמונה: ${e(new URL(p.imgSource).hostname.replace(/^www\./, ''))}</figcaption>` : ''}</figure>
+          <figure><div class="overflow-hidden rounded-xl ring-1 ring-line">${pimg(p, 'aspect-square', '(min-width: 768px) 320px, 100vw')}</div>${p.imgStock ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">תמונה להמחשה${p.imgCredit ? ` · ${e(p.imgCredit)}` : ''}</figcaption>` : ''}${p.imgWeb ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">מקור התמונה: ${e(new URL(p.imgSource).hostname.replace(/^www\./, ''))}</figcaption>` : ''}${p.webItem ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">פריט להמחשה מאתר ${e(new URL(p.source).hostname.replace(/^www\./, ''))} · עדיין לא הטבה במועדון, המחיר משוער</figcaption>` : ''}</figure>
           <div>
             <h1 class="h1">${e(p.title)}</h1>
             ${p.short ? `<p class="mt-2 text-lg text-ink-2">${e(p.short)}</p>` : ''}

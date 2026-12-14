@@ -126,9 +126,10 @@ const showsHere = (n) => !n.scope || n.scope === 'both' || n.scope === viewNow()
 
 /* ---------- compose popup ---------- */
 function closeCompose() { document.getElementById('note-compose')?.remove(); }
-function openCompose({ x, y, target }) {
+function openCompose({ x, y, target, edit }) {
   closeCompose();
-  const draft = {
+  // edit: an existing note — same form, filled in; keeps its place, page and status
+  const draft = edit || {
     path: path(), title: document.title.replace(/ · Beyond$/, ''), ...anchorAt(x, y, target), ...ctxOf(target),
     device: innerWidth < 768 ? 'מובייל' : innerWidth < 1024 ? 'טאבלט' : 'דסקטופ',
   };
@@ -138,13 +139,13 @@ function openCompose({ x, y, target }) {
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'הוספת הערה');
   box.innerHTML = `
-    <p class="mb-2 flex items-center gap-2 text-sm font-bold">${ic('message-square-plus', 'size-4 text-primary')}הערה חדשה</p>
-    <textarea class="input min-h-24 text-sm" placeholder="מה צריך לשנות כאן?" data-note-text></textarea>
-    <input class="input mt-2 text-sm" placeholder="השם שלך (לא חובה)" value="${esc(localStorage.getItem(NAME) || '')}" data-note-author>
+    <p class="mb-2 flex items-center gap-2 text-sm font-bold">${ic(edit ? 'message-square-text' : 'message-square-plus', 'size-4 text-primary')}${edit ? 'עריכת הערה' : 'הערה חדשה'}</p>
+    <textarea class="input min-h-24 text-sm" placeholder="מה צריך לשנות כאן?" data-note-text>${edit ? esc(edit.text) : ''}</textarea>
+    <input class="input mt-2 text-sm" placeholder="השם שלך (לא חובה)" value="${esc(edit ? edit.author || '' : localStorage.getItem(NAME) || '')}" data-note-author>
     <fieldset class="mt-3">
       <legend class="mb-1.5 text-xs font-bold">ההערה עבור <span class="text-danger">*</span></legend>
       <div class="flex flex-wrap gap-2" data-note-scope>
-        ${SCOPES.map(([k, l]) => `<label class="note-scope"><input type="checkbox" class="check" value="${k}" data-note-scope-opt>${l}</label>`).join('')}
+        ${SCOPES.map(([k, l]) => `<label class="note-scope"><input type="checkbox" class="check" value="${k}" data-note-scope-opt ${edit?.scope === k ? 'checked' : ''}>${l}</label>`).join('')}
       </div>
       <p class="mt-1 hidden text-xs text-danger" data-note-scope-err>יש לבחור עבור איזו תצוגה ההערה</p>
     </fieldset>
@@ -158,7 +159,7 @@ function openCompose({ x, y, target }) {
   box.style.left = `${Math.min(Math.max(8, x - w / 2), innerWidth - w - 8)}px`;
   box.style.top = `${y + h + 16 > innerHeight ? Math.max(8, y - h - 12) : y + 12}px`;
   const ta = box.querySelector('[data-note-text]');
-  ta.focus();
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   // one choice only: ticking one box clears the others ("גם וגם" is its own option)
   const opts = [...box.querySelectorAll('[data-note-scope-opt]')];
   opts.forEach((o) => o.addEventListener('change', () => { if (o.checked) opts.forEach((x) => { if (x !== o) x.checked = false; }); box.querySelector('[data-note-scope-err]').classList.add('hidden'); }));
@@ -169,6 +170,7 @@ function openCompose({ x, y, target }) {
     if (scope) localStorage.setItem(HIDE, '0');
     if (!scope) { box.querySelector('[data-note-scope-err]').classList.remove('hidden'); opts[0].focus(); return; }
     const author = box.querySelector('[data-note-author]').value.trim();
+    if (edit) { put({ ...edit, text, author, scope, editedAt: Date.now() }); closeCompose(); toast('ההערה עודכנה'); return; }
     localStorage.setItem(NAME, author);
     put({ ...draft, id: uid(), text, author, scope, status: 'open', createdAt: Date.now() });
     closeCompose();
@@ -231,10 +233,11 @@ function openPin(id, btn) {
   box.setAttribute('aria-label', 'הערה');
   box.innerHTML = `
     <p class="whitespace-pre-wrap text-sm">${esc(n.text)}</p>
-    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')} · ${scopeLabel(n.scope)}</p>
+    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')}${n.editedAt ? ' · נערכה' : ''} · ${scopeLabel(n.scope)}</p>
     <p class="mt-1 text-xs text-ink-3">אפשר לגרור את המספר למקום אחר</p>
     <div class="mt-3 flex justify-end gap-2">
       <button type="button" class="btn btn-ghost btn-sm" data-note-del>מחיקה</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-note-edit>עריכה</button>
       <button type="button" class="btn btn-secondary btn-sm" data-note-toggle>${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
     </div>`;
   document.body.append(box);
@@ -242,6 +245,7 @@ function openPin(id, btn) {
   box.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8)}px`;
   box.style.top = `${r.bottom + box.offsetHeight + 12 > innerHeight ? Math.max(8, r.top - box.offsetHeight - 8) : r.bottom + 8}px`;
   box.querySelector('[data-note-del]').addEventListener('click', (ev) => armDelete(ev.currentTarget, () => { remove(n.id); closeCompose(); }));
+  box.querySelector('[data-note-edit]').addEventListener('click', () => openCompose({ x: r.left + r.width / 2, y: r.bottom, edit: n }));
   box.querySelector('[data-note-toggle]').addEventListener('click', () => { put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); closeCompose(); });
   box.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeCompose(); });
   box.querySelector('button').focus();
@@ -314,6 +318,7 @@ function panelHtml() {
               <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')} · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}</p>
               <div class="mt-2 flex gap-3 text-xs">
                 <button type="button" class="btn-link" data-notes-toggle="${esc(n.id)}">${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
+                <button type="button" class="btn-link" data-notes-edit="${esc(n.id)}">עריכה</button>
                 <button type="button" class="btn-link text-danger" data-notes-del="${esc(n.id)}">מחיקה</button>
               </div>
             </li>`).join('')}</ul>
@@ -403,6 +408,8 @@ export function initNotes() {
     if (ev.target.closest('[data-notes-export]')) { exportCsv(); return; }
     const t = ev.target.closest('[data-notes-toggle]');
     if (t) { const n = notes.find((x) => x.id === t.dataset.notesToggle); if (n) put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); return; }
+    const ed = ev.target.closest('[data-notes-edit]');
+    if (ed) { const n = notes.find((x) => x.id === ed.dataset.notesEdit); const r = ed.getBoundingClientRect(); if (n) openCompose({ x: r.left + r.width / 2, y: r.bottom, edit: n }); return; }
     const d = ev.target.closest('[data-notes-del]');
     if (d) { armDelete(d, () => remove(d.dataset.notesDel)); return; }
     if (!ev.target.closest('#note-compose')) closeCompose();
