@@ -699,3 +699,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.43 — Mall hero slide: full-width panorama
 - New photos for hero slide 2 in the same V2 style (pastel, marble podiums, gold accents), with the appliances spread across the whole width like slides 1 and 3; the light fade covers the right side under the text. `catalog/hero-c2-{800,1600}.webp` (16:9) and `catalog/hero-c2-wide-{1600,2400}.webp` (3:1) are separate shots made for each ratio.
+
+## v7.44 — Mall hero slide: original composition + more products on the right
+- Back to the original V2 "electric" shot (fridge, washer, vacuum, laptop, mixer… on marble podiums), unchanged on the left, now continued to the right with the V2 "electronics" shot (tablet, phone, headphones, earbuds, watch, speaker, power bank), tone-matched and blended at the seam, so the products spread across the slide under the light fade. Replaces the single-row panorama of v7.43.
+- Generator: `python3 tools/hero-mall-panorama.py` (reads the two square source shots; writes the 16:9 and 3:1 images).
