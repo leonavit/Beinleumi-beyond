@@ -749,3 +749,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
   1. title row; 2. filter chips — the category's first level (sub-categories in מתחם האוכל / הצגות ומופעים, the 5 product groups in קניון המוצרים), the same `chip` component everywhere, setting `?sub=` / `?group=`; 3. sub-category tiles in the standard tile grid under a section heading with a count (in the mall one section per group, or per group part such as "מוצרי חשמל למטבח"); 4. benefits in the product grid with sorting.
 - Parts with no data are left out. No carousels on category pages any more (the mall's group carousels and its large icon buttons are gone). The tile heading is "תתי-קטגוריות (N)" instead of "בחרו תת-קטגוריה".
 - Choosing a mall group keeps the category title and highlights the chip, like choosing a sub-category in מתחם האוכל.
+
+## v7.59 — One CTA on item cards
+- Client request: every item card shows the same button — "לפרטים" with the brand (gradient-border) style that "לרכישה" had. Previously priced items said "לרכישה" and the rest had a plain grey "לפרטים".

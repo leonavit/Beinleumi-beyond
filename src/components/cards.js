@@ -124,8 +124,7 @@ export const itemCard = (p, variant = 'full') => {
       <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3">${hasMarket(p) ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</span>` : e(p.short || '')}</p>
       <div class="mt-auto flex flex-col items-stretch gap-2 pt-3 @[15rem]:flex-row @[15rem]:items-center @[15rem]:justify-between @[15rem]:gap-3">
         ${priceEl}
-        ${price ? `<span class="btn btn-brand btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לרכישה${ic('chevron-left', 'size-4')}</span>`
-          : `<span class="btn btn-secondary btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לפרטים</span>`}
+        ${/* client request: one CTA on every item card — "לפרטים" in the brand (gradient-border) button */ ''}<span class="btn btn-brand btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לפרטים${ic('chevron-left', 'size-4')}</span>
       </div>
     </div>
   </article>`;

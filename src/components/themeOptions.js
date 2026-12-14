@@ -115,7 +115,7 @@ const relatedPreview = (id) => `
 /* Carousel card style (design block): same component as the category grid, compact or full variant. */
 export const CARDS = [
   { id: 'compact', label: 'קומפקטי', note: 'תמונה, כותרת, מחיר ו"לפרטים"' },
-  { id: 'full', label: 'מלא, כמו בעמוד קטגוריה', note: 'ברירת מחדל · שתי שורות תיאור, שווי שוק וכפתור "לרכישה"' },
+  { id: 'full', label: 'מלא, כמו בעמוד קטגוריה', note: 'ברירת מחדל · שתי שורות תיאור, שווי שוק וכפתור "לפרטים"' },
 ];
 const cardPreview = (id) => `
   <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen theme-preview__cards">
