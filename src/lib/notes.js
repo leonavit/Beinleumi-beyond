@@ -110,13 +110,23 @@ function anchorAt(x, y, target) {
 }
 /* Popups: a note made inside an open dialog (#modal-root) belongs to that popup — `ctx` = "modal:<id>" (from the dialog's
    aria-labelledby "<id>-title"), shown on the popup whenever it is open, from any page. */
-const openDialog = () => document.querySelector('#modal-root [role="dialog"]');
-const dialogCtx = (dlg) => { const id = (dlg?.getAttribute('aria-labelledby') || '').replace(/-title$/, ''); return id ? `modal:${id}` : null; };
+/* The same goes for menus that open over the page (mega menu, categories dropdown, user menu, popovers): "layer:<id>". */
+const LAYERS = '#modal-root [role="dialog"], #mega-menu, #cat-menu, #user-menu, [data-popover][id]';
+const LAYER_NAMES = { 'mega-menu': 'מגה מניו · קטגוריות', 'cat-menu': 'תפריט קטגוריות', 'user-menu': 'תפריט החשבון' };
+const dialogCtx = (dlg) => {
+  if (!dlg) return null;
+  if (dlg.matches('#modal-root [role="dialog"]')) { const id = (dlg.getAttribute('aria-labelledby') || '').replace(/-title$/, ''); return id ? `modal:${id}` : null; }
+  return dlg.id ? `layer:${dlg.id}` : null;
+};
+const isOpen = (el) => !el.hidden && !el.classList.contains('hidden') && el.getClientRects().length > 0;
+const openLayers = () => [...document.querySelectorAll(LAYERS)].filter(isOpen);
 function ctxOf(target) {
-  const dlg = target.closest?.('#modal-root [role="dialog"]');
+  const dlg = target.closest?.(LAYERS);
   if (!dlg) return { ctx: null, ctxTitle: null };
-  return { ctx: dialogCtx(dlg), ctxTitle: (dlg.querySelector('h2')?.textContent || 'פופאפ').trim() };
+  const title = dlg.matches('#modal-root [role="dialog"]') ? (dlg.querySelector('h2')?.textContent || 'פופאפ') : (LAYER_NAMES[dlg.id] || dlg.getAttribute('aria-label') || 'תפריט');
+  return { ctx: dialogCtx(dlg), ctxTitle: title.trim() };
 }
+const ctxLabel = (n) => (n.ctx?.startsWith('layer:') ? n.ctxTitle : `פופאפ · ${n.ctxTitle || ''}`);
 
 /* Which layout a note is for (required when saving): desktop ≥ 1024px, mobile below. */
 const SCOPES = [['desktop', 'דסקטופ'], ['mobile', 'ניידים'], ['both', 'גם וגם']];
@@ -150,7 +160,7 @@ function openCompose({ x, y, target, edit }) {
       <p class="mt-1 hidden text-xs text-danger" data-note-scope-err>יש לבחור עבור איזו תצוגה ההערה</p>
     </fieldset>
     <div class="mt-3 flex items-center justify-between gap-2">
-      <span class="truncate text-xs text-ink-3">${draft.ctx ? `פופאפ · ${esc(draft.ctxTitle)}` : esc(draft.title)}</span>
+      <span class="truncate text-xs text-ink-3">${draft.ctx ? esc(ctxLabel(draft)) : esc(draft.title)}</span>
       <span class="flex gap-2"><button type="button" class="btn btn-ghost btn-sm" data-note-cancel>ביטול</button><button type="button" class="btn btn-primary btn-sm" data-note-save>שמירה</button></span>
     </div>`;
   document.body.append(box);
@@ -196,7 +206,7 @@ function pinPos(n) {
 const pinHtml = (n, i, p) => `<button type="button" class="note-pin ${n.status === 'done' ? 'is-done' : ''}" style="left:${p.left}px;top:${p.top}px" data-note-pin="${esc(n.id)}" aria-label="הערה ${i + 1}: ${esc(n.text.slice(0, 60))}">${i + 1}</button>`;
 export function renderPins() {
   document.getElementById('note-pins')?.remove();
-  document.getElementById('note-pins-modal')?.remove();
+  document.querySelectorAll('.note-pins-layer').forEach((l) => l.remove());
   if (!on() || pinsHidden()) return;
   const all = notes.map((n, i) => ({ n, i }));
   const here = all.filter(({ n }) => !n.ctx && n.path === path() && showsHere(n));
@@ -206,13 +216,16 @@ export function renderPins() {
     layer.innerHTML = here.map(({ n, i }) => pinHtml(n, i, pinPos(n))).join('');
     document.body.append(layer);
   }
-  // popup notes: drawn inside the open dialog, above its content, at the element's spot (re-drawn on scroll / resize)
-  const dlg = openDialog(); const ctx = dialogCtx(dlg);
+  // popup / menu notes: drawn inside each open dialog or menu, above its content, at the element's spot (re-drawn on scroll / resize)
+  for (const dlg of openLayers()) {
+  const ctx = dialogCtx(dlg);
   const inPopup = ctx ? all.filter(({ n }) => n.ctx === ctx && showsHere(n)) : [];
   if (inPopup.length) {
+    if (getComputedStyle(dlg).position === 'static') dlg.style.position = 'relative';
     const box = dlg.getBoundingClientRect();
     const layer = document.createElement('div');
-    layer.id = 'note-pins-modal';
+    layer.className = 'note-pins-layer';
+    if (dlg.matches('#modal-root [role="dialog"]')) layer.id = 'note-pins-modal';
     // a popup can change its content (e.g. כניסה / הרשמה tabs): a note whose element is not shown right now waits for it
     layer.innerHTML = inPopup.map(({ n, i }) => {
       const el = find(n.selector); if (!el || !el.getClientRects().length) return '';
@@ -220,6 +233,7 @@ export function renderPins() {
       return pinHtml(n, i, { left: r.left - box.left + r.width * n.ox, top: r.top - box.top + r.height * n.oy });
     }).join('');
     dlg.append(layer);
+  }
   }
 }
 function openPin(id, btn) {
@@ -295,7 +309,7 @@ async function exportCsv() {
 
 function panelHtml() {
   const groups = {};
-  notes.forEach((n, i) => { const k = n.ctx || n.path; (groups[k] ||= { title: n.ctx ? `פופאפ · ${n.ctxTitle || ''}` : n.title, popup: !!n.ctx, items: [] }).items.push({ n, i }); });
+  notes.forEach((n, i) => { const k = n.ctx || n.path; (groups[k] ||= { title: n.ctx ? ctxLabel(n) : n.title, popup: !!n.ctx, items: [] }).items.push({ n, i }); });
   const open = notes.filter((n) => n.status !== 'done').length;
   return `
     <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
@@ -386,7 +400,7 @@ export function initNotes() {
     justDragged = true; setTimeout(() => { justDragged = false; }, 0);
     d.pin.classList.remove('is-dragging');
     // the element under the drop point, looking through the pins layer
-    const layers = ['note-pins', 'note-pins-modal'].map((id) => document.getElementById(id)).filter(Boolean);
+    const layers = [document.getElementById('note-pins'), ...document.querySelectorAll('.note-pins-layer')].filter(Boolean);
     layers.forEach((l) => { l.style.display = 'none'; });
     const target = document.elementFromPoint(ev.clientX, ev.clientY) || document.body;
     layers.forEach((l) => { l.style.display = ''; });
@@ -430,6 +444,10 @@ export function initNotes() {
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderPins, 150); });
   const mr = document.getElementById('modal-root');
   if (mr) new MutationObserver(() => { clearTimeout(t); t = setTimeout(renderPins, 60); }).observe(mr, { childList: true });
+  // menus open / close by class or hidden: re-draw their pins
+  new MutationObserver((list) => {
+    if (list.some((m) => m.target.matches?.(LAYERS))) { clearTimeout(t); t = setTimeout(renderPins, 60); setTimeout(renderPins, 750); } // again after the open animation
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   let raf = 0; document.addEventListener('scroll', (ev) => { if (ev.target instanceof Element && ev.target.closest('#modal-root')) { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderPins); } }, true);
   renderPanel();
   connectDb();

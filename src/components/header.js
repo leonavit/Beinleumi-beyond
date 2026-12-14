@@ -318,7 +318,7 @@ function bindHeader() {
       if (ev.target.closest('[data-cat-toggle]')) toggle(panel.classList.contains('hidden'));
       else if (ev.target.closest('[data-cat-link]')) toggle(false);
     });
-    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-cat-menu], #mega-menu')) toggle(false); });
+    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-cat-menu], #mega-menu, #note-compose, .note-pin')) toggle(false); });
     cm.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { toggle(false); qs('[data-cat-toggle]').focus(); } });
   }
   const um = qs('[data-user-menu]');
@@ -327,7 +327,7 @@ function bindHeader() {
       if (ev.target.closest('[data-user-toggle]')) openUserMenu(qs('#user-menu').classList.contains('hidden'));
       else if (ev.target.closest('[data-user-link]')) openUserMenu(false);
     });
-    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-user-menu]')) openUserMenu(false); });
+    document.addEventListener('click', (ev) => { if (!ev.target.closest('[data-user-menu], #note-compose, .note-pin')) openUserMenu(false); });
     um.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { openUserMenu(false); qs('[data-user-toggle]').focus(); } });
   }
   qs('#drawer').addEventListener('click', (ev) => {

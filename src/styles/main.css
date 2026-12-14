@@ -586,8 +586,8 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
    the content column on the right is 1fr, so it gives up the same 150px. */
 @media (min-width: 1280px) { html[data-ppanel="wide"] .product-layout { grid-template-columns: minmax(0, 1fr) 530px; } }
 
-#note-pins-modal { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
-#note-pins-modal .note-pin { pointer-events: auto; }
+.note-pins-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.note-pins-layer .note-pin { pointer-events: auto; }
 
 /* Theme Options → סגנון התחברות → כמו אתר הבנק */
 .modal-bank { background: #18285f; color: #fff; }

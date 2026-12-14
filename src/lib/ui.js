@@ -167,6 +167,7 @@ export function initGlobalUI() {
     const t = ev.target;
     const popTrigger = t.closest('[data-pop]');
     if (popTrigger) { ev.preventDefault(); togglePopover(popTrigger); return; }
+    if (t.closest('#note-compose, .note-pin')) return; // review notes on an open menu keep it open
     if (!t.closest('[data-popover]')) closePopovers();
     if (t.closest('[data-popover] a')) closePopovers();
 
