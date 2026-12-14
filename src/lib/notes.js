@@ -64,7 +64,18 @@ async function put(n) {
 async function remove(id) {
   notes = notes.filter((x) => x.id !== id);
   saveLocal(); renderPins(); renderPanel();
-  if (db) await db.doc(`notes/${id}`).delete().catch(() => {});
+  if (db) await db.doc(`notes/${id}`).delete().catch(() => toast('המחיקה מהמאגר המשותף נכשלה', { icon: 'triangle-alert' }));
+}
+
+/* Two-step delete: the first press turns the button into "למחוק? לחיצה נוספת" for 4 s. window.confirm() can't be used —
+   the claude.ai artifact frame blocks dialogs, so confirm() returns false at once and nothing was ever deleted. */
+function armDelete(btn, run) {
+  if (btn.dataset.armed) { run(); return; }
+  btn.dataset.armed = '1';
+  const label = btn.textContent;
+  btn.textContent = 'למחוק? לחיצה נוספת';
+  btn.classList.add('text-danger', 'font-bold');
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = label; btn.classList.remove('font-bold'); } }, 4000);
 }
 
 /* ---------- compose popup ---------- */
@@ -158,7 +169,7 @@ function openPin(id, btn) {
   const r = btn.getBoundingClientRect(); const w = box.offsetWidth;
   box.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8)}px`;
   box.style.top = `${r.bottom + box.offsetHeight + 12 > innerHeight ? Math.max(8, r.top - box.offsetHeight - 8) : r.bottom + 8}px`;
-  box.querySelector('[data-note-del]').addEventListener('click', () => { if (confirm('למחוק את ההערה?')) { remove(n.id); closeCompose(); } });
+  box.querySelector('[data-note-del]').addEventListener('click', (ev) => armDelete(ev.currentTarget, () => { remove(n.id); closeCompose(); }));
   box.querySelector('[data-note-toggle]').addEventListener('click', () => { put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); closeCompose(); });
   box.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeCompose(); });
   box.querySelector('button').focus();
@@ -274,7 +285,7 @@ export function initNotes() {
     const t = ev.target.closest('[data-notes-toggle]');
     if (t) { const n = notes.find((x) => x.id === t.dataset.notesToggle); if (n) put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); return; }
     const d = ev.target.closest('[data-notes-del]');
-    if (d && confirm('למחוק את ההערה?')) { remove(d.dataset.notesDel); return; }
+    if (d) { armDelete(d, () => remove(d.dataset.notesDel)); return; }
     if (!ev.target.closest('#note-compose')) closeCompose();
   });
   document.addEventListener('change', async (ev) => {
