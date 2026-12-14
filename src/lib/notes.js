@@ -18,6 +18,9 @@ let db = null;
 let unsub = null;
 
 const on = () => get().config.notes !== 'off';
+/* Eye toggle under the yellow tab: hide / show the pins on the page (remembered per browser). */
+const HIDE = 'beyond-notes-pins-hidden';
+const pinsHidden = () => localStorage.getItem(HIDE) === '1';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const path = () => (location.hash || '#/').split('?')[0];
 const uid = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
@@ -153,6 +156,7 @@ function openCompose({ x, y, target }) {
     const text = ta.value.trim();
     if (!text) { ta.focus(); return; }
     const scope = opts.find((o) => o.checked)?.value;
+    if (scope) localStorage.setItem(HIDE, '0');
     if (!scope) { box.querySelector('[data-note-scope-err]').classList.remove('hidden'); opts[0].focus(); return; }
     const author = box.querySelector('[data-note-author]').value.trim();
     localStorage.setItem(NAME, author);
@@ -179,7 +183,7 @@ function pinPos(n) {
 }
 export function renderPins() {
   document.getElementById('note-pins')?.remove();
-  if (!on()) return;
+  if (!on() || pinsHidden()) return;
   const here = notes.map((n, i) => ({ n, i })).filter(({ n }) => n.path === path() && showsHere(n));
   if (!here.length) return;
   const layer = document.createElement('div');
@@ -296,6 +300,16 @@ function renderPanel() {
   if (b) b.textContent = notes.filter((n) => n.status !== 'done').length || '';
   const fab = document.getElementById('notes-fab');
   if (fab) fab.hidden = !on();
+  const eye = document.getElementById('notes-eye');
+  if (eye) {
+    eye.hidden = !on();
+    const hidden = pinsHidden();
+    eye.setAttribute('aria-pressed', String(hidden));
+    eye.setAttribute('aria-label', hidden ? 'הצגת הבועות על העמוד' : 'הסתרת הבועות מהעמוד');
+    eye.title = eye.getAttribute('aria-label');
+    eye.innerHTML = ic(hidden ? 'eye-off' : 'eye', 'size-4');
+    refreshIcons(eye);
+  }
 }
 function openPanel(show) {
   const p = document.getElementById('notes-panel');
@@ -309,6 +323,7 @@ export function initNotes() {
   notes = loadLocal(); sortNotes();
   document.body.insertAdjacentHTML('beforeend', `
     <button type="button" id="notes-fab" class="notes-fab" aria-label="הערות" aria-expanded="false" aria-controls="notes-panel">${ic('message-square-text', 'size-5')}<span data-notes-count class="notes-fab__count empty:hidden"></span></button>
+    <button type="button" id="notes-eye" class="notes-eye" aria-pressed="false"></button>
     <div id="notes-panel" class="notes-panel" hidden><div class="notes-panel__backdrop" data-notes-close></div><aside class="notes-panel__body" role="dialog" aria-label="הערות"></aside></div>`);
   refreshIcons(document.getElementById('notes-fab'));
 
@@ -349,6 +364,12 @@ export function initNotes() {
   document.addEventListener('click', (ev) => {
     const pin = ev.target.closest('[data-note-pin]');
     if (pin) { ev.preventDefault(); if (!justDragged) openPin(pin.dataset.notePin, pin); return; }
+    if (ev.target.closest('#notes-eye')) {
+      localStorage.setItem(HIDE, pinsHidden() ? '0' : '1');
+      closeCompose(); renderPins(); renderPanel();
+      toast(pinsHidden() ? 'הבועות הוסתרו · ההערות שמורות' : 'הבועות מוצגות');
+      return;
+    }
     if (ev.target.closest('#notes-fab')) { openPanel(document.getElementById('notes-panel').hidden); return; }
     if (ev.target.closest('[data-notes-close]')) { openPanel(false); return; }
     if (ev.target.closest('[data-notes-go]')) { openPanel(false); return; }
