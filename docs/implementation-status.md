@@ -696,3 +696,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.42 — Account pages: right-hand navigation
 - The user-menu pages (ארנק דיגיטלי, היסטוריית הזמנות, המועדפים שלי, ההודעות שלי, פרטים אישיים) get a navigation bar on the right (desktop, ≥1024px) with the same greeting, pages, icons, counters and "להתנתק" as the header user menu. The current page is bold and highlighted. It shows only when logged in, and not when the old personal right column (Theme Options → layout) is on.
+
+## v7.43 — Mall hero slide: full-width panorama
+- New photos for hero slide 2 in the same V2 style (pastel, marble podiums, gold accents), with the appliances spread across the whole width like slides 1 and 3; the light fade covers the right side under the text. `catalog/hero-c2-{800,1600}.webp` (16:9) and `catalog/hero-c2-wide-{1600,2400}.webp` (3:1) are separate shots made for each ratio.
