@@ -106,7 +106,12 @@ function groupedCategory(c, query) {
   const cols = collectionsOf(c.slug);
   const active = c.groups.find((g) => g.id === query.group);
   const inGroup = (g) => cols.filter((x) => x.group === g.id);
-  const tabs = `
+  // Theme Options → קניון המוצרים: big group buttons with icons (default) or the same chips as the other categories
+  const chips = get().config.mallTabs === 'chips';
+  const tabs = chips ? `
+    <nav class="mb-6" aria-label="קבוצות מוצרים"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+      ${[{ id: '', name: 'הכול' }, ...c.groups].map((g) => `<li class="shrink-0"><a href="#/category/${c.slug}${g.id ? `?group=${g.id}` : ''}" ${(active?.id || '') === g.id ? 'aria-current="page"' : ''} class="chip aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">${e(g.name)}<span class="text-xs opacity-60">${g.id ? inGroup(g).length : cols.length}</span></a></li>`).join('')}
+    </ul></nav>` : `
     <nav class="sticky top-[var(--header-offset,var(--header-h))] z-30 -mx-[var(--gutter)] mb-8 border-b border-line bg-canvas/95 px-[var(--gutter)] py-3 backdrop-blur lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0" aria-label="קבוצות מוצרים">
       <ul class="hscroll lg:flex-wrap lg:overflow-visible">
         ${[{ id: '', name: 'הכול', icon: 'layout-grid' }, ...c.groups].map((g) => {

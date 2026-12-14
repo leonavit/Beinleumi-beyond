@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', carouselCount: 'on', productPanel: 'wide', mallTabs: 'pills', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -196,6 +196,25 @@ const BLOCKS = [
           <label class="theme-option">
             <input type="radio" name="theme-slider" value="${o.id}" class="sr-only" data-theme="slider" ${cur === o.id ? 'checked' : ''}>
             ${sliderPreview(o.id)}
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">קניון המוצרים · פס הקבוצות</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">סגנון פס הקבוצות בעמוד קניון המוצרים</legend>
+        ${[
+          { id: 'pills', label: 'כפתורים גדולים עם אייקון', note: 'ברירת מחדל · מעל הקרוסלות, נצמד למעלה בנייד' },
+          { id: 'chips', label: 'V2 · צ׳יפים כמו בשאר הקטגוריות', note: 'אותו גודל ועיצוב כמו בסינון של מתחם האוכל והצגות ומופעים, בלי אייקונים' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-malltabs" value="${o.id}" class="sr-only" data-theme="mallTabs" ${(get().config.mallTabs === 'chips' ? 'chips' : 'pills') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;align-items:center;gap:3px;padding:0 6px">
+              ${[0, 1, 2].map((i) => `<span style="flex:1;border-radius:999px;height:${o.id === 'pills' ? 12 : 8}px;${i ? 'border:1px solid #b9c2d6;background:#fff' : 'background:#18285f'}"></span>`).join('')}
+            </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
               <span class="block text-sm text-ink-2">${o.note}</span>
