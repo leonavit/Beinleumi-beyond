@@ -703,3 +703,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.44 — Mall hero slide: original composition + more products on the right
 - Back to the original V2 "electric" shot (fridge, washer, vacuum, laptop, mixer… on marble podiums), unchanged on the left, now continued to the right with the V2 "electronics" shot (tablet, phone, headphones, earbuds, watch, speaker, power bank), tone-matched and blended at the seam, so the products spread across the slide under the light fade. Replaces the single-row panorama of v7.43.
 - Generator: `python3 tools/hero-mall-panorama.py` (reads the two square source shots; writes the 16:9 and 3:1 images).
+- v7.45: the added electronics are scaled to 62% and stand on the floor line, so the tablet and phone are smaller than the washing machine; the space above them is the shot's own blurred wall tone.
