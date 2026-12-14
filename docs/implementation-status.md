@@ -752,3 +752,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.59 — One CTA on item cards
 - Client request: every item card shows the same button — "לפרטים" with the brand (gradient-border) style that "לרכישה" had. Previously priced items said "לרכישה" and the rest had a plain grey "לפרטים".
+
+## v7.60 — Product photo gallery (demo)
+- Product page: when a product has `gallery: [{ img, credit, source }]` (2+ photos) the single image becomes a slider — swipe / scroll-snap, arrows (hidden at the ends), a "1 / 3" counter, dots (active = wide yellow), and a thumbnail row under the photo (active thumbnail outlined). Arrow keys work on the focused slider. The credit line follows the current photo.
+- Demo in קניון המוצרים: LG StanbyME 2 (mp-270856, טלוויזיות) — 3 LG Electronics press photos (Flickr LGEPR, CC BY 2.0, found via Openverse), square-cropped by `scripts/build_gallery.py` (originals in `scripts/source/gallery/`). They replace the earlier generic Unsplash TV photo; the card uses the first one.
+- For production: the product feed needs an images array per product; the page shows the slider when there are 2+ images and the single image otherwise.

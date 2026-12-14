@@ -621,3 +621,24 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
 /* Theme Options → לוגו לבן קטן בתוך הפוטר (off by default) */
 html:not([data-footsmall="on"]) .footer-small-logo { display: none; }
 html:not([data-footsmall="on"]) .footer-small-logo + nav { padding-top: 2.5rem; }
+
+/* Product page photo gallery (product.gallery) */
+.pgal__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pgal__track::-webkit-scrollbar { display: none; }
+.pgal__track:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.pgal__slide { flex: 0 0 100%; aspect-ratio: 1; scroll-snap-align: start; background: #fff; }
+.pgal__arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px;
+  background: rgb(255 255 255 / .92); color: var(--color-primary); box-shadow: 0 2px 10px rgb(24 40 95 / .2); transition: opacity .15s, background-color .15s; }
+.pgal__arrow:hover { background: #fff; }
+.pgal__arrow:disabled { opacity: 0; pointer-events: none; }
+.pgal__arrow--prev { inset-inline-start: .625rem; }
+.pgal__arrow--next { inset-inline-end: .625rem; }
+.pgal__count { position: absolute; top: .625rem; inset-inline-start: .625rem; padding: .125rem .5rem; border-radius: 999px; background: rgb(24 40 95 / .75); color: #fff; font-size: .75rem; font-weight: 600; direction: ltr; }
+.pgal__dots { position: absolute; bottom: .75rem; inset-inline: 0; display: flex; justify-content: center; gap: .375rem; pointer-events: none; }
+.pgal__dot { width: .5rem; height: .5rem; border-radius: 999px; background: rgb(255 255 255 / .7); box-shadow: 0 0 0 1px rgb(24 40 95 / .25); transition: width .2s, background-color .2s; }
+.pgal__dot.is-on { width: 1.25rem; background: #fbbc2c; }
+.pgal__thumbs { display: flex; gap: .5rem; margin-top: .625rem; overflow-x: auto; scrollbar-width: none; }
+.pgal__thumb { flex: 0 0 3.75rem; height: 3.75rem; overflow: hidden; border-radius: .5rem; opacity: .6; outline: 2px solid transparent; outline-offset: 1px; transition: opacity .15s, outline-color .15s; }
+.pgal__thumb:hover { opacity: .9; }
+.pgal__thumb[aria-selected="true"] { opacity: 1; outline-color: var(--color-primary); }
+@media (prefers-reduced-motion: reduce) { .pgal__track { scroll-behavior: auto; } }

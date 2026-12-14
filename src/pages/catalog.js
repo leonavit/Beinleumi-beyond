@@ -290,6 +290,51 @@ function fillDesc(p) {
   });
 }
 
+/* Product photo gallery (product.gallery: [{ img, credit, source }]): swipeable slides, arrows, dots, thumbnails and a counter. */
+function gallery(p) {
+  const n = p.gallery.length;
+  return `<figure class="pgal" data-gallery>
+    <div class="relative overflow-hidden rounded-xl ring-1 ring-line">
+      <div class="pgal__track" tabindex="0" role="region" aria-roledescription="קרוסלה" aria-label="תמונות המוצר · ${n} תמונות" data-gal-track>
+        ${p.gallery.map((g, i) => `<div class="pgal__slide" role="group" aria-roledescription="שקופית" aria-label="תמונה ${i + 1} מתוך ${n}" data-gal-slide="${i}">
+          <img src="${g.img}-800.webp" alt="${i ? '' : e(p.title)}" ${i ? 'loading="lazy"' : ''} decoding="async" width="800" height="800" class="size-full object-cover" /></div>`).join('')}
+      </div>
+      <button type="button" class="pgal__arrow pgal__arrow--prev" aria-label="התמונה הקודמת" data-gal-prev>${ic('chevron-right', 'size-5')}</button>
+      <button type="button" class="pgal__arrow pgal__arrow--next" aria-label="התמונה הבאה" data-gal-next>${ic('chevron-left', 'size-5')}</button>
+      <span class="pgal__count" aria-live="polite" data-gal-count>1 / ${n}</span>
+      <div class="pgal__dots" aria-hidden="true">${p.gallery.map((_, i) => `<span class="pgal__dot ${i ? '' : 'is-on'}" data-gal-dot="${i}"></span>`).join('')}</div>
+    </div>
+    <div class="pgal__thumbs" role="tablist" aria-label="בחירת תמונה">
+      ${p.gallery.map((g, i) => `<button type="button" role="tab" class="pgal__thumb" aria-selected="${!i}" aria-label="תמונה ${i + 1}" data-gal-go="${i}"><img src="${g.img}-800.webp" alt="" loading="lazy" decoding="async" class="size-full object-cover" /></button>`).join('')}
+    </div>
+    <figcaption class="mt-1.5 text-[11px] text-ink-3" data-gal-credit>צילום: <a href="${e(p.gallery[0].source)}" target="_blank" rel="noopener" class="underline">${e(p.gallery[0].credit)}</a></figcaption>
+  </figure>`;
+}
+function bindGallery(p) {
+  const root = document.querySelector('[data-gallery]'); if (!root) return;
+  const track = root.querySelector('[data-gal-track]'); const slides = [...root.querySelectorAll('[data-gal-slide]')];
+  let cur = 0;
+  const show = (i) => {
+    cur = i;
+    root.querySelector('[data-gal-count]').textContent = `${i + 1} / ${slides.length}`;
+    root.querySelectorAll('[data-gal-dot]').forEach((d, k) => d.classList.toggle('is-on', k === i));
+    root.querySelectorAll('[data-gal-go]').forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    const g = p.gallery[i]; root.querySelector('[data-gal-credit]').innerHTML = `צילום: <a href="${e(g.source)}" target="_blank" rel="noopener" class="underline">${e(g.credit)}</a>`;
+    root.querySelector('[data-gal-prev]').disabled = i === 0; root.querySelector('[data-gal-next]').disabled = i === slides.length - 1;
+  };
+  const go = (i) => { const k = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[k].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); show(k); };
+  // swiping: the slide that fills most of the frame becomes current
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting && en.intersectionRatio > 0.6) show(+en.target.dataset.galSlide); }), { root: track, threshold: [0.6] });
+  slides.forEach((s) => io.observe(s));
+  root.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-gal-prev]')) go(cur - 1);
+    else if (ev.target.closest('[data-gal-next]')) go(cur + 1);
+    else { const t = ev.target.closest('[data-gal-go]'); if (t) go(+t.dataset.galGo); }
+  });
+  track.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + 1); } if (ev.key === 'ArrowRight') { ev.preventDefault(); go(cur - 1); } });
+  show(0);
+}
+
 export function productPage({ params }) {
   const p = byId(params.id);
   if (!p) return { html: notFound() };
@@ -314,7 +359,7 @@ export function productPage({ params }) {
     <div class="product-layout grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:grid-rows-[auto_1fr]">
       <div class="min-w-0 xl:col-start-1 xl:row-start-1">
         <div class="grid gap-6 md:grid-cols-[minmax(0,320px)_1fr] md:items-start">
-          <figure><div class="overflow-hidden rounded-xl ring-1 ring-line">${pimg(p, 'aspect-square', '(min-width: 768px) 320px, 100vw')}</div>${p.imgStock ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">תמונה להמחשה${p.imgCredit ? ` · ${e(p.imgCredit)}` : ''}</figcaption>` : ''}${p.imgWeb ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">מקור התמונה: ${e(new URL(p.imgSource).hostname.replace(/^www\./, ''))}</figcaption>` : ''}${p.webItem ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">פריט להמחשה מאתר ${e(new URL(p.source).hostname.replace(/^www\./, ''))} · עדיין לא הטבה במועדון, המחיר משוער</figcaption>` : ''}</figure>
+          ${p.gallery?.length > 1 ? gallery(p) : `<figure><div class="overflow-hidden rounded-xl ring-1 ring-line">${pimg(p, 'aspect-square', '(min-width: 768px) 320px, 100vw')}</div>${p.imgStock ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">תמונה להמחשה${p.imgCredit ? ` · ${e(p.imgCredit)}` : ''}</figcaption>` : ''}${p.imgWeb ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">מקור התמונה: ${e(new URL(p.imgSource).hostname.replace(/^www\./, ''))}</figcaption>` : ''}${p.webItem ? `<figcaption class="mt-1.5 text-[11px] text-ink-3">פריט להמחשה מאתר ${e(new URL(p.source).hostname.replace(/^www\./, ''))} · עדיין לא הטבה במועדון, המחיר משוער</figcaption>` : ''}</figure>`}
           <div>
             <h1 class="h1">${e(p.title)}</h1>
             ${p.short ? `<p class="mt-2 text-lg text-ink-2">${e(p.short)}</p>` : ''}
@@ -349,7 +394,7 @@ export function productPage({ params }) {
         <button class="btn btn-primary px-6" data-action="add-cart" data-id="${p.id}" data-buy tabindex="-1">הוספה לסל</button>
       </div>
     </div>` : ''}`;
-  return { html, bottom: band && relatedHtml ? `<div class="related-band"><div class="container-x py-8 md:py-10">${relatedHtml}</div></div>` : '', after: () => { bindProduct(p); fillDesc(p); } };
+  return { html, bottom: band && relatedHtml ? `<div class="related-band"><div class="container-x py-8 md:py-10">${relatedHtml}</div></div>` : '', after: () => { bindProduct(p); fillDesc(p); bindGallery(p); } };
 }
 
 function bindProduct() {
