@@ -740,3 +740,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Review notes can be edited: "עריכה" on the pin's popover and in the notes panel opens the same form filled in (text, name, desktop / mobile). The note keeps its place and status; it shows "נערכה".
 - Footer: removed "אבטיפוס Greybox — כל הנתונים פיקטיביים" (only "© 2026 Beyond" remains).
 - Notes on menus: like popups, a note added inside an open menu — mega menu, categories dropdown, user menu, popovers — belongs to it (`ctx: "layer:<id>"`) and its pin shows on the menu whenever it is open. Writing the note no longer closes the menu (clicks in the note form / on pins are ignored by the menus' click-outside handlers). Panel group: "מגה מניו · קטגוריות" etc.
+
+## v7.57 — Small footer logo off by default
+- The small white BEYOND logo inside the footer is hidden by default. Theme Options → הגדרות עיצוב (footer settings) → checkbox "לוגו לבן קטן בתוך הפוטר" (`footerSmallLogo`, default `off`) shows it. themeVer 23 moves saved states to off.

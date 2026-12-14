@@ -20,7 +20,7 @@ export function footer() {
   <footer class="mt-16 bg-primary text-ink-inverse">
     ${footerWordmark()}
     <div class="brand-line"></div>
-    <div class="container-x pt-10">${logo('', { invert: true })}</div>
+    <div class="footer-small-logo container-x pt-10">${logo('', { invert: true })}</div>
     <nav class="container-x grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-8 sm:grid-cols-3 lg:grid-cols-6" aria-label="קטגוריות BEYOND">
       ${categories.map(col).join('')}
     </nav>

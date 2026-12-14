@@ -617,3 +617,7 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
 .bank-alt { margin-top: -1.25rem; text-align: center; font-size: .875rem; color: #d6dcea; }
 .bank-alt button { color: #fbbc2c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) { .modal-bank > div:first-child { padding: 1.25rem 1.25rem .25rem; } .modal-bank > div:nth-child(2) { padding: .75rem 1.25rem 1.5rem; } .modal-bank h2 { font-size: 1.25rem; } .modal-bank .modal-sub { font-size: .875rem; white-space: nowrap; } .modal-bank__avatar { width: 3.25rem; height: 3.25rem; } }
+
+/* Theme Options → לוגו לבן קטן בתוך הפוטר (off by default) */
+html:not([data-footsmall="on"]) .footer-small-logo { display: none; }
+html:not([data-footsmall="on"]) .footer-small-logo + nav { padding-top: 2.5rem; }

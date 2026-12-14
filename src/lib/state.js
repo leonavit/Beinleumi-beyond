@@ -23,6 +23,7 @@ const defaults = () => ({
     favs: 'on',             // off | on — favorites (heart on cards + personal area) (Theme Options → חשבון משתמש)
     auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'on',    // on (default) | off — item count in brackets after carousel titles (Theme Options)
+    footerSmallLogo: 'off', // off | on — small white BEYOND logo inside the footer (Theme Options)
     footerLogo: 'on',       // off | on — BEYOND wordmark peeking above the footer (Theme Options)
     productPanel: 'wide', // default | wide (wide is the default since v7.54) — product page purchase panel 380 / 530px on xl (Theme Options → הגדרות פריסה)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
@@ -46,7 +47,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 22,
+    themeVer: 23,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -85,6 +86,7 @@ function load() {
     if (s.config && s.config.themeVer < 20) Object.assign(s.config, { mallMobile: 'carousel', themeVer: 20 }); // v7.31: mall peek carousel is the mobile default
     if (s.config && s.config.themeVer < 21) Object.assign(s.config, { drawerCats: 'tiles', themeVer: 21 }); // v7.32: category tiles are the mobile menu default
     if (s.config && s.config.themeVer < 22) Object.assign(s.config, { productPanel: 'wide', themeVer: 22 }); // v7.54: wide product purchase panel is the default
+    if (s.config && s.config.themeVer < 23) Object.assign(s.config, { footerSmallLogo: 'off', themeVer: 23 }); // v7.57: small white footer logo hidden by default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

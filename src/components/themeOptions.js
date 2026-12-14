@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -524,6 +524,13 @@ const BLOCKS = [
             <span class="theme-option__check">${ic('check', 'size-4')}</span>
           </label>`).join('')}
       </fieldset>
+      <label class="theme-check mt-3">
+        <input type="checkbox" class="check" data-theme="footerSmallLogo" ${get().config.footerSmallLogo === 'on' ? 'checked' : ''}>
+        <span class="min-w-0 flex-1">
+          <span class="block font-bold">לוגו לבן קטן בתוך הפוטר</span>
+          <span class="block text-sm text-ink-2">הלוגו של BEYOND מעל רשימת הקטגוריות בפוטר. כבוי כברירת מחדל</span>
+        </span>
+      </label>
       <p class="mb-2 mt-5 text-sm font-bold">רקע לוגו · קטגוריות BEYOND</p>
       <fieldset class="space-y-2">
         <legend class="sr-only">רקע לוגו באזור קטגוריות BEYOND</legend>
