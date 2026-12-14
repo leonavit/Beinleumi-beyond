@@ -95,16 +95,28 @@ function armDelete(btn, run) {
   setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = label; btn.classList.remove('font-bold'); } }, 4000);
 }
 
+/* Where a note sits: the element under the point plus the point's offset inside it (and a page fallback). */
+function anchorAt(x, y, target) {
+  const r = target.getBoundingClientRect();
+  return {
+    selector: selectorOf(target),
+    ox: r.width ? +((x - r.left) / r.width).toFixed(4) : 0, oy: r.height ? +((y - r.top) / r.height).toFixed(4) : 0,
+    px: +((x + scrollX) / document.documentElement.scrollWidth).toFixed(4), py: Math.round(y + scrollY),
+    snippet: (target.innerText || target.getAttribute('aria-label') || target.alt || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+  };
+}
+/* Which layout a note is for (required when saving): desktop ≥ 1024px, mobile below. */
+const SCOPES = [['desktop', 'דסקטופ'], ['mobile', 'ניידים'], ['both', 'גם וגם']];
+const scopeLabel = (s) => (SCOPES.find(([k]) => k === s) || SCOPES[2])[1];
+const viewNow = () => (innerWidth >= 1024 ? 'desktop' : 'mobile');
+const showsHere = (n) => !n.scope || n.scope === 'both' || n.scope === viewNow();
+
 /* ---------- compose popup ---------- */
 function closeCompose() { document.getElementById('note-compose')?.remove(); }
 function openCompose({ x, y, target }) {
   closeCompose();
-  const r = target.getBoundingClientRect();
   const draft = {
-    path: path(), title: document.title.replace(/ · Beyond$/, ''), selector: selectorOf(target),
-    ox: r.width ? +((x - r.left) / r.width).toFixed(4) : 0, oy: r.height ? +((y - r.top) / r.height).toFixed(4) : 0,
-    px: +((x + scrollX) / document.documentElement.scrollWidth).toFixed(4), py: Math.round(y + scrollY),
-    snippet: (target.innerText || target.getAttribute('aria-label') || target.alt || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+    path: path(), title: document.title.replace(/ · Beyond$/, ''), ...anchorAt(x, y, target),
     device: innerWidth < 768 ? 'מובייל' : innerWidth < 1024 ? 'טאבלט' : 'דסקטופ',
   };
   const box = document.createElement('div');
@@ -116,6 +128,13 @@ function openCompose({ x, y, target }) {
     <p class="mb-2 flex items-center gap-2 text-sm font-bold">${ic('message-square-plus', 'size-4 text-primary')}הערה חדשה</p>
     <textarea class="input min-h-24 text-sm" placeholder="מה צריך לשנות כאן?" data-note-text></textarea>
     <input class="input mt-2 text-sm" placeholder="השם שלך (לא חובה)" value="${esc(localStorage.getItem(NAME) || '')}" data-note-author>
+    <fieldset class="mt-3">
+      <legend class="mb-1.5 text-xs font-bold">ההערה עבור <span class="text-danger">*</span></legend>
+      <div class="flex flex-wrap gap-2" data-note-scope>
+        ${SCOPES.map(([k, l]) => `<label class="note-scope"><input type="checkbox" class="check" value="${k}" data-note-scope-opt>${l}</label>`).join('')}
+      </div>
+      <p class="mt-1 hidden text-xs text-danger" data-note-scope-err>יש לבחור עבור איזו תצוגה ההערה</p>
+    </fieldset>
     <div class="mt-3 flex items-center justify-between gap-2">
       <span class="truncate text-xs text-ink-3">${esc(draft.title)} · ${esc(draft.device)}</span>
       <span class="flex gap-2"><button type="button" class="btn btn-ghost btn-sm" data-note-cancel>ביטול</button><button type="button" class="btn btn-primary btn-sm" data-note-save>שמירה</button></span>
@@ -127,12 +146,17 @@ function openCompose({ x, y, target }) {
   box.style.top = `${y + h + 16 > innerHeight ? Math.max(8, y - h - 12) : y + 12}px`;
   const ta = box.querySelector('[data-note-text]');
   ta.focus();
+  // one choice only: ticking one box clears the others ("גם וגם" is its own option)
+  const opts = [...box.querySelectorAll('[data-note-scope-opt]')];
+  opts.forEach((o) => o.addEventListener('change', () => { if (o.checked) opts.forEach((x) => { if (x !== o) x.checked = false; }); box.querySelector('[data-note-scope-err]').classList.add('hidden'); }));
   const save = () => {
     const text = ta.value.trim();
     if (!text) { ta.focus(); return; }
+    const scope = opts.find((o) => o.checked)?.value;
+    if (!scope) { box.querySelector('[data-note-scope-err]').classList.remove('hidden'); opts[0].focus(); return; }
     const author = box.querySelector('[data-note-author]').value.trim();
     localStorage.setItem(NAME, author);
-    put({ ...draft, id: uid(), text, author, status: 'open', createdAt: Date.now() });
+    put({ ...draft, id: uid(), text, author, scope, status: 'open', createdAt: Date.now() });
     closeCompose();
     toast(db ? 'ההערה נשמרה' : 'ההערה נשמרה בדפדפן הזה · אפשר לייצא ל־CSV מחלון ההערות');
   };
@@ -156,7 +180,7 @@ function pinPos(n) {
 export function renderPins() {
   document.getElementById('note-pins')?.remove();
   if (!on()) return;
-  const here = notes.map((n, i) => ({ n, i })).filter(({ n }) => n.path === path());
+  const here = notes.map((n, i) => ({ n, i })).filter(({ n }) => n.path === path() && showsHere(n));
   if (!here.length) return;
   const layer = document.createElement('div');
   layer.id = 'note-pins';
@@ -177,7 +201,8 @@ function openPin(id, btn) {
   box.setAttribute('aria-label', 'הערה');
   box.innerHTML = `
     <p class="whitespace-pre-wrap text-sm">${esc(n.text)}</p>
-    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')} · ${esc(n.device)}</p>
+    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')} · ${scopeLabel(n.scope)}</p>
+    <p class="mt-1 text-xs text-ink-3">אפשר לגרור את המספר למקום אחר</p>
     <div class="mt-3 flex justify-end gap-2">
       <button type="button" class="btn btn-ghost btn-sm" data-note-del>מחיקה</button>
       <button type="button" class="btn btn-secondary btn-sm" data-note-toggle>${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
@@ -193,10 +218,10 @@ function openPin(id, btn) {
 }
 
 /* ---------- panel: all notes, CSV export / import ---------- */
-const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
+const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['scope', 'עבור'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 function toCsv() {
-  const rows = notes.map((n) => COLS.map(([k]) => (k === 'createdAt' ? new Date(n.createdAt).toISOString() : k === 'status' ? (n.status === 'done' ? 'טופל' : 'פתוח') : n[k])).map(csvCell).join(','));
+  const rows = notes.map((n) => COLS.map(([k]) => (k === 'createdAt' ? new Date(n.createdAt).toISOString() : k === 'status' ? (n.status === 'done' ? 'טופל' : 'פתוח') : k === 'scope' ? scopeLabel(n.scope) : n[k])).map(csvCell).join(','));
   return '﻿' + [COLS.map(([, h]) => csvCell(h)).join(','), ...rows].join('\r\n');
 }
 function parseCsv(text) {
@@ -215,7 +240,8 @@ function parseCsv(text) {
   const keys = head.map((h) => (COLS.find(([, l]) => l === h) || COLS.find(([k]) => k === h) || [h])[0]);
   return body.filter((r) => r.some(Boolean)).map((r) => {
     const o = Object.fromEntries(keys.map((k, i) => [k, r[i] ?? '']));
-    return { ...o, status: o.status === 'טופל' || o.status === 'done' ? 'done' : 'open', createdAt: Date.parse(o.createdAt) || Date.now(),
+    const sc = { 'דסקטופ': 'desktop', 'ניידים': 'mobile', 'גם וגם': 'both' }[o.scope] || o.scope || 'both';
+    return { ...o, scope: ['desktop', 'mobile', 'both'].includes(sc) ? sc : 'both', status: o.status === 'טופל' || o.status === 'done' ? 'done' : 'open', createdAt: Date.parse(o.createdAt) || Date.now(),
       ox: +o.ox || 0, oy: +o.oy || 0, px: +o.px || 0, py: +o.py || 0, id: o.id || uid() };
   });
 }
@@ -254,7 +280,7 @@ function panelHtml() {
             <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
               <div class="flex items-start gap-2"><span class="note-pin note-pin--static ${n.status === 'done' ? 'is-done' : ''}">${i + 1}</span>
                 <p class="min-w-0 flex-1 whitespace-pre-wrap ${n.status === 'done' ? 'line-through' : ''}">${esc(n.text)}</p></div>
-              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')} · ${esc(n.device)}</p>
+              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')} · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}</p>
               <div class="mt-2 flex gap-3 text-xs">
                 <button type="button" class="btn-link" data-notes-toggle="${esc(n.id)}">${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
                 <button type="button" class="btn-link text-danger" data-notes-del="${esc(n.id)}">מחיקה</button>
@@ -292,9 +318,37 @@ export function initNotes() {
     ev.preventDefault();
     openCompose({ x: ev.clientX, y: ev.clientY, target: ev.target });
   });
+  let drag = null, justDragged = false;
+  document.addEventListener('pointerdown', (ev) => {
+    const pin = ev.target.closest('[data-note-pin]');
+    if (!pin || ev.button !== 0) return;
+    drag = { pin, id: pin.dataset.notePin, sx: ev.clientX, sy: ev.clientY, ox: parseFloat(pin.style.left), oy: parseFloat(pin.style.top), moved: false };
+    pin.setPointerCapture?.(ev.pointerId);
+  });
+  document.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    const dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
+    if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    if (!drag.moved) { drag.moved = true; closeCompose(); drag.pin.classList.add('is-dragging'); }
+    drag.pin.style.left = `${drag.ox + dx}px`; drag.pin.style.top = `${drag.oy + dy}px`;
+    ev.preventDefault();
+  });
+  document.addEventListener('pointerup', (ev) => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.moved) return;
+    justDragged = true; setTimeout(() => { justDragged = false; }, 0);
+    d.pin.classList.remove('is-dragging');
+    // the element under the drop point, looking through the pins layer
+    const layer = document.getElementById('note-pins'); if (layer) layer.style.display = 'none';
+    const target = document.elementFromPoint(ev.clientX, ev.clientY) || document.body;
+    if (layer) layer.style.display = '';
+    const n = notes.find((x) => x.id === d.id);
+    if (n) { put({ ...n, ...anchorAt(ev.clientX, ev.clientY, target) }); toast('מיקום ההערה עודכן'); }
+  });
   document.addEventListener('click', (ev) => {
     const pin = ev.target.closest('[data-note-pin]');
-    if (pin) { ev.preventDefault(); openPin(pin.dataset.notePin, pin); return; }
+    if (pin) { ev.preventDefault(); if (!justDragged) openPin(pin.dataset.notePin, pin); return; }
     if (ev.target.closest('#notes-fab')) { openPanel(document.getElementById('notes-panel').hidden); return; }
     if (ev.target.closest('[data-notes-close]')) { openPanel(false); return; }
     if (ev.target.closest('[data-notes-go]')) { openPanel(false); return; }
