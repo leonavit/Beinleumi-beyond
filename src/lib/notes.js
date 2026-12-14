@@ -21,6 +21,11 @@ const on = () => get().config.notes !== 'off';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const path = () => (location.hash || '#/').split('?')[0];
 const uid = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+/* Deleted ids are remembered (tombstones) so a note deleted here is never shown or written back by a later db snapshot. */
+const DEL = 'beyond-notes-deleted';
+const loadDeleted = () => { try { return new Set(JSON.parse(localStorage.getItem(DEL) || '[]')); } catch { return new Set(); } };
+const deleted = loadDeleted();
+const saveDeleted = () => { try { localStorage.setItem(DEL, JSON.stringify([...deleted].slice(-500))); } catch { /* ignore */ } };
 const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch { return []; } };
 const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(notes)); } catch { /* storage full / blocked */ } };
 const sortNotes = () => notes.sort((a, b) => a.createdAt - b.createdAt);
@@ -46,22 +51,34 @@ async function connectDb() {
     if (!db) return;
     unsub = db.collection('notes').onSnapshot((snap) => {
       if (snap.metadata?.fromCache && !snap.docs.length) return; // nothing known yet — keep the local copy
-      const remote = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+      const remote = snap.docs.map((d) => ({ ...d.data(), id: d.id })).filter((n) => !deleted.has(n.id));
+      // a remote copy of a note deleted here (e.g. a snapshot that was already on its way) is deleted again, never restored
+      snap.docs.filter((d) => deleted.has(d.id)).forEach((d) => db.doc(`notes/${d.id}`).delete().catch(() => {}));
       const ids = new Set(remote.map((n) => n.id));
-      // local-only notes (written before the db answered, or offline) are pushed up once
-      notes.filter((n) => !ids.has(n.id)).forEach((n) => db.doc(`notes/${n.id}`).set(n).catch(() => {}));
-      notes = [...remote, ...notes.filter((n) => !ids.has(n.id))];
+      // only notes written here that never reached the db (offline / before it answered) are pushed up. A note that was
+      // in the db and is gone from it now was deleted elsewhere, so it is dropped here too.
+      const pending = notes.filter((n) => n.pending && !ids.has(n.id));
+      pending.forEach((n) => { const { pending: _p, ...clean } = n; db.doc(`notes/${n.id}`).set(clean).then(() => { n.pending = false; saveLocal(); }).catch(() => {}); });
+      notes = [...remote, ...pending];
       sortNotes(); saveLocal(); renderPins(); renderPanel();
     }, () => { /* keep working from localStorage */ });
   } catch { db = null; }
 }
 async function put(n) {
+  if (deleted.has(n.id)) return;
+  n = { ...n, pending: !db || n.pending };
   const i = notes.findIndex((x) => x.id === n.id);
   if (i > -1) notes[i] = n; else notes.push(n);
   sortNotes(); saveLocal(); renderPins(); renderPanel();
-  if (db) await db.doc(`notes/${n.id}`).set(n).catch(() => toast('ההערה נשמרה במכשיר בלבד — השמירה המשותפת נכשלה', { icon: 'triangle-alert' }));
+  if (db) {
+    const { pending: _p, ...clean } = n;
+    await db.doc(`notes/${n.id}`).set(clean)
+      .then(() => { const x = notes.find((y) => y.id === n.id); if (x) { x.pending = false; saveLocal(); } })
+      .catch(() => { const x = notes.find((y) => y.id === n.id); if (x) { x.pending = true; saveLocal(); } toast('ההערה נשמרה במכשיר בלבד — השמירה המשותפת נכשלה', { icon: 'triangle-alert' }); });
+  }
 }
 async function remove(id) {
+  deleted.add(id); saveDeleted();
   notes = notes.filter((x) => x.id !== id);
   saveLocal(); renderPins(); renderPanel();
   if (db) await db.doc(`notes/${id}`).delete().catch(() => toast('המחיקה מהמאגר המשותף נכשלה', { icon: 'triangle-alert' }));
@@ -294,7 +311,7 @@ export function initNotes() {
     try {
       const rows = parseCsv(await f.files[0].text());
       const have = new Set(notes.map((n) => n.id));
-      const fresh = rows.filter((n) => n.text && !have.has(n.id));
+      const fresh = rows.filter((n) => n.text && !have.has(n.id) && !deleted.has(n.id));
       for (const n of fresh) await put(n);
       toast(`יובאו ${fresh.length} הערות`);
     } catch { toast('לא הצלחנו לקרוא את הקובץ', { icon: 'triangle-alert' }); }
