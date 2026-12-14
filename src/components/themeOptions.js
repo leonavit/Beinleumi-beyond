@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', favs: 'on', auth: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', carouselCount: 'on', favs: 'on', auth: 'on', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -331,7 +331,7 @@ const BLOCKS = [
     id: 'account',
     icon: 'user-round',
     title: 'חשבון משתמש',
-    desc: 'מועדפים, והתחברות והרשמה עם קוד חד־פעמי (הדמיה).',
+    desc: 'מועדפים, התחברות והרשמה עם קוד חד־פעמי (הדמיה), והערות בקליק ימני.',
     render: () => `
       <label class="theme-check">
         <input type="checkbox" class="check" data-theme="favs" ${get().config.favs !== 'off' ? 'checked' : ''}>
@@ -345,6 +345,13 @@ const BLOCKS = [
         <span class="min-w-0 flex-1">
           <span class="block font-bold">התחברות והרשמה עם קוד OTP <span class="text-sm font-normal text-ink-2">· ברירת מחדל</span></span>
           <span class="block text-sm text-ink-2">האתר נפתח במצב מנותק. כפתור "התחברות" בבר העליון פותח טופס לקוח קיים / הרשמה ואחריו הזנת קוד. הדמיה בלבד, בלי SMS. הקוד הוא 123456</span>
+        </span>
+      </label>
+      <label class="theme-check mt-2">
+        <input type="checkbox" class="check" data-theme="notes" ${get().config.notes !== 'off' ? 'checked' : ''}>
+        <span class="min-w-0 flex-1">
+          <span class="block font-bold">הערות בקליק ימני <span class="text-sm font-normal text-ink-2">· ברירת מחדל</span></span>
+          <span class="block text-sm text-ink-2">קליק ימני על כל אזור באתר מוסיף הערה במקום הזה. ההערות נשמרות, מסומנות במספר על העמוד ומרוכזות בכפתור "הערות" עם ייצוא ל־CSV</span>
         </span>
       </label>
       ${get().config.auth !== 'off' ? `<p class="mt-3 text-sm text-ink-2">מצב נוכחי: ${get().auth?.loggedIn ? `מחובר/ת כ${e(get().auth.firstName)}` : 'לא מחובר/ת'}</p>` : ''}`,

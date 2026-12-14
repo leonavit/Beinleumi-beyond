@@ -1,0 +1,299 @@
+/* Review notes — right-click anywhere on the site to leave a note on that spot.
+ *
+ * Storage: when the site runs as a claude.ai artifact, notes are kept in the artifact's shared database (`db`, collection
+ * "notes"), so they survive reloads, devices and other reviewers. A copy is always kept in localStorage as well, and is the
+ * only store when the db is not available (local dev, GitHub Pages). The notes panel exports everything to CSV (Excel-ready,
+ * UTF-8 with BOM) and can import a CSV back.
+ *
+ * Shift + right-click opens the browser's own menu. Theme Options → "הערות בקליק ימני" turns the feature off.
+ */
+import { get } from './state.js';
+import { ic } from './utils.js';
+import { toast, refreshIcons } from './ui.js';
+
+const LS = 'beyond-notes-v1';
+const NAME = 'beyond-notes-author';
+let notes = []; // [{ id, text, author, path, title, selector, ox, oy, px, py, snippet, device, status, createdAt }]
+let db = null;
+let unsub = null;
+
+const on = () => get().config.notes !== 'off';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const path = () => (location.hash || '#/').split('?')[0];
+const uid = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+const loadLocal = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch { return []; } };
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(notes)); } catch { /* storage full / blocked */ } };
+const sortNotes = () => notes.sort((a, b) => a.createdAt - b.createdAt);
+
+/* ---------- element <-> selector ---------- */
+function selectorOf(el) {
+  const parts = [];
+  for (let n = el; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
+    if (n.id && !/^\d/.test(n.id) && document.querySelectorAll(`#${CSS.escape(n.id)}`).length === 1) { parts.unshift(`#${CSS.escape(n.id)}`); break; }
+    const p = n.parentElement;
+    const i = p ? [...p.children].filter((c) => c.tagName === n.tagName).indexOf(n) + 1 : 1;
+    parts.unshift(`${n.tagName.toLowerCase()}:nth-of-type(${i})`);
+  }
+  return parts.join(' > ');
+}
+const find = (sel) => { try { return sel ? document.querySelector(sel) : null; } catch { return null; } };
+
+/* ---------- storage ---------- */
+async function connectDb() {
+  try {
+    if (!window.claude?.use) return;
+    db = await window.claude.use('db');
+    if (!db) return;
+    unsub = db.collection('notes').onSnapshot((snap) => {
+      if (snap.metadata?.fromCache && !snap.docs.length) return; // nothing known yet — keep the local copy
+      const remote = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+      const ids = new Set(remote.map((n) => n.id));
+      // local-only notes (written before the db answered, or offline) are pushed up once
+      notes.filter((n) => !ids.has(n.id)).forEach((n) => db.doc(`notes/${n.id}`).set(n).catch(() => {}));
+      notes = [...remote, ...notes.filter((n) => !ids.has(n.id))];
+      sortNotes(); saveLocal(); renderPins(); renderPanel();
+    }, () => { /* keep working from localStorage */ });
+  } catch { db = null; }
+}
+async function put(n) {
+  const i = notes.findIndex((x) => x.id === n.id);
+  if (i > -1) notes[i] = n; else notes.push(n);
+  sortNotes(); saveLocal(); renderPins(); renderPanel();
+  if (db) await db.doc(`notes/${n.id}`).set(n).catch(() => toast('ההערה נשמרה במכשיר בלבד — השמירה המשותפת נכשלה', { icon: 'triangle-alert' }));
+}
+async function remove(id) {
+  notes = notes.filter((x) => x.id !== id);
+  saveLocal(); renderPins(); renderPanel();
+  if (db) await db.doc(`notes/${id}`).delete().catch(() => {});
+}
+
+/* ---------- compose popup ---------- */
+function closeCompose() { document.getElementById('note-compose')?.remove(); }
+function openCompose({ x, y, target }) {
+  closeCompose();
+  const r = target.getBoundingClientRect();
+  const draft = {
+    path: path(), title: document.title.replace(/ · Beyond$/, ''), selector: selectorOf(target),
+    ox: r.width ? +((x - r.left) / r.width).toFixed(4) : 0, oy: r.height ? +((y - r.top) / r.height).toFixed(4) : 0,
+    px: +((x + scrollX) / document.documentElement.scrollWidth).toFixed(4), py: Math.round(y + scrollY),
+    snippet: (target.innerText || target.getAttribute('aria-label') || target.alt || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+    device: innerWidth < 768 ? 'מובייל' : innerWidth < 1024 ? 'טאבלט' : 'דסקטופ',
+  };
+  const box = document.createElement('div');
+  box.id = 'note-compose';
+  box.className = 'note-pop';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'הוספת הערה');
+  box.innerHTML = `
+    <p class="mb-2 flex items-center gap-2 text-sm font-bold">${ic('message-square-plus', 'size-4 text-primary')}הערה חדשה</p>
+    <textarea class="input min-h-24 text-sm" placeholder="מה צריך לשנות כאן?" data-note-text></textarea>
+    <input class="input mt-2 text-sm" placeholder="השם שלך (לא חובה)" value="${esc(localStorage.getItem(NAME) || '')}" data-note-author>
+    <div class="mt-3 flex items-center justify-between gap-2">
+      <span class="truncate text-xs text-ink-3">${esc(draft.title)} · ${esc(draft.device)}</span>
+      <span class="flex gap-2"><button type="button" class="btn btn-ghost btn-sm" data-note-cancel>ביטול</button><button type="button" class="btn btn-primary btn-sm" data-note-save>שמירה</button></span>
+    </div>`;
+  document.body.append(box);
+  refreshIcons(box);
+  const w = box.offsetWidth, h = box.offsetHeight;
+  box.style.left = `${Math.min(Math.max(8, x - w / 2), innerWidth - w - 8)}px`;
+  box.style.top = `${y + h + 16 > innerHeight ? Math.max(8, y - h - 12) : y + 12}px`;
+  const ta = box.querySelector('[data-note-text]');
+  ta.focus();
+  const save = () => {
+    const text = ta.value.trim();
+    if (!text) { ta.focus(); return; }
+    const author = box.querySelector('[data-note-author]').value.trim();
+    localStorage.setItem(NAME, author);
+    put({ ...draft, id: uid(), text, author, status: 'open', createdAt: Date.now() });
+    closeCompose();
+    toast(db ? 'ההערה נשמרה' : 'ההערה נשמרה בדפדפן הזה · אפשר לייצא ל־CSV מחלון ההערות');
+  };
+  box.querySelector('[data-note-save]').addEventListener('click', save);
+  box.querySelector('[data-note-cancel]').addEventListener('click', closeCompose);
+  box.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') { ev.stopPropagation(); closeCompose(); }
+    if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) save();
+  });
+}
+
+/* ---------- pins on the current page ---------- */
+function pinPos(n) {
+  const el = find(n.selector);
+  if (el && el.getClientRects().length) {
+    const r = el.getBoundingClientRect();
+    return { left: r.left + scrollX + r.width * n.ox, top: r.top + scrollY + r.height * n.oy };
+  }
+  return { left: n.px * document.documentElement.scrollWidth, top: n.py };
+}
+export function renderPins() {
+  document.getElementById('note-pins')?.remove();
+  if (!on()) return;
+  const here = notes.map((n, i) => ({ n, i })).filter(({ n }) => n.path === path());
+  if (!here.length) return;
+  const layer = document.createElement('div');
+  layer.id = 'note-pins';
+  layer.innerHTML = here.map(({ n, i }) => {
+    const p = pinPos(n);
+    return `<button type="button" class="note-pin ${n.status === 'done' ? 'is-done' : ''}" style="left:${p.left}px;top:${p.top}px" data-note-pin="${esc(n.id)}" aria-label="הערה ${i + 1}: ${esc(n.text.slice(0, 60))}">${i + 1}</button>`;
+  }).join('');
+  document.body.append(layer);
+}
+function openPin(id, btn) {
+  closeCompose();
+  const n = notes.find((x) => x.id === id);
+  if (!n) return;
+  const box = document.createElement('div');
+  box.id = 'note-compose';
+  box.className = 'note-pop';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'הערה');
+  box.innerHTML = `
+    <p class="whitespace-pre-wrap text-sm">${esc(n.text)}</p>
+    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')} · ${esc(n.device)}</p>
+    <div class="mt-3 flex justify-end gap-2">
+      <button type="button" class="btn btn-ghost btn-sm" data-note-del>מחיקה</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-note-toggle>${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
+    </div>`;
+  document.body.append(box);
+  const r = btn.getBoundingClientRect(); const w = box.offsetWidth;
+  box.style.left = `${Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8)}px`;
+  box.style.top = `${r.bottom + box.offsetHeight + 12 > innerHeight ? Math.max(8, r.top - box.offsetHeight - 8) : r.bottom + 8}px`;
+  box.querySelector('[data-note-del]').addEventListener('click', () => { if (confirm('למחוק את ההערה?')) { remove(n.id); closeCompose(); } });
+  box.querySelector('[data-note-toggle]').addEventListener('click', () => { put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); closeCompose(); });
+  box.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeCompose(); });
+  box.querySelector('button').focus();
+}
+
+/* ---------- panel: all notes, CSV export / import ---------- */
+const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
+const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+function toCsv() {
+  const rows = notes.map((n) => COLS.map(([k]) => (k === 'createdAt' ? new Date(n.createdAt).toISOString() : k === 'status' ? (n.status === 'done' ? 'טופל' : 'פתוח') : n[k])).map(csvCell).join(','));
+  return '﻿' + [COLS.map(([, h]) => csvCell(h)).join(','), ...rows].join('\r\n');
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  text = text.replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i += 1; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i += 1; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows;
+  const keys = head.map((h) => (COLS.find(([, l]) => l === h) || COLS.find(([k]) => k === h) || [h])[0]);
+  return body.filter((r) => r.some(Boolean)).map((r) => {
+    const o = Object.fromEntries(keys.map((k, i) => [k, r[i] ?? '']));
+    return { ...o, status: o.status === 'טופל' || o.status === 'done' ? 'done' : 'open', createdAt: Date.parse(o.createdAt) || Date.now(),
+      ox: +o.ox || 0, oy: +o.oy || 0, px: +o.px || 0, py: +o.py || 0, id: o.id || uid() };
+  });
+}
+async function exportCsv() {
+  const name = `beyond-notes-${new Date().toISOString().slice(0, 10)}.csv`;
+  const data = toCsv();
+  try {
+    const dl = window.claude?.use ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename: name, data }); return; }
+  } catch { /* fall back to a plain link */ }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function panelHtml() {
+  const groups = {};
+  notes.forEach((n, i) => { (groups[n.path] ||= { title: n.title, items: [] }).items.push({ n, i }); });
+  const open = notes.filter((n) => n.status !== 'done').length;
+  return `
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <h2 class="h3">הערות (${notes.length}${open !== notes.length ? ` · ${open} פתוחות` : ''})</h2>
+      <button type="button" class="icon-btn" data-notes-close aria-label="סגירה">${ic('x')}</button>
+    </div>
+    <div class="flex flex-wrap gap-2 border-b border-line px-5 py-3">
+      <button type="button" class="btn btn-secondary btn-sm" data-notes-export ${notes.length ? '' : 'disabled'}>${ic('download', 'size-4')}ייצוא ל־CSV</button>
+      <label class="btn btn-ghost btn-sm cursor-pointer">${ic('upload', 'size-4')}ייבוא CSV<input type="file" accept=".csv,text/csv" class="sr-only" data-notes-import></label>
+    </div>
+    <p class="px-5 pt-3 text-xs text-ink-3">קליק ימני על כל אזור באתר מוסיף הערה (Shift + קליק ימני — התפריט הרגיל). ${db ? 'ההערות נשמרות במאגר המשותף של הפרוטוטייפ.' : 'ההערות נשמרות בדפדפן הזה — כדאי לייצא ל־CSV.'}</p>
+    <div class="flex-1 overflow-y-auto px-5 py-3">
+      ${notes.length ? Object.entries(groups).map(([p, g]) => `
+        <section class="mb-4">
+          <a href="${esc(p)}" class="mb-2 block text-sm font-bold text-primary hover:underline" data-notes-go>${esc(g.title || p)}</a>
+          <ul class="space-y-2">${g.items.map(({ n, i }) => `
+            <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
+              <div class="flex items-start gap-2"><span class="note-pin note-pin--static ${n.status === 'done' ? 'is-done' : ''}">${i + 1}</span>
+                <p class="min-w-0 flex-1 whitespace-pre-wrap ${n.status === 'done' ? 'line-through' : ''}">${esc(n.text)}</p></div>
+              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')} · ${esc(n.device)}</p>
+              <div class="mt-2 flex gap-3 text-xs">
+                <button type="button" class="btn-link" data-notes-toggle="${esc(n.id)}">${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
+                <button type="button" class="btn-link text-danger" data-notes-del="${esc(n.id)}">מחיקה</button>
+              </div>
+            </li>`).join('')}</ul>
+        </section>`).join('') : '<p class="py-10 text-center text-ink-3">עדיין אין הערות. קליק ימני על כל אזור באתר כדי להוסיף.</p>'}
+    </div>`;
+}
+function renderPanel() {
+  const p = document.getElementById('notes-panel');
+  if (p && !p.hidden) { p.querySelector('.notes-panel__body').innerHTML = panelHtml(); refreshIcons(p); }
+  const b = document.querySelector('[data-notes-count]');
+  if (b) b.textContent = notes.filter((n) => n.status !== 'done').length || '';
+  const fab = document.getElementById('notes-fab');
+  if (fab) fab.hidden = !on();
+}
+function openPanel(show) {
+  const p = document.getElementById('notes-panel');
+  p.hidden = !show;
+  document.getElementById('notes-fab').setAttribute('aria-expanded', String(show));
+  if (show) { renderPanel(); p.querySelector('[data-notes-close]')?.focus(); }
+}
+
+/* ---------- boot ---------- */
+export function initNotes() {
+  notes = loadLocal(); sortNotes();
+  document.body.insertAdjacentHTML('beforeend', `
+    <button type="button" id="notes-fab" class="notes-fab" aria-label="הערות" aria-expanded="false" aria-controls="notes-panel">${ic('message-square-text', 'size-5')}<span data-notes-count class="notes-fab__count empty:hidden"></span></button>
+    <div id="notes-panel" class="notes-panel" hidden><div class="notes-panel__backdrop" data-notes-close></div><aside class="notes-panel__body" role="dialog" aria-label="הערות"></aside></div>`);
+  refreshIcons(document.getElementById('notes-fab'));
+
+  document.addEventListener('contextmenu', (ev) => {
+    if (!on() || ev.shiftKey) return;
+    if (ev.target.closest('#note-compose, #notes-panel, .theme-panel, #notes-fab, .note-pin')) return;
+    ev.preventDefault();
+    openCompose({ x: ev.clientX, y: ev.clientY, target: ev.target });
+  });
+  document.addEventListener('click', (ev) => {
+    const pin = ev.target.closest('[data-note-pin]');
+    if (pin) { ev.preventDefault(); openPin(pin.dataset.notePin, pin); return; }
+    if (ev.target.closest('#notes-fab')) { openPanel(document.getElementById('notes-panel').hidden); return; }
+    if (ev.target.closest('[data-notes-close]')) { openPanel(false); return; }
+    if (ev.target.closest('[data-notes-go]')) { openPanel(false); return; }
+    if (ev.target.closest('[data-notes-export]')) { exportCsv(); return; }
+    const t = ev.target.closest('[data-notes-toggle]');
+    if (t) { const n = notes.find((x) => x.id === t.dataset.notesToggle); if (n) put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); return; }
+    const d = ev.target.closest('[data-notes-del]');
+    if (d && confirm('למחוק את ההערה?')) { remove(d.dataset.notesDel); return; }
+    if (!ev.target.closest('#note-compose')) closeCompose();
+  });
+  document.addEventListener('change', async (ev) => {
+    const f = ev.target.closest('[data-notes-import]');
+    if (!f?.files?.[0]) return;
+    try {
+      const rows = parseCsv(await f.files[0].text());
+      const have = new Set(notes.map((n) => n.id));
+      const fresh = rows.filter((n) => n.text && !have.has(n.id));
+      for (const n of fresh) await put(n);
+      toast(`יובאו ${fresh.length} הערות`);
+    } catch { toast('לא הצלחנו לקרוא את הקובץ', { icon: 'triangle-alert' }); }
+    f.value = '';
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !document.getElementById('notes-panel').hidden) openPanel(false); });
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderPins, 150); });
+  renderPanel();
+  connectDb();
+}
+let late;
+export const refreshNotes = () => { closeCompose(); renderPins(); renderPanel(); clearTimeout(late); late = setTimeout(renderPins, 1200); }; // again once images have settled the layout
+void unsub;

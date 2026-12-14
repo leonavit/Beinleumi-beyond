@@ -19,6 +19,7 @@ const defaults = () => ({
     modules: { ...DEFAULT_MODULES },
     slots: 'none',          // both | right (personal menu) | left (promo column) | none
     sectionLayout: 'carousel', // carousel | grid
+    notes: 'on',            // on | off — right-click review notes (Theme Options → חשבון משתמש)
     favs: 'on',             // off | on — favorites (heart on cards + personal area) (Theme Options → חשבון משתמש)
     auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'on',    // on (default) | off — item count in brackets after carousel titles (Theme Options)

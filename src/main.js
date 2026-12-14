@@ -15,6 +15,7 @@ import { footer } from './components/layout.js';
 import { initFooterWordmark } from './lib/footerWordmark.js';
 import { initMallFlip } from './lib/mallFlip.js';
 import { initReview } from './components/reviewToolbar.js';
+import { initNotes, refreshNotes } from './lib/notes.js';
 import { initThemeOptions, containerCss, layoutMode, cornerMode, radiusMode, headingMode, borderMode, btnGradMode, logoBgMode, pageBgMode, footerLogoMode } from './components/themeOptions.js';
 import { homePage } from './pages/home.js';
 import { categoryPage, collectionPage, productPage, searchPage, notFound } from './pages/catalog.js';
@@ -93,6 +94,7 @@ function render({ keepScroll = false } = {}) {
   initScrollFade(main);
   initMallFlip();
   out.after?.();
+  requestAnimationFrame(refreshNotes); // review-note pins for this page
   syncHeader(path);
   closePopovers();
   closeModal();
@@ -208,6 +210,7 @@ function boot() {
   initFooterWordmark(qs('#footer-root'));
   initGlobalUI();
   initThemeOptions();
+  initNotes();
   initSkeletons();
   watchHeader();
   document.addEventListener('click', onAction);

@@ -547,3 +547,21 @@ html[data-footerlogo="on"] #footer-root .footer-wordmark { display: block; }
 /* Home "קטגוריות BEYOND": seconds left until the automatic hover moves on (src/lib/autoHover.js). */
 [data-auto-countdown] .is-auto { position: relative; }
 .auto-count { position: absolute; right: .5rem; bottom: .3rem; z-index: 3; font-size: 9px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-accent) !important; pointer-events: none; }
+
+/* Review notes (lib/notes.js): right-click to add, numbered pins on the page, a panel with CSV export / import. */
+.note-pop { position: fixed; z-index: 90; width: min(22rem, calc(100vw - 1rem)); padding: .875rem; border-radius: .75rem; background: var(--color-surface); box-shadow: 0 12px 32px rgb(24 40 95 / .22); border: 1px solid var(--color-line); }
+#note-pins { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 55; }
+.note-pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; min-width: 1.625rem; height: 1.625rem; padding: 0 .375rem; border-radius: 999px 999px 999px 0;
+  background: #fbbc2c; color: #18285f; font-size: .75rem; font-weight: 800; border: 2px solid #fff; box-shadow: 0 2px 8px rgb(24 40 95 / .35); cursor: pointer; }
+.note-pin:hover, .note-pin:focus-visible { background: #18285f; color: #fff; outline: none; }
+.note-pin.is-done { background: #c8cddd; color: #18285f; }
+.note-pin--static { position: static; transform: none; flex-shrink: 0; cursor: default; }
+.notes-fab { position: fixed; inset-inline-end: 0; top: calc(50% + 2.25rem); z-index: 60; display: grid; place-items: center; width: 3rem; height: 3rem;
+  border-start-start-radius: .75rem; border-end-start-radius: .75rem; background: #fbbc2c; color: #18285f; box-shadow: 0 4px 14px rgb(24 40 95 / .25); }
+.notes-fab:hover, .notes-fab:focus-visible { width: 3.5rem; }
+.notes-fab__count { position: absolute; top: .125rem; inset-inline-start: .125rem; min-width: 1.125rem; height: 1.125rem; padding: 0 .25rem; border-radius: 999px; background: #18285f; color: #fff; font-size: .6875rem; font-weight: 700; line-height: 1.125rem; text-align: center; }
+.notes-panel { position: fixed; inset: 0; z-index: 75; }
+.notes-panel[hidden] { display: none; }
+.notes-panel__backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / .35); }
+.notes-panel__body { position: absolute; inset-block: 0; inset-inline-end: 0; width: min(26rem, 100vw); display: flex; flex-direction: column; background: var(--color-surface); box-shadow: 0 0 40px rgb(0 0 0 / .2); }
+@media (max-width: 767px) { .notes-fab { width: 2.5rem; height: 2.5rem; top: auto; bottom: 3.25rem; } }

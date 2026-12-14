@@ -704,3 +704,9 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Back to the original V2 "electric" shot (fridge, washer, vacuum, laptop, mixer… on marble podiums), unchanged on the left, now continued to the right with the V2 "electronics" shot (tablet, phone, headphones, earbuds, watch, speaker, power bank), tone-matched and blended at the seam, so the products spread across the slide under the light fade. Replaces the single-row panorama of v7.43.
 - Generator: `python3 tools/hero-mall-panorama.py` (reads the two square source shots; writes the 16:9 and 3:1 images).
 - v7.45: the added electronics are scaled to 62% and stand on the floor line, so the tablet and phone are smaller than the washing machine; the space above them is the shot's own blurred wall tone.
+
+## v7.46 — Right-click review notes
+- Right-click anywhere on the site → a small form to add a note on that spot (text + optional name, remembered). Shift + right-click keeps the browser menu. Theme Options → חשבון משתמש → "הערות בקליק ימני" (on by default) turns it off.
+- Each note is pinned on its page as a numbered marker at the clicked point (anchored to the element, re-placed on resize); clicking a pin shows it with "סימון כטופל" / "מחיקה".
+- A yellow "הערות" tab (under the settings gear) opens a panel with all notes grouped by page, the open count, links to each page, and CSV export (Excel-ready, UTF-8 BOM) / import.
+- Storage (`src/lib/notes.js`): in the claude.ai artifact the notes go to the artifact's shared database (`db`, collection `notes`, declared together with `downloads`), so they persist across reloads, devices and reviewers; a copy is always kept in localStorage, which is the only store outside the artifact (local dev / other hosting) — export to CSV there.
