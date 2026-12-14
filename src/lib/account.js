@@ -117,7 +117,54 @@ function fieldError(form, name, msg) {
   return !msg;
 }
 
-export function openAuth({ tab = 'login', onDone } = {}) {
+/* Theme Options → חשבון משתמש → סגנון התחברות → "כמו אתר הבנק": a dark card with user code + password,
+   built like the bank's own login, in Beyond's colours. Simulation — any code and password are accepted. */
+export const authStyle = () => (get().config.authStyle === 'bank' ? 'bank' : 'popup');
+const bankField = (name, label, hint, type = 'text', auto = '') => `
+  <div class="bank-field" data-field="${name}">
+    <input id="au-${name}" name="${name}" type="${type}" placeholder=" " required aria-required="true" ${auto ? `autocomplete="${auto}"` : ''} aria-describedby="au-${name}-hint au-${name}-err" />
+    <label for="au-${name}">${label}</label>
+    <button type="button" class="bank-field__help" aria-expanded="false" aria-controls="au-${name}-hint" aria-label="עזרה: ${label}" data-bank-help>?</button>
+    <p class="bank-field__hint" id="au-${name}-hint" hidden>${hint}</p>
+    <p class="field-error hidden" id="au-${name}-err"></p>
+  </div>`;
+
+function openBankAuth({ onDone } = {}) {
+  openModal({
+    id: 'auth', size: 'md', center: true, cls: 'modal-bank', title: 'כניסה עם קוד משתמש וסיסמה',
+    lead: `<span class="modal-bank__avatar" aria-hidden="true">${ic('user-round', 'size-8')}</span>`,
+    sub: 'שכחת? ניתן לשחזר <a href="#/" data-bank-forgot>באתר הבנק</a>',
+    body: `
+      <form class="bank-form" data-bank-form novalidate>
+        ${bankField('ucode', 'קוד משתמש', 'קוד המשתמש שאיתו נכנסים לאתר הבנק ולאפליקציה', 'text', 'username')}
+        ${bankField('upass', 'סיסמה', 'הסיסמה של אתר הבנק. Beyond לא שומר אותה', 'password', 'current-password')}
+        <button class="bank-cta">המשך לאתר Beyond</button>
+        <p class="bank-alt">לקוח/ה בלי גישה לאתר הבנק? <button type="button" data-bank-register>הרשמה עם טלפון נייד</button></p>
+      </form>`,
+  });
+  const f = qs('[data-bank-form]');
+  qs('#au-ucode')?.focus();
+  f.addEventListener('click', (ev) => {
+    const h = ev.target.closest('[data-bank-help]');
+    if (h) { const hint = document.getElementById(h.getAttribute('aria-controls')); const open = hint.hidden; hint.hidden = !open; h.setAttribute('aria-expanded', String(open)); return; }
+    if (ev.target.closest('[data-bank-register]')) { closeModal(); openAuth({ tab: 'register', onDone, style: 'popup' }); }
+  });
+  f.addEventListener('input', (ev) => { if (ev.target.name && ev.target.getAttribute('aria-invalid') === 'true') fieldError(f, ev.target.name, ''); });
+  qs('[data-bank-forgot]')?.addEventListener('click', (ev) => { ev.preventDefault(); toast('שחזור קוד משתמש וסיסמה נעשה באתר הבנק', { sim: true, icon: 'info' }); });
+  f.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = (n) => (f.querySelector(`[name="${n}"]`)?.value || '').trim();
+    const ok = [fieldError(f, 'ucode', v('ucode') ? '' : 'יש להזין קוד משתמש'), fieldError(f, 'upass', v('upass') ? '' : 'יש להזין סיסמה')].every(Boolean);
+    if (!ok) return f.querySelector('[aria-invalid="true"]')?.focus();
+    set((s) => { s.auth = { loggedIn: true, firstName: user.firstName }; }, 'auth');
+    closeModal();
+    toast(`שלום ${user.firstName}, התחברת בהצלחה`, { icon: 'circle-check' });
+    onDone?.();
+  });
+}
+
+export function openAuth({ tab = 'login', onDone, style } = {}) {
+  if ((style || authStyle()) === 'bank') return openBankAuth({ onDone });
   openModal({
     id: 'auth', size: 'md', center: true, title: 'כניסה לחשבון BEYOND',
     body: `

@@ -724,3 +724,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.52 — Notes on popups
 - A note added inside an open popup (anything in `#modal-root`: login / registration, confirmations, quick views…) belongs to that popup (`ctx: "modal:<id>"`, `ctxTitle` = its heading). Its pin is drawn on the popup itself, above its content, follows scrolling inside it, and shows whenever that popup is open — from any page. Closed popup = no pin on the page. If the popup's content changes (e.g. the כניסה / הרשמה tabs), a note shows only while its element is visible.
 - Drag, done / delete, the desktop / mobile choice and the eye toggle work the same. The notes panel groups them as "פופאפ · <title>"; the CSV has "פופאפ" and "ctx" columns.
+
+## v7.53 — Notes eye on the bubble · bank-style login
+- The eye (show / hide note pins) is now yellow like the notes bubble and peeks out of the bubble's middle, tucked under it (`.notes-dock` holds both). Pins hidden = paler yellow with the crossed eye.
+- Theme Options → חשבון משתמש → סגנון התחברות (`authStyle`): "פופאפ לקוח קיים / הרשמה" (default, unchanged) or "V2 · כמו אתר הבנק": a dark navy card built like the bank's login — user icon, "כניסה עם קוד משתמש וסיסמה", "שכחת? ניתן לשחזר באתר הבנק", underlined fields with floating labels and a yellow "?" that opens a hint, and a yellow gradient "המשך לאתר Beyond". Simulation: any user code and password log in. "הרשמה עם טלפון נייד" opens the regular registration with OTP.

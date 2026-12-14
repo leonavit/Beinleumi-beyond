@@ -349,8 +349,7 @@ function openPanel(show) {
 export function initNotes() {
   notes = loadLocal(); sortNotes();
   document.body.insertAdjacentHTML('beforeend', `
-    <button type="button" id="notes-fab" class="notes-fab" aria-label="הערות" aria-expanded="false" aria-controls="notes-panel">${ic('message-square-text', 'size-5')}<span data-notes-count class="notes-fab__count empty:hidden"></span></button>
-    <button type="button" id="notes-eye" class="notes-eye" aria-pressed="false"></button>
+    <div class="notes-dock"><button type="button" id="notes-eye" class="notes-eye" aria-pressed="false"></button><button type="button" id="notes-fab" class="notes-fab" aria-label="הערות" aria-expanded="false" aria-controls="notes-panel">${ic('message-square-text', 'size-5')}<span data-notes-count class="notes-fab__count empty:hidden"></span></button></div>
     <div id="notes-panel" class="notes-panel" hidden><div class="notes-panel__backdrop" data-notes-close></div><aside class="notes-panel__body" role="dialog" aria-label="הערות"></aside></div>`);
   refreshIcons(document.getElementById('notes-fab'));
 

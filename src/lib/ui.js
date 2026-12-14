@@ -25,16 +25,17 @@ export const simulated = (what = 'הפעולה') => toast(`${what} — מדומ�
 
 /* ---------- Modal ---------- */
 let lastFocus = null;
-export function openModal({ title, body, footer = '', size = 'md', id = 'modal', center = false }) {
+export function openModal({ title, body, footer = '', size = 'md', id = 'modal', center = false, cls = '', lead = '', sub = '' }) {
+  // cls: extra class on the dialog (e.g. 'modal-bank'); lead: markup before the title (icon); sub: a line under the title.
   // center: a floating card in the middle of the screen on mobile too (login popup), instead of a bottom sheet.
   lastFocus = document.activeElement;
   const w = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-3xl' }[size];
   const root = qs('#modal-root');
   root.innerHTML = `
     <div class="fixed inset-0 z-[60] flex justify-center bg-black/45 ${center ? 'items-center p-4' : 'items-end p-0 sm:items-center sm:p-4'}" data-modal-backdrop>
-      <div class="relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden bg-surface shadow-pop ${center ? 'rounded-xl' : 'rounded-t-xl sm:rounded-xl'}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
+      <div class="relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden bg-surface shadow-pop ${cls} ${center ? 'rounded-xl' : 'rounded-t-xl sm:rounded-xl'}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
         <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
-          <h2 id="${id}-title" class="h3">${title}</h2>
+          ${lead || sub ? `<div class="modal-head flex min-w-0 items-center gap-4">${lead}<div class="min-w-0"><h2 id="${id}-title" class="h3">${title}</h2>${sub ? `<p class="modal-sub">${sub}</p>` : ''}</div></div>` : `<h2 id="${id}-title" class="h3">${title}</h2>`}
           <button class="icon-btn -me-2" data-modal-close aria-label="סגירה">${ic('x')}</button>
         </div>
         <div class="overflow-y-auto px-5 py-5">${body}</div>
