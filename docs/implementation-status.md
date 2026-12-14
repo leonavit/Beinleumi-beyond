@@ -744,5 +744,8 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 ## v7.57 — Small footer logo off by default
 - The small white BEYOND logo inside the footer is hidden by default. Theme Options → הגדרות עיצוב (footer settings) → checkbox "לוגו לבן קטן בתוך הפוטר" (`footerSmallLogo`, default `off`) shows it. themeVer 23 moves saved states to off.
 
-## v7.58 — Mall group bar style option
-- Theme Options → הגדרות פריסה → "קניון המוצרים · פס הקבוצות" (`mallTabs`): "כפתורים גדולים עם אייקון" (default, unchanged) or "V2 · צ׳יפים כמו בשאר הקטגוריות" — the same `chip` style as the sub-category filter in מתחם האוכל / הצגות ומופעים, no icons, not sticky. Either way a chip opens the group (the mall has no single product list to filter).
+## v7.58 — One category page template
+- Every category page now uses one template (for development: a single "category page" template, not layouts that change with the amount of content):
+  1. title row; 2. filter chips — the category's first level (sub-categories in מתחם האוכל / הצגות ומופעים, the 5 product groups in קניון המוצרים), the same `chip` component everywhere, setting `?sub=` / `?group=`; 3. sub-category tiles in the standard tile grid under a section heading with a count (in the mall one section per group, or per group part such as "מוצרי חשמל למטבח"); 4. benefits in the product grid with sorting.
+- Parts with no data are left out. No carousels on category pages any more (the mall's group carousels and its large icon buttons are gone). The tile heading is "תתי-קטגוריות (N)" instead of "בחרו תת-קטגוריה".
+- Choosing a mall group keeps the category title and highlights the chip, like choosing a sub-category in מתחם האוכל.

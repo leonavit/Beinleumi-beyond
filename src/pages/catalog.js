@@ -64,7 +64,25 @@ export function categoryPage({ params, query }) {
   return standardCategory(c, query);
 }
 
-/** Standard category: sub-category tiles (if any) + product grid with sub-category chips. */
+/*
+ * One category page template for every category (dev handoff: a single "category page" template).
+ *   1. Title row (back · icon · name · counts)
+ *   2. Filter chips — the category's first level (sub-categories, or the mall's product groups). Same chip component everywhere;
+ *      a chip sets ?sub= / ?group= and the page re-renders filtered.
+ *   3. Sub-category tiles in the standard tile grid, under a section heading (in the mall: one section per group).
+ *   4. Benefits in the standard product grid with sorting (benefits not inside any sub-category tile).
+ * Parts with no data are simply left out; there are no carousels on category pages.
+ */
+const chipBar = (label, items, activeId, href) => items.length > 1 ? `
+  <nav class="mb-6" aria-label="${label}"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+    ${items.map(({ id, name, count }) => `<li class="shrink-0"><a href="${href(id)}" ${id === activeId ? 'aria-current="page"' : ''} class="chip aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">${e(name)}<span class="text-xs opacity-60">${count}</span></a></li>`).join('')}
+  </ul></nav>` : '';
+const tileSection = (id, title, tiles) => `
+  <section class="mb-10" aria-labelledby="${id}">
+    <h2 id="${id}" class="h3 mb-3">${title} <span class="text-sm font-normal text-ink-3">(${tiles.length})</span></h2>
+    <div class="${TILE_GRID}">${tiles.map(collectionCard).join('')}</div>
+  </section>`;
+
 function standardCategory(c, query) {
   const sort = query.sort || 'recommended';
   const active = c.subs.includes(query.sub) ? query.sub : '';
@@ -78,69 +96,37 @@ function standardCategory(c, query) {
   const url = (s, so = sort) => `#/category/${c.slug}?${new URLSearchParams({ ...(s ? { sub: s } : {}), ...(so !== 'recommended' ? { sort: so } : {}) })}`;
   const html = `
     ${backTitle(e(c.name), `${total ? `${total} הטבות` : ''}${total && cols.length ? ' · ' : ''}${cols.length ? `${cols.length} תתי-קטגוריות` : ''}`, c.icon)}
-    ${cols.length ? `
-      <section class="mb-10" aria-labelledby="cols-h">
-        <h2 id="cols-h" class="h3 mb-3">בחרו תת-קטגוריה</h2>
-        <div class="${TILE_GRID}">${cols.map(collectionCard).join('')}</div>
-      </section>` : ''}
+    ${cols.length ? '' : chipBar('סינון לפי תת-קטגוריה', [{ id: '', name: 'הכול', count: all.length }, ...c.subs.map((s) => ({ id: s, name: s, count: inSub(c.slug, s).length }))], active, (s) => url(s))}
+    ${cols.length ? tileSection('cols-h', 'תתי-קטגוריות', cols) : ''}
     ${all.length ? `
       <section aria-labelledby="prod-h">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 id="prod-h" class="h3">${active ? e(active) : cols.length ? `הטבות נוספות ב${e(c.name)}` : 'כל ההטבות'} <span class="text-sm font-normal text-ink-3">(${items.length})</span></h2>
           ${sortSelect(sort, all.some((x) => x.perfs))}
         </div>
-        ${c.subs.length > 1 && !cols.length ? `<nav class="mb-6" aria-label="סינון לפי תת-קטגוריה"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
-          ${['', ...c.subs].map((s) => `<li class="shrink-0"><a href="${url(s)}" ${s === active ? 'aria-current="page"' : ''} class="chip aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">${s ? e(s) : 'הכול'}<span class="text-xs opacity-60">${s ? inSub(c.slug, s).length : all.length}</span></a></li>`).join('')}
-        </ul></nav>` : ''}
         ${grid(items)}
       </section>` : ''}`;
   return { html, after: () => bindSort((so) => url(active, so)) };
 }
 
-/**
- * קניון המוצרים — 43 sub-categories consolidated into 5 groups.
- * "הכול" shows every group as a short row with a link to the full group;
- * a group tab shows its tiles, split into sections where defined (e.g. מוצרי חשמל: למטבח / לבית).
- */
+/** קניון המוצרים: the same template — chips are the 5 product groups, tiles are its 43 sub-categories (one section per group). */
 function groupedCategory(c, query) {
   const cols = collectionsOf(c.slug);
   const active = c.groups.find((g) => g.id === query.group);
   const inGroup = (g) => cols.filter((x) => x.group === g.id);
-  // Theme Options → קניון המוצרים: big group buttons with icons (default) or the same chips as the other categories
-  const chips = get().config.mallTabs === 'chips';
-  const tabs = chips ? `
-    <nav class="mb-6" aria-label="קבוצות מוצרים"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
-      ${[{ id: '', name: 'הכול' }, ...c.groups].map((g) => `<li class="shrink-0"><a href="#/category/${c.slug}${g.id ? `?group=${g.id}` : ''}" ${(active?.id || '') === g.id ? 'aria-current="page"' : ''} class="chip aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">${e(g.name)}<span class="text-xs opacity-60">${g.id ? inGroup(g).length : cols.length}</span></a></li>`).join('')}
-    </ul></nav>` : `
-    <nav class="sticky top-[var(--header-offset,var(--header-h))] z-30 -mx-[var(--gutter)] mb-8 border-b border-line bg-canvas/95 px-[var(--gutter)] py-3 backdrop-blur lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0" aria-label="קבוצות מוצרים">
-      <ul class="hscroll lg:flex-wrap lg:overflow-visible">
-        ${[{ id: '', name: 'הכול', icon: 'layout-grid' }, ...c.groups].map((g) => {
-          const on = (active?.id || '') === g.id;
-          return `<li class="shrink-0"><a href="#/category/${c.slug}${g.id ? `?group=${g.id}` : ''}" ${on ? 'aria-current="page"' : ''} class="focus-ring flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-[15px] font-medium shadow-card hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">
-            <span class="${on ? '' : 'icon-grad'}">${ic(g.icon, 'size-5')}</span>${e(g.name)}<span class="text-xs opacity-60">${g.id ? inGroup(g).length : cols.length}</span></a></li>`;
-        }).join('')}
-      </ul>
-    </nav>`;
-  let body;
-  if (!active) {
-    body = c.groups.map((g) => {
-      const list = inGroup(g);
-      return `<section class="mb-10" data-embla aria-labelledby="g-${g.id}">
-        ${sectionHeading({ title: g.name, href: `#/category/${c.slug}?group=${g.id}`, hrefLabel: `לכל ה-${list.length}`, controls: true, id: `g-${g.id}` })}
-        ${productCarousel(list)}
-      </section>`;
-    }).join('');
-  } else {
-    const list = inGroup(active);
-    const sections = active.sections.filter(Boolean);
-    body = sections.length
-      ? sections.map((sname) => `<section class="mb-10"><h2 class="h3 mb-3">${e(active.name)} ${e(sname)}</h2><div class="${TILE_GRID}">${list.filter((x) => x.groupSection === sname).map(collectionCard).join('')}</div></section>`).join('')
-      : `<div class="${TILE_GRID}">${list.map(collectionCard).join('')}</div>`;
-  }
+  const chips = chipBar('קבוצות מוצרים', [{ id: '', name: 'הכול', count: cols.length }, ...c.groups.map((g) => ({ id: g.id, name: g.name, count: inGroup(g).length }))],
+    active?.id || '', (id) => `#/category/${c.slug}${id ? `?group=${id}` : ''}`);
+  const sectionsOf = (g) => {
+    const list = inGroup(g);
+    const parts = (g.sections || []).filter(Boolean);
+    return parts.length
+      ? parts.map((sname, i) => tileSection(`g-${g.id}-${i}`, `${e(g.name)} ${e(sname)}`, list.filter((x) => x.groupSection === sname))).join('')
+      : tileSection(`g-${g.id}`, e(g.name), list);
+  };
   const html = `
-    ${backTitle(e(active ? active.name : c.name), active ? `${e(c.name)} · ${inGroup(active).length} תתי-קטגוריות` : `${cols.length} תתי-קטגוריות ב-${c.groups.length} קבוצות`, c.icon)}
-    ${tabs}
-    ${body}`;
+    ${backTitle(e(c.name), `${cols.length} תתי-קטגוריות ב-${c.groups.length} קבוצות`, c.icon)}
+    ${chips}
+    ${(active ? [active] : c.groups).map(sectionsOf).join('')}`;
   return { html };
 }
 
