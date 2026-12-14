@@ -720,3 +720,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.51 — Wider purchase panel option on the product page
 - Theme Options → הגדרות פריסה → עמוד מוצר: "V2 · בלוק רכישה רחב". On screens ≥1280px the left purchase block grows by 150px (380 → 530px) and the right content column shrinks by the same amount (it is the 1fr column). Default stays 380px. Via `html[data-ppanel="wide"] .product-layout`.
+
+## v7.52 — Notes on popups
+- A note added inside an open popup (anything in `#modal-root`: login / registration, confirmations, quick views…) belongs to that popup (`ctx: "modal:<id>"`, `ctxTitle` = its heading). Its pin is drawn on the popup itself, above its content, follows scrolling inside it, and shows whenever that popup is open — from any page. Closed popup = no pin on the page. If the popup's content changes (e.g. the כניסה / הרשמה tabs), a note shows only while its element is visible.
+- Drag, done / delete, the desktop / mobile choice and the eye toggle work the same. The notes panel groups them as "פופאפ · <title>"; the CSV has "פופאפ" and "ctx" columns.

@@ -108,6 +108,16 @@ function anchorAt(x, y, target) {
     snippet: (target.innerText || target.getAttribute('aria-label') || target.alt || '').trim().replace(/\s+/g, ' ').slice(0, 80),
   };
 }
+/* Popups: a note made inside an open dialog (#modal-root) belongs to that popup — `ctx` = "modal:<id>" (from the dialog's
+   aria-labelledby "<id>-title"), shown on the popup whenever it is open, from any page. */
+const openDialog = () => document.querySelector('#modal-root [role="dialog"]');
+const dialogCtx = (dlg) => { const id = (dlg?.getAttribute('aria-labelledby') || '').replace(/-title$/, ''); return id ? `modal:${id}` : null; };
+function ctxOf(target) {
+  const dlg = target.closest?.('#modal-root [role="dialog"]');
+  if (!dlg) return { ctx: null, ctxTitle: null };
+  return { ctx: dialogCtx(dlg), ctxTitle: (dlg.querySelector('h2')?.textContent || 'פופאפ').trim() };
+}
+
 /* Which layout a note is for (required when saving): desktop ≥ 1024px, mobile below. */
 const SCOPES = [['desktop', 'דסקטופ'], ['mobile', 'ניידים'], ['both', 'גם וגם']];
 const scopeLabel = (s) => (SCOPES.find(([k]) => k === s) || SCOPES[2])[1];
@@ -119,7 +129,7 @@ function closeCompose() { document.getElementById('note-compose')?.remove(); }
 function openCompose({ x, y, target }) {
   closeCompose();
   const draft = {
-    path: path(), title: document.title.replace(/ · Beyond$/, ''), ...anchorAt(x, y, target),
+    path: path(), title: document.title.replace(/ · Beyond$/, ''), ...anchorAt(x, y, target), ...ctxOf(target),
     device: innerWidth < 768 ? 'מובייל' : innerWidth < 1024 ? 'טאבלט' : 'דסקטופ',
   };
   const box = document.createElement('div');
@@ -139,7 +149,7 @@ function openCompose({ x, y, target }) {
       <p class="mt-1 hidden text-xs text-danger" data-note-scope-err>יש לבחור עבור איזו תצוגה ההערה</p>
     </fieldset>
     <div class="mt-3 flex items-center justify-between gap-2">
-      <span class="truncate text-xs text-ink-3">${esc(draft.title)} · ${esc(draft.device)}</span>
+      <span class="truncate text-xs text-ink-3">${draft.ctx ? `פופאפ · ${esc(draft.ctxTitle)}` : esc(draft.title)}</span>
       <span class="flex gap-2"><button type="button" class="btn btn-ghost btn-sm" data-note-cancel>ביטול</button><button type="button" class="btn btn-primary btn-sm" data-note-save>שמירה</button></span>
     </div>`;
   document.body.append(box);
@@ -181,18 +191,34 @@ function pinPos(n) {
   }
   return { left: n.px * document.documentElement.scrollWidth, top: n.py };
 }
+const pinHtml = (n, i, p) => `<button type="button" class="note-pin ${n.status === 'done' ? 'is-done' : ''}" style="left:${p.left}px;top:${p.top}px" data-note-pin="${esc(n.id)}" aria-label="הערה ${i + 1}: ${esc(n.text.slice(0, 60))}">${i + 1}</button>`;
 export function renderPins() {
   document.getElementById('note-pins')?.remove();
+  document.getElementById('note-pins-modal')?.remove();
   if (!on() || pinsHidden()) return;
-  const here = notes.map((n, i) => ({ n, i })).filter(({ n }) => n.path === path() && showsHere(n));
-  if (!here.length) return;
-  const layer = document.createElement('div');
-  layer.id = 'note-pins';
-  layer.innerHTML = here.map(({ n, i }) => {
-    const p = pinPos(n);
-    return `<button type="button" class="note-pin ${n.status === 'done' ? 'is-done' : ''}" style="left:${p.left}px;top:${p.top}px" data-note-pin="${esc(n.id)}" aria-label="הערה ${i + 1}: ${esc(n.text.slice(0, 60))}">${i + 1}</button>`;
-  }).join('');
-  document.body.append(layer);
+  const all = notes.map((n, i) => ({ n, i }));
+  const here = all.filter(({ n }) => !n.ctx && n.path === path() && showsHere(n));
+  if (here.length) {
+    const layer = document.createElement('div');
+    layer.id = 'note-pins';
+    layer.innerHTML = here.map(({ n, i }) => pinHtml(n, i, pinPos(n))).join('');
+    document.body.append(layer);
+  }
+  // popup notes: drawn inside the open dialog, above its content, at the element's spot (re-drawn on scroll / resize)
+  const dlg = openDialog(); const ctx = dialogCtx(dlg);
+  const inPopup = ctx ? all.filter(({ n }) => n.ctx === ctx && showsHere(n)) : [];
+  if (inPopup.length) {
+    const box = dlg.getBoundingClientRect();
+    const layer = document.createElement('div');
+    layer.id = 'note-pins-modal';
+    // a popup can change its content (e.g. כניסה / הרשמה tabs): a note whose element is not shown right now waits for it
+    layer.innerHTML = inPopup.map(({ n, i }) => {
+      const el = find(n.selector); if (!el || !el.getClientRects().length) return '';
+      const r = el.getBoundingClientRect();
+      return pinHtml(n, i, { left: r.left - box.left + r.width * n.ox, top: r.top - box.top + r.height * n.oy });
+    }).join('');
+    dlg.append(layer);
+  }
 }
 function openPin(id, btn) {
   closeCompose();
@@ -222,7 +248,7 @@ function openPin(id, btn) {
 }
 
 /* ---------- panel: all notes, CSV export / import ---------- */
-const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['scope', 'עבור'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
+const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['scope', 'עבור'], ['ctxTitle', 'פופאפ'], ['ctx', 'ctx'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 function toCsv() {
   const rows = notes.map((n) => COLS.map(([k]) => (k === 'createdAt' ? new Date(n.createdAt).toISOString() : k === 'status' ? (n.status === 'done' ? 'טופל' : 'פתוח') : k === 'scope' ? scopeLabel(n.scope) : n[k])).map(csvCell).join(','));
@@ -244,6 +270,7 @@ function parseCsv(text) {
   const keys = head.map((h) => (COLS.find(([, l]) => l === h) || COLS.find(([k]) => k === h) || [h])[0]);
   return body.filter((r) => r.some(Boolean)).map((r) => {
     const o = Object.fromEntries(keys.map((k, i) => [k, r[i] ?? '']));
+    if (!o.ctx) { o.ctx = null; o.ctxTitle = null; }
     const sc = { 'דסקטופ': 'desktop', 'ניידים': 'mobile', 'גם וגם': 'both' }[o.scope] || o.scope || 'both';
     return { ...o, scope: ['desktop', 'mobile', 'both'].includes(sc) ? sc : 'both', status: o.status === 'טופל' || o.status === 'done' ? 'done' : 'open', createdAt: Date.parse(o.createdAt) || Date.now(),
       ox: +o.ox || 0, oy: +o.oy || 0, px: +o.px || 0, py: +o.py || 0, id: o.id || uid() };
@@ -264,7 +291,7 @@ async function exportCsv() {
 
 function panelHtml() {
   const groups = {};
-  notes.forEach((n, i) => { (groups[n.path] ||= { title: n.title, items: [] }).items.push({ n, i }); });
+  notes.forEach((n, i) => { const k = n.ctx || n.path; (groups[k] ||= { title: n.ctx ? `פופאפ · ${n.ctxTitle || ''}` : n.title, popup: !!n.ctx, items: [] }).items.push({ n, i }); });
   const open = notes.filter((n) => n.status !== 'done').length;
   return `
     <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
@@ -279,7 +306,7 @@ function panelHtml() {
     <div class="flex-1 overflow-y-auto px-5 py-3">
       ${notes.length ? Object.entries(groups).map(([p, g]) => `
         <section class="mb-4">
-          <a href="${esc(p)}" class="mb-2 block text-sm font-bold text-primary hover:underline" data-notes-go>${esc(g.title || p)}</a>
+          ${g.popup ? `<p class="mb-2 flex items-center gap-1.5 text-sm font-bold text-primary">${ic('app-window', 'size-4')}${esc(g.title)}</p>` : `<a href="${esc(p)}" class="mb-2 block text-sm font-bold text-primary hover:underline" data-notes-go>${esc(g.title || p)}</a>`}
           <ul class="space-y-2">${g.items.map(({ n, i }) => `
             <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
               <div class="flex items-start gap-2"><span class="note-pin note-pin--static ${n.status === 'done' ? 'is-done' : ''}">${i + 1}</span>
@@ -355,9 +382,10 @@ export function initNotes() {
     justDragged = true; setTimeout(() => { justDragged = false; }, 0);
     d.pin.classList.remove('is-dragging');
     // the element under the drop point, looking through the pins layer
-    const layer = document.getElementById('note-pins'); if (layer) layer.style.display = 'none';
+    const layers = ['note-pins', 'note-pins-modal'].map((id) => document.getElementById(id)).filter(Boolean);
+    layers.forEach((l) => { l.style.display = 'none'; });
     const target = document.elementFromPoint(ev.clientX, ev.clientY) || document.body;
-    if (layer) layer.style.display = '';
+    layers.forEach((l) => { l.style.display = ''; });
     const n = notes.find((x) => x.id === d.id);
     if (n) { put({ ...n, ...anchorAt(ev.clientX, ev.clientY, target) }); toast('מיקום ההערה עודכן'); }
   });
@@ -394,6 +422,9 @@ export function initNotes() {
   });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !document.getElementById('notes-panel').hidden) openPanel(false); });
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderPins, 150); });
+  const mr = document.getElementById('modal-root');
+  if (mr) new MutationObserver(() => { clearTimeout(t); t = setTimeout(renderPins, 60); }).observe(mr, { childList: true });
+  let raf = 0; document.addEventListener('scroll', (ev) => { if (ev.target instanceof Element && ev.target.closest('#modal-root')) { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderPins); } }, true);
   renderPanel();
   connectDb();
 }

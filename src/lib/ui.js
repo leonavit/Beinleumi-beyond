@@ -32,7 +32,7 @@ export function openModal({ title, body, footer = '', size = 'md', id = 'modal',
   const root = qs('#modal-root');
   root.innerHTML = `
     <div class="fixed inset-0 z-[60] flex justify-center bg-black/45 ${center ? 'items-center p-4' : 'items-end p-0 sm:items-center sm:p-4'}" data-modal-backdrop>
-      <div class="flex max-h-[92vh] w-full ${w} flex-col overflow-hidden bg-surface shadow-pop ${center ? 'rounded-xl' : 'rounded-t-xl sm:rounded-xl'}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
+      <div class="relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden bg-surface shadow-pop ${center ? 'rounded-xl' : 'rounded-t-xl sm:rounded-xl'}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
         <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
           <h2 id="${id}-title" class="h3">${title}</h2>
           <button class="icon-btn -me-2" data-modal-close aria-label="סגירה">${ic('x')}</button>
