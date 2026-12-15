@@ -41,11 +41,12 @@ export async function initLottieIcons(root = document) {
     const [from, to] = hoverSegment(data);
     anim.addEventListener('DOMLoaded', () => { anim.setSegment(from, to); anim.goToAndStop(0, true); });
     if (reduce || el.hasAttribute('data-lottie-still')) return;
-    const host = el.closest('a, button') || el;
+    // data-lottie-host: a wider area that starts the animation on hover (e.g. the whole mall tile for its flip button)
+    const host = (el.dataset.lottieHost && el.closest(el.dataset.lottieHost)) || el.closest('a, button') || el;
     let playing = false;
     const play = () => { if (playing) return; playing = true; anim.goToAndPlay(0, true); };
     anim.addEventListener('complete', () => { playing = false; anim.goToAndStop(0, true); });
     host.addEventListener('mouseenter', play);
-    host.addEventListener('focus', play);
+    host.addEventListener('focusin', play);
   }));
 }
