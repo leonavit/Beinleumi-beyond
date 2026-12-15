@@ -675,3 +675,9 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 .cat-side__sub { margin: .125rem 0 .5rem; padding-inline-start: 1.5rem; display: grid; gap: .0625rem; border-inline-start: 2px solid var(--color-line); margin-inline-start: 1.25rem; }
 .cat-side__sub .cat-side__link { font-size: .875rem; padding-block: .375rem; }
 .cat-side__sub--3 { margin-inline-start: .75rem; padding-inline-start: .75rem; }
+
+/* Notes panel → the number opens the note on the site */
+.note-pin--locate { cursor: pointer; }
+.note-pin.is-flash { animation: note-flash .6s ease-in-out 4; z-index: 2; }
+@keyframes note-flash { 50% { box-shadow: 0 0 0 10px rgb(251 188 44 / .45), 0 2px 8px rgb(24 40 95 / .35); transform: translate(-50%, -50%) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .note-pin.is-flash { animation: none; background: #18285f; color: #fff; } }

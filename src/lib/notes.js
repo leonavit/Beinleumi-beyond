@@ -330,7 +330,7 @@ function panelHtml() {
           ${g.popup ? `<p class="mb-2 flex items-center gap-1.5 text-sm font-bold text-primary">${ic('app-window', 'size-4')}${esc(g.title)}</p>` : `<a href="${esc(p)}" class="mb-2 block text-sm font-bold text-primary hover:underline" data-notes-go>${esc(g.title || p)}</a>`}
           <ul class="space-y-2">${g.items.map(({ n, i }) => `
             <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
-              <div class="flex items-start gap-2"><span class="note-pin note-pin--static ${n.status === 'done' ? 'is-done' : ''}">${i + 1}</span>
+              <div class="flex items-start gap-2"><button type="button" class="note-pin note-pin--static note-pin--locate ${n.status === 'done' ? 'is-done' : ''}" data-notes-locate="${esc(n.id)}" aria-label="הצגת הערה ${i + 1} באתר" title="מעבר להערה באתר">${i + 1}</button>
                 <p class="min-w-0 flex-1 whitespace-pre-wrap ${n.status === 'done' ? 'line-through' : ''}">${esc(n.text)}</p></div>
               <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')} · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}</p>
               <div class="mt-2 flex gap-3 text-xs">
@@ -341,6 +341,28 @@ function panelHtml() {
             </li>`).join('')}</ul>
         </section>`).join('') : '<p class="py-10 text-center text-ink-3">עדיין אין הערות. קליק ימני על כל אזור באתר כדי להוסיף.</p>'}
     </div>`;
+}
+/* Panel → click a note's number: go to its page, open its popup / menu if it lives in one, scroll its pin into view and open it. */
+const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+async function locateNote(id) {
+  const n = notes.find((x) => x.id === id); if (!n) return;
+  openPanel(false); closeCompose();
+  if (pinsHidden()) { localStorage.setItem(HIDE, '0'); renderPanel(); }
+  if (!showsHere(n)) { toast(`ההערה מיועדת ל${n.scope === 'mobile' ? 'ניידים' : 'דסקטופ'} בלבד · שנו את רוחב החלון כדי לראות אותה`); }
+  if (path() !== n.path) { location.hash = n.path; await wait(900); }
+  if (n.ctx === 'layer:mega-menu') { document.querySelector('[data-cat-toggle]')?.click(); await wait(900); }
+  else if (n.ctx === 'layer:user-menu') { document.querySelector('[data-user-menu] button')?.click(); await wait(500); }
+  else if (n.ctx === 'modal:auth') { [...document.querySelectorAll('[data-action=login]')].find((b) => b.getClientRects().length)?.click(); await wait(700); }
+  else if (n.ctx) { toast(`ההערה נמצאת ב${ctxLabel(n)} · פתחו אותו כדי לראות אותה`); return; }
+  if (!showsHere(n)) return;
+  renderPins();
+  const pin = document.querySelector(`[data-note-pin="${CSS.escape(id)}"]`);
+  if (!pin) { toast('המקום של ההערה לא נמצא בעמוד הזה'); return; }
+  pin.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  await wait(550);
+  const again = document.querySelector(`[data-note-pin="${CSS.escape(id)}"]`) || pin;
+  again.classList.add('is-flash'); setTimeout(() => again.classList.remove('is-flash'), 2400);
+  openPin(id, again);
 }
 function renderPanel() {
   const p = document.getElementById('notes-panel');
@@ -412,6 +434,8 @@ export function initNotes() {
     if (ev.target.closest('#notes-fab')) { openPanel(document.getElementById('notes-panel').hidden); return; }
     if (ev.target.closest('[data-notes-close]')) { openPanel(false); return; }
     if (ev.target.closest('[data-notes-go]')) { openPanel(false); return; }
+    const loc = ev.target.closest('[data-notes-locate]');
+    if (loc) { locateNote(loc.dataset.notesLocate); return; }
     if (ev.target.closest('[data-notes-export]')) { exportCsv(); return; }
     const t = ev.target.closest('[data-notes-toggle]');
     if (t) { const n = notes.find((x) => x.id === t.dataset.notesToggle); if (n) put({ ...n, status: n.status === 'done' ? 'open' : 'done' }); return; }
