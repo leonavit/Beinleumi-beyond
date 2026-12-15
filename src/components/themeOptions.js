@@ -852,7 +852,7 @@ function toggleVersion() {
   const two = matchesCurrent(v);
   set((s) => { Object.assign(s.config, THEME_DEFAULTS, two ? {} : v.config); }, 'config');
   renderBlocks(); renderVersions(); syncVersionFab();
-  toast(two ? '1 · ברירת המחדל' : `2 · הגרסה "${v.name}"`);
+  if (two) toast('1 · ברירת המחדל'); else showVersionChanges(v); // 1 → 2: the same changes popup as loading the version from the panel
 }
 
 /* Loading a saved version → it is applied, the panel closes and a simple popup lists what this version changes compared
