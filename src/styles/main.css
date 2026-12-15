@@ -340,9 +340,9 @@ html[data-corners="square"] .rounded { border-radius: 0; }
 .hero-full .embla__slide > div:first-child { aspect-ratio: 16 / 9; }
 @media (min-width: 768px) { .hero-full .embla__slide > div:first-child { aspect-ratio: auto; height: clamp(320px, 32vw, 560px); } }
 .hero-full [data-embla-dots] { margin-top: .75rem; }
-/* Inner shadow over the full-width hero (requested: inset 0 4px 5px rgba(189,208,225,.76)); a layer above the slides so the images don't cover it */
+/* Inner shadow along the bottom edge of the full-width hero (inset 0 -4px 5px rgba(189,208,225,.76)); a layer above the slides so the images don't cover it */
 .hero-full .embla { position: relative; }
-.hero-full .embla::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 4px 5px rgba(189, 208, 225, .76); }
+.hero-full .embla::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 -4px 5px rgba(189, 208, 225, .76); }
 .hero-full [data-embla-prev] { inset-inline-start: 1.25rem; }
 .hero-full [data-embla-next] { inset-inline-end: 1.25rem; }
 .theme-preview__hero { height: 12px; border-radius: 2px; background: linear-gradient(90deg, #f6c66b, #e9a07f); }

@@ -790,3 +790,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.85: home → קניון המוצרים — the flip button's icon is the client's Lottie "wired-outline-231 arrow-spin-right" (`public/lottie/flip-arrow.json`, stroke recoloured to the brand navy and thickened for 24px; original in `scripts/source/`). It rests still and plays its hover-roll only when the pointer enters the tile (or the button gets focus) — `data-lottie-host` lets a wider area start a Lottie icon.
 - v7.86: mall flip icon stroke regular instead of bold (stroke 34 → 23 on the 430px canvas, 2/3 like Lordicon's regular : bold).
 - v7.87: full-width hero slider — inner shadow `inset 0 4px 5px rgba(189,208,225,.76)` on a layer above the slides.
+- v7.88: the hero inner shadow moved to the bottom edge (`inset 0 -4px 5px …`).
