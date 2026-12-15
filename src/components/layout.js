@@ -25,10 +25,10 @@ export function footer() {
       ${categories.map(col).join('')}
     </nav>
     <div class="border-t border-white/15">
-      <div class="container-x flex flex-col gap-3 py-5 text-meta text-white/60 md:flex-row md:items-center md:justify-between">
+      <div class="container-x flex flex-col gap-3 py-5 text-meta text-white md:flex-row md:items-center md:justify-between">
         <p>© 2026 Beyond</p>
         <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="מידע משפטי">
-          ${LEGAL.map((d) => `<a href="#/legal/${d.slug}" class="focus-ring rounded-sm hover:text-white">${d.title}</a>`).join('')}
+          ${LEGAL.map((d) => `<a href="#/legal/${d.slug}" class="focus-ring rounded-sm underline-offset-4 hover:underline">${d.title}</a>`).join('')}
         </nav>
       </div>
     </div>

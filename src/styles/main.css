@@ -648,5 +648,8 @@ html:not([data-footsmall="on"]) .footer-small-logo + nav { padding-top: 2.5rem; 
 html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-beyond.webp') bottom / 100% 70vh repeat-x, #0f286b; }
 @media (max-width: 767px) { html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-beyond.webp') bottom / 100% 200px repeat-x, #0f286b; } }
 
-/* Footer 100px taller (space under the copyright row, where the Beyond background glows) */
-@media (min-width: 768px) { .site-footer { padding-bottom: 100px; } }
+/* Footer, tablet / desktop: the same space above the column headings and below the copyright row (96px each) */
+@media (min-width: 768px) {
+  .site-footer { padding-bottom: 76px; } /* + the row's own 20px = 96px */
+  html:not([data-footsmall="on"]) .footer-small-logo + nav { padding-top: 96px; }
+}
