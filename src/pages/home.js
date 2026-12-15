@@ -52,7 +52,7 @@ function mallGroups() {
           <a href="${href}" class="focus-ring m-3 mt-2 inline-flex items-center justify-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-white/90 ${big ? 'sm:m-6 md:m-8 md:self-start' : ''}">לכל ${e(g.name)} ${ic('arrow-left', 'size-4')}</a>
         </div>
       </div>
-      <button type="button" class="mall-flip__btn focus-ring absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-primary shadow-card backdrop-blur transition-colors hover:bg-white" data-flip aria-pressed="false" aria-label="הצגת תתי-הקטגוריות"><span class="grid size-6 place-items-center" data-lottie="flip-arrow" data-lottie-host="[data-flip-card]" aria-hidden="true">${ic('rotate-3d', 'size-[18px]')}</span></button>
+      <button type="button" class="mall-flip__btn focus-ring absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-primary shadow-card backdrop-blur transition-colors hover:bg-white" data-flip aria-pressed="false" aria-label="הצגת תתי-הקטגוריות"><span class="grid size-6 place-items-center" data-lottie="flip-arrow" data-lottie-host="[data-flip-card]" data-lottie-loop aria-hidden="true">${ic('rotate-3d', 'size-[18px]')}</span></button>
     </div>`;
     return car ? `<div class="embla__slide mall-slide ${big ? 'sm:col-span-2 sm:row-span-2' : ''}">${card}</div>` : card;
   };

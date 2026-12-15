@@ -44,9 +44,17 @@ export async function initLottieIcons(root = document) {
     // data-lottie-host: a wider area that starts the animation on hover (e.g. the whole mall tile for its flip button)
     const host = (el.dataset.lottieHost && el.closest(el.dataset.lottieHost)) || el.closest('a, button') || el;
     let playing = false;
-    const play = () => { if (playing) return; playing = true; anim.goToAndPlay(0, true); };
-    anim.addEventListener('complete', () => { playing = false; anim.goToAndStop(0, true); });
+    // data-lottie-loop: keeps playing while the pointer stays on the host, and finishes the current turn after it leaves
+    const loop = el.hasAttribute('data-lottie-loop');
+    let over = false;
+    const play = () => { over = true; if (playing) return; playing = true; anim.goToAndPlay(0, true); };
+    anim.addEventListener('complete', () => {
+      if (loop && over) { anim.goToAndPlay(0, true); return; }
+      playing = false; anim.goToAndStop(0, true);
+    });
     host.addEventListener('mouseenter', play);
     host.addEventListener('focusin', play);
+    host.addEventListener('mouseleave', () => { over = false; });
+    host.addEventListener('focusout', () => { over = false; });
   }));
 }
