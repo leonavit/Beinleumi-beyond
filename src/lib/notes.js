@@ -136,10 +136,12 @@ const showsHere = (n) => !n.scope || n.scope === 'both' || n.scope === viewNow()
 
 /* ---------- compose popup ---------- */
 function closeCompose() { document.getElementById('note-compose')?.remove(); }
-function openCompose({ x, y, target, edit }) {
+function openCompose({ x, y, target, edit, general }) {
   closeCompose();
+  // general: a note written in the notes panel, not tied to a place on the site (no pin, no desktop / mobile choice)
+  general = general || edit?.general;
   // edit: an existing note — same form, filled in; keeps its place, page and status
-  const draft = edit || {
+  const draft = edit || (general ? { general: true, path: '#general', title: 'הערה כללית', device: innerWidth < 768 ? 'מובייל' : innerWidth < 1024 ? 'טאבלט' : 'דסקטופ' } : null) || {
     path: path(), title: document.title.replace(/ · Beyond$/, ''), ...anchorAt(x, y, target), ...ctxOf(target),
     device: innerWidth < 768 ? 'מובייל' : innerWidth < 1024 ? 'טאבלט' : 'דסקטופ',
   };
@@ -150,9 +152,9 @@ function openCompose({ x, y, target, edit }) {
   box.setAttribute('aria-label', 'הוספת הערה');
   box.innerHTML = `
     <p class="mb-2 flex items-center gap-2 text-sm font-bold">${ic(edit ? 'message-square-text' : 'message-square-plus', 'size-4 text-primary')}${edit ? 'עריכת הערה' : 'הערה חדשה'}</p>
-    <textarea class="input min-h-24 text-sm" placeholder="מה צריך לשנות כאן?" data-note-text>${edit ? esc(edit.text) : ''}</textarea>
+    <textarea class="input min-h-24 text-sm" placeholder="${general ? 'הערה כללית על האתר' : 'מה צריך לשנות כאן?'}" data-note-text>${edit ? esc(edit.text) : ''}</textarea>
     <input class="input mt-2 text-sm" placeholder="השם שלך (לא חובה)" value="${esc(edit ? edit.author || '' : localStorage.getItem(NAME) || '')}" data-note-author>
-    <fieldset class="mt-3">
+    <fieldset class="mt-3" ${general ? 'hidden' : ''}>
       <legend class="mb-1.5 text-xs font-bold">ההערה עבור <span class="text-danger">*</span></legend>
       <div class="flex flex-wrap gap-2" data-note-scope>
         ${SCOPES.map(([k, l]) => `<label class="note-scope"><input type="checkbox" class="check" value="${k}" data-note-scope-opt ${edit?.scope === k ? 'checked' : ''}>${l}</label>`).join('')}
@@ -176,14 +178,15 @@ function openCompose({ x, y, target, edit }) {
   const save = () => {
     const text = ta.value.trim();
     if (!text) { ta.focus(); return; }
-    const scope = opts.find((o) => o.checked)?.value;
-    if (scope) localStorage.setItem(HIDE, '0');
+    const scope = general ? 'both' : opts.find((o) => o.checked)?.value;
+    if (scope && !general) localStorage.setItem(HIDE, '0');
     if (!scope) { box.querySelector('[data-note-scope-err]').classList.remove('hidden'); opts[0].focus(); return; }
     const author = box.querySelector('[data-note-author]').value.trim();
     if (edit) { put({ ...edit, text, author, scope, editedAt: Date.now() }); closeCompose(); toast('ההערה עודכנה'); return; }
     localStorage.setItem(NAME, author);
     put({ ...draft, id: uid(), text, author, scope, status: 'open', createdAt: Date.now() });
     closeCompose();
+    if (general) renderPanel();
     toast(db ? 'ההערה נשמרה' : 'ההערה נשמרה בדפדפן הזה · אפשר לייצא ל־CSV מחלון ההערות');
   };
   box.querySelector('[data-note-save]').addEventListener('click', save);
@@ -307,9 +310,21 @@ async function exportCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+const noteItem = (n, i) => `
+            <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
+              <div class="flex items-start gap-2">${n.general ? `<span class="note-pin note-pin--static note-pin--general ${n.status === 'done' ? 'is-done' : ''}" aria-hidden="true">${i + 1}</span>` : `<button type="button" class="note-pin note-pin--static note-pin--locate ${n.status === 'done' ? 'is-done' : ''}" data-notes-locate="${esc(n.id)}" aria-label="הצגת הערה ${i + 1} באתר" title="מעבר להערה באתר">${i + 1}</button>`}
+                <p class="min-w-0 flex-1 whitespace-pre-wrap ${n.status === 'done' ? 'line-through' : ''}">${esc(n.text)}</p></div>
+              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')}${n.general ? '' : ` · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}`}</p>
+              <div class="mt-2 flex gap-3 text-xs">
+                <button type="button" class="btn-link" data-notes-toggle="${esc(n.id)}">${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
+                <button type="button" class="btn-link" data-notes-edit="${esc(n.id)}">עריכה</button>
+                <button type="button" class="btn-link text-danger" data-notes-del="${esc(n.id)}">מחיקה</button>
+              </div>
+            </li>`;
 function panelHtml() {
   const groups = {};
-  notes.forEach((n, i) => { const k = n.ctx || n.path; (groups[k] ||= { title: n.ctx ? ctxLabel(n) : n.title, popup: !!n.ctx, items: [] }).items.push({ n, i }); });
+  const general = notes.map((n, i) => ({ n, i })).filter(({ n }) => n.general);
+  notes.forEach((n, i) => { if (n.general) return; const k = n.ctx || n.path; (groups[k] ||= { title: n.ctx ? ctxLabel(n) : n.title, popup: !!n.ctx, items: [] }).items.push({ n, i }); });
   const open = notes.filter((n) => n.status !== 'done').length;
   return `
     <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
@@ -325,21 +340,19 @@ function panelHtml() {
     </div>
     <p class="px-5 pt-3 text-xs text-ink-3">קליק ימני על כל אזור באתר מוסיף הערה (Shift + קליק ימני — התפריט הרגיל). ${db ? 'ההערות נשמרות במאגר המשותף של הפרוטוטייפ.' : 'ההערות נשמרות בדפדפן הזה — כדאי לייצא ל־CSV.'}</p>
     <div class="flex-1 overflow-y-auto px-5 py-3">
-      ${notes.length ? Object.entries(groups).map(([p, g]) => `
+      <section class="notes-general mb-5" aria-labelledby="notes-general-h">
+        <div class="mb-2 flex items-center justify-between gap-2">
+          <h3 id="notes-general-h" class="text-sm font-bold">${ic('notebook-pen', 'size-4 text-primary')}הערות כלליות <span class="font-normal text-ink-3">(${general.length})</span></h3>
+          <button type="button" class="btn btn-secondary btn-sm" data-notes-general-add>${ic('plus', 'size-4')}הערה כללית</button>
+        </div>
+        ${general.length ? `<ul class="space-y-2">${general.map(({ n, i }) => noteItem(n, i)).join('')}</ul>` : '<p class="text-xs text-ink-3">הערות שלא קשורות למקום מסוים באתר. הן לא מוצגות כבועות על העמודים.</p>'}
+      </section>
+      <h3 class="mb-2 flex items-center gap-1.5 text-sm font-bold">${ic('message-square-text', 'size-4 text-primary')}הערות על אזורים באתר <span class="font-normal text-ink-3">(${notes.length - general.length})</span></h3>
+      ${notes.length - general.length ? Object.entries(groups).map(([p, g]) => `
         <section class="mb-4">
           ${g.popup ? `<p class="mb-2 flex items-center gap-1.5 text-sm font-bold text-primary">${ic('app-window', 'size-4')}${esc(g.title)}</p>` : `<a href="${esc(p)}" class="mb-2 block text-sm font-bold text-primary hover:underline" data-notes-go>${esc(g.title || p)}</a>`}
-          <ul class="space-y-2">${g.items.map(({ n, i }) => `
-            <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
-              <div class="flex items-start gap-2"><button type="button" class="note-pin note-pin--static note-pin--locate ${n.status === 'done' ? 'is-done' : ''}" data-notes-locate="${esc(n.id)}" aria-label="הצגת הערה ${i + 1} באתר" title="מעבר להערה באתר">${i + 1}</button>
-                <p class="min-w-0 flex-1 whitespace-pre-wrap ${n.status === 'done' ? 'line-through' : ''}">${esc(n.text)}</p></div>
-              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')} · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}</p>
-              <div class="mt-2 flex gap-3 text-xs">
-                <button type="button" class="btn-link" data-notes-toggle="${esc(n.id)}">${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
-                <button type="button" class="btn-link" data-notes-edit="${esc(n.id)}">עריכה</button>
-                <button type="button" class="btn-link text-danger" data-notes-del="${esc(n.id)}">מחיקה</button>
-              </div>
-            </li>`).join('')}</ul>
-        </section>`).join('') : '<p class="py-10 text-center text-ink-3">עדיין אין הערות. קליק ימני על כל אזור באתר כדי להוסיף.</p>'}
+          <ul class="space-y-2">${g.items.map(({ n, i }) => noteItem(n, i)).join('')}</ul>
+        </section>`).join('') : '<p class="py-6 text-center text-sm text-ink-3">עדיין אין הערות על האתר. קליק ימני על כל אזור באתר כדי להוסיף.</p>'}
     </div>`;
 }
 /* Panel → click a note's number: go to its page, open its popup / menu if it lives in one, scroll its pin into view and open it. */
@@ -434,6 +447,8 @@ export function initNotes() {
     if (ev.target.closest('#notes-fab')) { openPanel(document.getElementById('notes-panel').hidden); return; }
     if (ev.target.closest('[data-notes-close]')) { openPanel(false); return; }
     if (ev.target.closest('[data-notes-go]')) { openPanel(false); return; }
+    const gAdd = ev.target.closest('[data-notes-general-add]');
+    if (gAdd) { const r = gAdd.getBoundingClientRect(); openCompose({ x: r.left + r.width / 2, y: r.bottom, general: true }); return; }
     const loc = ev.target.closest('[data-notes-locate]');
     if (loc) { locateNote(loc.dataset.notesLocate); return; }
     if (ev.target.closest('[data-notes-export]')) { exportCsv(); return; }

@@ -692,3 +692,9 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 /* Right navigation bar: the product grid is narrower, so columns follow its own width (cards at least ~250px,
    so the price and "לפרטים" stay on one line) — 4 a row on common desktops instead of 5. */
 @media (min-width: 1024px) { .cat-side-layout .prod-grid { grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); } }
+
+/* Notes panel → general notes (not tied to a place on the site) */
+.notes-general { padding: .75rem; border-radius: .75rem; background: var(--color-sunken, #f1f4f9); }
+.notes-general h3, .notes-general + h3 { display: flex; align-items: center; gap: .375rem; }
+.notes-general .rounded-md { background: var(--color-surface); }
+.note-pin--general { border-radius: 999px; background: #18285f; color: #fff; }
