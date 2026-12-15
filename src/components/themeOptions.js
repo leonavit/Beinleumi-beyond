@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -531,6 +531,25 @@ const BLOCKS = [
           <span class="block text-sm text-ink-2">הלוגו של BEYOND מעל רשימת הקטגוריות בפוטר. כבוי כברירת מחדל</span>
         </span>
       </label>
+      <p class="mb-2 mt-5 text-sm font-bold">רקע הפוטר</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">רקע הפוטר</legend>
+        ${[
+          { id: 'plain', label: 'כחול אחיד', note: 'ברירת מחדל · צבע המותג' },
+          { id: 'beyond', label: 'V2 · רקע ביונד', note: 'כמו באתר bynd.co.il: כחול #0f286b עם הילה בגווני ורוד וזהב בתחתית' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-footerbg" value="${o.id}" class="sr-only" data-theme="footerBg" ${(get().config.footerBg === 'beyond' ? 'beyond' : 'plain') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+              <span style="display:block;height:55%;${o.id === 'beyond' ? 'background:radial-gradient(60% 50% at 10% 100%,#f39a88,transparent 70%),radial-gradient(50% 40% at 45% 100%,#c9a23c,transparent 70%),#0f286b' : 'background:#18285f'}"></span>
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
       <p class="mb-2 mt-5 text-sm font-bold">רקע לוגו · קטגוריות BEYOND</p>
       <fieldset class="space-y-2">
         <legend class="sr-only">רקע לוגו באזור קטגוריות BEYOND</legend>

@@ -643,3 +643,7 @@ html:not([data-footsmall="on"]) .footer-small-logo + nav { padding-top: 2.5rem; 
 .pgal__thumb:hover { opacity: .9; }
 .pgal__thumb[aria-selected="true"] { opacity: 1; outline-color: var(--color-primary); }
 @media (prefers-reduced-motion: reduce) { .pgal__track { scroll-behavior: auto; } }
+
+/* Theme Options → רקע הפוטר → רקע ביונד: the footer image of bynd.co.il (footer-bg.png), sized the same way as there */
+html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-beyond.webp') bottom / 100% 70vh repeat-x, #0f286b; }
+@media (max-width: 767px) { html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-beyond.webp') bottom / 100% 200px repeat-x, #0f286b; } }

@@ -17,7 +17,7 @@ export function footer() {
       <ul class="mt-4 space-y-3 text-sm text-white/80">${subLinks(c).slice(0, 5).map(([h, l]) => `<li><a href="${h}" class="focus-ring flex items-start gap-1.5 rounded-sm hover:text-white">${ic('chevron-left', 'mt-0.5 size-4 shrink-0')}<span>${e(l)}</span></a></li>`).join('')}</ul>
     </div>`;
   return `
-  <footer class="mt-16 bg-primary text-ink-inverse">
+  <footer class="site-footer mt-16 bg-primary text-ink-inverse">
     ${footerWordmark()}
     <div class="brand-line"></div>
     <div class="footer-small-logo container-x pt-10">${logo('', { invert: true })}</div>

@@ -758,3 +758,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Demo in קניון המוצרים: LG StanbyME 2 (mp-270856, טלוויזיות) — 3 LG Electronics press photos (Flickr LGEPR, CC BY 2.0, found via Openverse), square-cropped by `scripts/build_gallery.py` (originals in `scripts/source/gallery/`). They replace the earlier generic Unsplash TV photo; the card uses the first one.
 - For production: the product feed needs an images array per product; the page shows the slider when there are 2+ images and the single image otherwise.
 - v7.61: gallery thumbnails — the active outline was clipped by the scrolling thumbnail row; the row now has 4px padding inside it.
+
+## v7.62 — Footer background option
+- Theme Options → הגדרות עיצוב → "רקע הפוטר" (`footerBg`): "כחול אחיד" (default) or "V2 · רקע ביונד" — the footer image of bynd.co.il (`/cms-resources/Themes/fibi/images/footer-bg.png`, original in `scripts/source/bynd-footer-bg.png`, served as `src/assets/footer-bg-beyond.webp`, minus a 4px off-colour strip on its left edge) on #0f286b, sized like there: desktop `bottom / 100% 70vh repeat-x`, mobile `bottom / 100% 200px repeat-x` (100% instead of 100vw so the scrollbar doesn't shift it).

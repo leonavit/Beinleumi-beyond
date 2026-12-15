@@ -200,6 +200,7 @@ function applyContainer() {
   document.documentElement.dataset.pagebg = pageBgMode();
   document.documentElement.dataset.ppanel = productPanelMode();
   document.documentElement.dataset.footerlogo = footerLogoMode();
+  document.documentElement.dataset.footbg = get().config.footerBg === 'beyond' ? 'beyond' : 'plain';
   document.documentElement.dataset.footsmall = get().config.footerSmallLogo === 'on' ? 'on' : 'off';
 }
 
