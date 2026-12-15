@@ -777,7 +777,7 @@ export function initThemeOptions() {
       const v = loadVersions().find((x) => x.id === load.dataset.versionLoad);
       if (!v) return;
       set((s) => { Object.assign(s.config, THEME_DEFAULTS, v.config); }, 'config');
-      renderBlocks(); renderVersions(v.id); toast(`נטענה הגרסה "${v.name}"`);
+      renderBlocks(); renderVersions(v.id); showVersionChanges(v);
       return;
     }
     if (del) {
@@ -789,7 +789,10 @@ export function initThemeOptions() {
     }
     if (ev.target.closest('[data-theme-open]')) openPanel(true);
     else if (ev.target.closest('[data-theme-close]')) openPanel(false);
-    else if (ev.target.closest('[data-theme-reset]')) confirmReset();
+    else if (ev.target.closest('[data-theme-reset]')) {
+      set((s) => { Object.assign(s.config, THEME_DEFAULTS); }, 'config');
+      renderBlocks(); renderVersions(); toast('הגדרות התבנית אופסו');
+    }
   });
   root.addEventListener('change', (ev) => {
     const key = ev.target.dataset.theme;
@@ -805,61 +808,57 @@ export function initThemeOptions() {
   refreshIcons(root);
 }
 
-/* Reset → first a popup listing what this version changes compared with the defaults (setting: current → default),
- * read from the panel's own labels; resetting happens only from the popup. Nothing to reset → just a toast. */
-function diffFromDefaults() {
+/* Loading a saved version → it is applied, the panel closes and a popup lists what this version changes compared with
+ * the defaults (setting: default → this version), read from the panel's own labels, before browsing on. */
+function diffFromDefaults(cfg) {
   const body = qs('[data-theme-body]');
   const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
   const optLabel = (input) => text(input?.closest('label')?.querySelector('.font-bold')) || input?.value || '';
-  return Object.keys(THEME_DEFAULTS).filter((k) => (get().config[k] ?? THEME_DEFAULTS[k]) !== THEME_DEFAULTS[k]).map((k) => {
-    const cur = get().config[k]; const def = THEME_DEFAULTS[k];
+  return Object.keys(THEME_DEFAULTS).filter((k) => (cfg[k] ?? THEME_DEFAULTS[k]) !== THEME_DEFAULTS[k]).map((k) => {
+    const val = cfg[k]; const def = THEME_DEFAULTS[k];
     const inputs = [...body.querySelectorAll(`[data-theme="${k}"]`)];
     const first = inputs[0];
     const section = text(first?.closest('.theme-block')?.querySelector('summary .font-bold')) || 'הגדרות נוספות';
     if (first?.type === 'checkbox') {
       const onOff = (v) => (v === 'on' ? 'מופעל' : 'כבוי');
-      return { section, name: optLabel(first), from: onOff(cur), to: onOff(def) };
+      return { section, name: optLabel(first), from: onOff(def), to: onOff(val) };
     }
     const fs = first?.closest('fieldset');
     let name = '';
     for (let p = fs?.previousElementSibling; p && !name; p = p.previousElementSibling) if (p.matches('p.font-bold, p.text-sm.font-bold')) name = text(p);
     name ||= text(fs?.querySelector('legend')) || k;
     const lab = (v) => optLabel(inputs.find((i) => i.value === v)) || v;
-    return { section, name, from: lab(cur), to: lab(def) };
+    return { section, name, from: lab(def), to: lab(val) };
   });
 }
-function confirmReset() {
-  const diff = diffFromDefaults();
-  if (!diff.length) { toast('הגדרות התבנית כבר בברירת המחדל'); return; }
-  const active = loadVersions().find(matchesCurrent);
+function showVersionChanges(v) {
+  const diff = diffFromDefaults(v.config);
+  openPanel(false);
+  if (!diff.length) { toast(`נטענה הגרסה "${v.name}" · זהה לברירת המחדל`); return; }
   const groups = {};
   diff.forEach((d) => (groups[d.section] ||= []).push(d));
-  openPanel(false);
   openModal({
     id: 'theme-diff', size: 'lg', center: true,
-    title: `איפוס לברירת המחדל · ${diff.length} שינויים`,
+    title: `הגרסה "${e(v.name)}" · ${diff.length} שינויים מברירת המחדל`,
     body: `
-      <p class="mb-4 text-sm text-ink-2">${active ? `בגרסה <b>"${e(active.name)}"</b>` : 'בהגדרות הנוכחיות'} יש ${diff.length} הגדרות ששונות מברירת המחדל. באיפוס הן יחזרו לערך המודגש:</p>
+      <p class="mb-4 text-sm text-ink-2">הגרסה נטענה. אלה ההגדרות שבהן היא שונה מברירת המחדל (מברירת המחדל ← לערך המודגש בגרסה):</p>
       ${Object.entries(groups).map(([sec, list]) => `
         <section class="mb-4">
           <h3 class="mb-2 text-sm font-bold text-primary">${e(sec)}</h3>
           <ul class="divide-y divide-line rounded-md border border-line">
             ${list.map((d) => `<li class="grid gap-1 px-3 py-2 text-sm sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4">
               <span class="font-semibold">${e(d.name)}</span>
-              <span class="flex flex-wrap items-center gap-1.5 text-ink-2"><span class="line-through decoration-ink-3/60">${e(d.from)}</span>${ic('arrow-left', 'size-3.5 shrink-0')}<span class="font-semibold text-ink">${e(d.to)}</span></span>
+              <span class="flex flex-wrap items-center gap-1.5 text-ink-2"><span>${e(d.from)}</span>${ic('arrow-left', 'size-3.5 shrink-0')}<span class="font-bold text-primary">${e(d.to)}</span></span>
             </li>`).join('')}
           </ul>
         </section>`).join('')}
-      ${active ? '<p class="text-xs text-ink-3">הגרסה השמורה לא נמחקת: אפשר לטעון אותה שוב מהגדרות התבנית.</p>' : '<p class="text-xs text-ink-3">כדי לשמור את ההגדרות הנוכחיות לפני האיפוס, שמרו אותן כגרסה בהגדרות התבנית.</p>'}`,
-    footer: `<button type="button" class="btn btn-secondary" data-diff-cancel>ביטול</button>
-      <button type="button" class="btn btn-primary" data-diff-reset>${ic('rotate-ccw', 'size-4')}איפוס לברירת המחדל</button>`,
+      <p class="text-xs text-ink-3">אפשר לחזור לברירת המחדל בכל רגע מהגדרות התבנית.</p>`,
+    footer: `<button type="button" class="btn btn-secondary" data-diff-panel>${ic('settings', 'size-4')}להגדרות התבנית</button>
+      <button type="button" class="btn btn-primary" data-diff-go>המשך לגלישה באתר</button>`,
   });
   const box = document.getElementById('modal-root');
-  box.querySelector('[data-diff-cancel]')?.addEventListener('click', () => { closeModal(); openPanel(true); });
-  box.querySelector('[data-diff-reset]')?.addEventListener('click', () => {
-    set((s) => { Object.assign(s.config, THEME_DEFAULTS); }, 'config');
-    closeModal(); renderBlocks(); renderVersions(); toast('הגדרות התבנית אופסו');
-  });
+  box.querySelector('[data-diff-go]')?.addEventListener('click', () => closeModal());
+  box.querySelector('[data-diff-panel]')?.addEventListener('click', () => { closeModal(); openPanel(true); });
 }
 
 /* Saved versions: named snapshots of every Theme Option (the THEME_DEFAULTS keys), kept in this browser.
