@@ -793,3 +793,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.88: the hero inner shadow moved to the bottom edge (`inset 0 -4px 5px …`).
 - v7.89: the hero shadow is now outside, under the slider (`box-shadow: 0 4px 5px rgba(189,208,225,.76)`), instead of an inner shadow.
 - v7.90: the saved-version changes popup has no footer buttons — it closes with × / Esc / a click outside.
+
+## v7.91 — Mobile search bar option
+- Theme Options → הגדרות ניווט → "חיפוש · מובייל" (`mobSearch`): "עמוד חיפוש" (default, unchanged) or "V2 · בר חיפוש נפתח". In V2 the mobile search icon drops a search bar down from under the header's brand line (clip-path animation, top to bottom). Typing lists suggestions as you type: up to 2 matching categories (icon) and 8 items (image + name, matching words in bold, category under it), then "לכל N התוצאות ל״…״" to the search page. Arrow keys / Enter work (combobox + listbox), Esc, the icon again, a click outside or navigating closes it. Same search as the search page (`search()` in data.js).

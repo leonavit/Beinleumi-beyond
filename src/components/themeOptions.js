@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'page', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -357,6 +357,28 @@ const BLOCKS = [
               ${o.id === 'tiles'
                 ? '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'
                 : '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">חיפוש · מובייל</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">חיפוש במובייל</legend>
+        ${[
+          { id: 'page', label: 'עמוד חיפוש', note: 'ברירת מחדל · אייקון החיפוש פותח עמוד חיפוש נפרד' },
+          { id: 'bar', label: 'V2 · בר חיפוש נפתח', note: 'אייקון החיפוש פותח בר מתחת להאדר בהנפשה מלמעלה למטה, עם השלמה אוטומטית של תוצאות: תמונה ושם פריט' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-mobsearch" value="${o.id}" class="sr-only" data-theme="mobSearch" ${(get().config.mobSearch === 'bar' ? 'bar' : 'page') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;align-content:start;gap:3px;padding:4px 8px">
+              <span style="height:5px;border-radius:2px;background:#18285f"></span>
+              ${o.id === 'bar'
+                ? '<span style="height:6px;border-radius:999px;border:1px solid #18285f;background:#fff"></span><span style="display:flex;gap:3px"><span style="width:8px;height:8px;border-radius:2px;background:#b9c2d6"></span><span style="flex:1;height:3px;margin-top:2px;border-radius:2px;background:#b9c2d6"></span></span><span style="display:flex;gap:3px"><span style="width:8px;height:8px;border-radius:2px;background:#b9c2d6"></span><span style="flex:1;height:3px;margin-top:2px;border-radius:2px;background:#b9c2d6"></span></span>'
+                : '<span style="height:6px;border-radius:999px;background:#b9c2d6"></span><span style="flex:1;height:14px;border-radius:2px;background:#fff"></span>'}
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
@@ -821,6 +843,7 @@ const SIMPLE = {
   navSubs: { on: 'תתי קטגוריות בתפריט', off: 'בלי תתי קטגוריות בתפריט' },
   megaMenu: { on: 'מגה מניו לקטגוריות', off: 'בלי מגה מניו' },
   drawerCats: { list: 'רשימת קטגוריות בתפריט הנייד', tiles: 'בלוקי קטגוריות בתפריט הנייד' },
+  mobSearch: { bar: 'בר חיפוש נפתח בנייד עם השלמה אוטומטית', page: 'עמוד חיפוש נפרד בנייד' },
   favs: { on: 'הוספה למועדפים', off: 'בלי הוספה למועדפים' },
   auth: { on: 'התחברות והרשמה', off: 'בלי התחברות והרשמה' },
   authStyle: { popup: 'פופאפ התחברות בעיצוב שונה', bank: 'פופאפ התחברות כמו באתר הבנק' },

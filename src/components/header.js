@@ -1,12 +1,12 @@
 // Global shell — modelled on the existing system templates (Bezeq / Sheba / Vaad Darom):
 // a single header bar, a fixed personal menu on the right ("right slot"),
 // and a mobile drawer that reuses the same menu.
-import { user, notifications, categories, collectionsOf } from '../lib/data.js';
+import { user, notifications, categories, collectionsOf, search as searchData, category as categoryOf } from '../lib/data.js';
 import { brandIcon } from './brandIcons.js';
 import { cartCount, get } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons } from '../lib/ui.js';
-import { iconTile, TILE_VIDEOS, initTileVideos } from './cards.js';
+import { iconTile, TILE_VIDEOS, initTileVideos, pimg } from './cards.js';
 import { initLottieIcons } from '../lib/lottieIcons.js';
 import { initAutoHover } from '../lib/autoHover.js';
 import { favsOn, authOn, loggedIn, firstName, favIds } from '../lib/account.js';
@@ -37,6 +37,7 @@ const PERSONAL = ['#/wallet', '#/orders', '#/favorites', '#/messages', '#/profil
 const menu = () => (favsOn() ? MENU.flatMap((m) => (m[0] === '#/orders' ? [m, ['#/favorites', 'heart', 'המועדפים שלי']] : [m])) : MENU);
 const navV2 = () => ['v2', 'v3'].includes(get().config.nav); // V3 keeps V2's personal/general split
 const navV3 = () => get().config.nav === 'v3';
+const mSearchBar = () => get().config.mobSearch === 'bar'; // Theme Options → הגדרות ניווט → חיפוש · מובייל → V2
 
 /** Second level of a category: sub-categories, groups (mall) or collections. Shared with the footer. */
 export const subLinks = (c) => {
@@ -232,13 +233,25 @@ export function renderHeader() {
         <button class="absolute inset-y-0 end-1 grid w-9 place-items-center text-ink-2" aria-label="חיפוש">${ic('search', 'size-[18px]')}</button>
       </form>
       <div class="ms-auto flex items-center md:ms-0">
-        <a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>
+        ${mSearchBar() ? `<button type="button" class="icon-btn md:hidden" data-msearch-toggle aria-expanded="false" aria-controls="msearch" aria-label="פתיחת החיפוש">${ic('search')}</button>`
+          : `<a href="#/search" class="icon-btn md:hidden" aria-label="חיפוש">${ic('search')}</a>`}
         ${navV2() ? (loggedIn() ? userMenu() : loginBtn()) : ''}
         <a href="#/messages" class="icon-btn" aria-label="ההודעות שלי">${ic('bell')}<span id="badge-notif" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${unread ? '' : 'hidden'}">${unread}</span></a>
         <a href="#/cart" class="icon-btn" aria-label="עגלת קניות">${ic('shopping-cart')}<span id="badge-cart" class="absolute top-1 end-1 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold leading-[18px] text-primary ${cartCount() ? '' : 'hidden'}">${cartCount()}</span></a>
       </div>
     </div>
     <div class="brand-line"></div>
+    ${mSearchBar() ? `<div id="msearch" class="msearch md:hidden" hidden>
+      <form role="search" class="container-x pt-3 pb-3" data-msearch-form>
+        <div class="relative">
+          <label for="mq" class="sr-only">חיפוש</label>
+          <input id="mq" type="search" autocomplete="off" enterkeyhint="search" class="input h-11 !min-h-11 rounded-full !border-primary bg-surface-2 pe-11 ps-4" placeholder="חפש מוצר…"
+            role="combobox" aria-expanded="false" aria-controls="msearch-list" aria-autocomplete="list" data-msearch-input />
+          <button class="absolute inset-y-0 end-1 grid w-10 place-items-center text-primary" aria-label="חיפוש">${ic('search', 'size-5')}</button>
+        </div>
+      </form>
+      <ul id="msearch-list" class="msearch__list" role="listbox" aria-label="הצעות חיפוש" hidden></ul>
+    </div>` : ''}
     ${megaOn() ? megaMenu() : ''}
   </header>
   ${drawer()}`;
@@ -343,11 +356,81 @@ function bindHeader() {
     }
     if (ev.target.closest('[data-drawer-close]') || ev.target.closest('[data-drawer-link]')) openDrawer(false);
   });
+  bindMobileSearch();
   qs('[data-search-form]').addEventListener('submit', (ev) => {
     ev.preventDefault();
     location.hash = `#/search?q=${encodeURIComponent(qs('[data-search-input]').value.trim())}`;
   });
 }
+/* Mobile search bar (Theme Options → חיפוש · מובייל → V2): the search icon drops a bar down from under the header's
+ * brand line; typing lists matching categories and items (image + name) as you type; Enter / "לכל התוצאות" opens the
+ * search page. Esc, the icon again, a click outside or any navigation closes it. */
+let msTimer;
+export function closeMobileSearch(focusBack = false) {
+  const box = qs('#msearch'); const t = qs('[data-msearch-toggle]');
+  if (!box || box.hidden) return;
+  box.classList.remove('is-open'); t?.setAttribute('aria-expanded', 'false');
+  clearTimeout(msTimer); msTimer = setTimeout(() => { box.hidden = true; }, 280);
+  if (focusBack) t?.focus();
+}
+function bindMobileSearch() {
+  const box = qs('#msearch'); if (!box) return;
+  const toggle = qs('[data-msearch-toggle]'); const input = qs('[data-msearch-input]'); const list = qs('#msearch-list');
+  const open = () => {
+    clearTimeout(msTimer); box.hidden = false; toggle.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-open')));
+    input.focus({ preventScroll: true });
+  };
+  toggle.addEventListener('click', () => (box.hidden ? open() : closeMobileSearch()));
+  typePlaceholder(input);
+  const mark = (txt, q) => {
+    const safe = e(txt); const w = q.trim().split(/\s+/).filter(Boolean).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return w.length ? safe.replace(new RegExp(`(${w.join('|')})`, 'gi'), '<mark>$1</mark>') : safe;
+  };
+  let active = -1;
+  const items = () => [...list.querySelectorAll('[role="option"]')];
+  const setActive = (i) => {
+    const all = items(); active = all.length ? (i + all.length) % all.length : -1;
+    all.forEach((o, k) => o.setAttribute('aria-selected', String(k === active)));
+    input.setAttribute('aria-activedescendant', active >= 0 ? all[active].id : '');
+    all[active]?.scrollIntoView({ block: 'nearest' });
+  };
+  const render = () => {
+    const q = input.value.trim();
+    active = -1; input.removeAttribute('aria-activedescendant');
+    if (!q) { list.hidden = true; list.innerHTML = ''; input.setAttribute('aria-expanded', 'false'); return; }
+    const res = searchData(q);
+    const cats = res.cats.slice(0, 2); const prods = res.products.slice(0, 8);
+    const total = res.products.length;
+    list.innerHTML = `
+      ${cats.map((c, i) => `<li id="ms-c${i}" role="option" aria-selected="false"><a href="#/category/${c.slug}" class="msearch__item" tabindex="-1">
+        <span class="msearch__thumb msearch__thumb--icon">${brandIcon(c.icon, 'size-8')}</span>
+        <span class="min-w-0"><span class="block truncate font-semibold">${mark(c.name, q)}</span><span class="block text-xs text-ink-3">קטגוריה</span></span></a></li>`).join('')}
+      ${prods.map((p, i) => `<li id="ms-p${i}" role="option" aria-selected="false"><a href="#/${p.kind === 'collection' ? 'collection' : 'product'}/${p.id}" class="msearch__item" tabindex="-1">
+        <span class="msearch__thumb">${pimg(p, 'size-full', '56px')}</span>
+        <span class="min-w-0"><span class="msearch__title">${mark(p.title, q)}</span><span class="block truncate text-xs text-ink-3">${e(categoryOf(p.category)?.name || '')}</span></span></a></li>`).join('')}
+      ${total || cats.length ? `<li id="ms-all" role="option" aria-selected="false"><a href="#/search?q=${encodeURIComponent(q)}" class="msearch__all" tabindex="-1">${total ? `לכל ${total} התוצאות` : 'לעמוד החיפוש'} ל״${e(q)}״${ic('chevron-left', 'size-4')}</a></li>`
+        : `<li class="msearch__empty">לא נמצאו תוצאות ל״${e(q)}״</li>`}`;
+    list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    refreshIcons(list);
+  };
+  let deb;
+  input.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(render, 120); });
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); setActive(active + 1); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); setActive(active - 1); }
+    else if (ev.key === 'Enter' && active >= 0) { ev.preventDefault(); items()[active].querySelector('a')?.click(); }
+    else if (ev.key === 'Escape') { ev.preventDefault(); closeMobileSearch(true); }
+  });
+  qs('[data-msearch-form]').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const q = input.value.trim(); if (!q) return;
+    closeMobileSearch(); location.hash = `#/search?q=${encodeURIComponent(q)}`;
+  });
+  list.addEventListener('click', (ev) => { if (ev.target.closest('a')) closeMobileSearch(); });
+  document.addEventListener('click', (ev) => { if (!box.hidden && !ev.target.closest('#msearch, [data-msearch-toggle], #note-compose, .note-pin')) closeMobileSearch(); });
+}
+
 let escBound = false;
 export function bindDrawerEsc() {
   if (escBound) return; escBound = true;
@@ -366,5 +449,6 @@ export function syncHeader(path) {
   document.querySelectorAll('[data-msg-count]').forEach((x) => (x.textContent = unread || ''));
   const q = qs('[data-search-input]');
   if (q && !path.startsWith('/search')) q.value = '';
+  closeMobileSearch();
   void get;
 }

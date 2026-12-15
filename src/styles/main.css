@@ -700,3 +700,19 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 .notes-general h3, .notes-general + h3 { display: flex; align-items: center; gap: .375rem; }
 .notes-general .rounded-md { background: var(--color-surface); }
 .note-pin--general { border-radius: 999px; background: #18285f; color: #fff; }
+
+/* Mobile search bar (Theme Options → חיפוש · מובייל → V2): drops down from under the header's brand line */
+.msearch { position: absolute; inset-inline: 0; top: 100%; background: var(--color-surface); border-bottom: 1px solid var(--color-line);
+  box-shadow: 0 10px 24px -12px rgb(24 40 95 / .35); clip-path: inset(0 0 100% 0); transition: clip-path .28s cubic-bezier(.2, .7, .2, 1); }
+.msearch.is-open { clip-path: inset(0 0 -40px 0); }
+.msearch__list { max-height: calc(100dvh - var(--header-h) - 5.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 0 .5rem; border-top: 1px solid var(--color-line); }
+.msearch__item { display: flex; align-items: center; gap: .75rem; padding: .5rem var(--gutter, 1rem); color: var(--color-ink); }
+[role="option"][aria-selected="true"] > .msearch__item, .msearch__item:hover { background: var(--color-sunken, #f1f4f9); }
+.msearch__thumb { flex: none; width: 3.5rem; height: 3.5rem; overflow: hidden; border-radius: var(--radius-md); background: #fff; box-shadow: 0 0 0 1px var(--color-line); }
+.msearch__thumb--icon { display: grid; place-items: center; background: var(--color-sunken, #f1f4f9); box-shadow: none; }
+.msearch__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+.msearch__list mark { background: transparent; color: var(--color-primary); font-weight: 800; }
+.msearch__all { display: flex; align-items: center; justify-content: center; gap: .25rem; margin: .5rem var(--gutter, 1rem) 0; padding: .625rem; border-radius: 999px; background: var(--color-primary); color: #fff; font-weight: 700; font-size: .9375rem; }
+[role="option"][aria-selected="true"] > .msearch__all { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.msearch__empty { padding: 1rem var(--gutter, 1rem); color: var(--color-ink-3); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .msearch { transition: none; } }
