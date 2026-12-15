@@ -791,3 +791,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.86: mall flip icon stroke regular instead of bold (stroke 34 → 23 on the 430px canvas, 2/3 like Lordicon's regular : bold).
 - v7.87: full-width hero slider — inner shadow `inset 0 4px 5px rgba(189,208,225,.76)` on a layer above the slides.
 - v7.88: the hero inner shadow moved to the bottom edge (`inset 0 -4px 5px …`).
+- v7.89: the hero shadow is now outside, under the slider (`box-shadow: 0 4px 5px rgba(189,208,225,.76)`), instead of an inner shadow.
