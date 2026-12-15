@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'top', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -249,6 +249,25 @@ const BLOCKS = [
           </label>`).join('')}
       </fieldset>
       ${cur ? '' : `<p class="mt-3 flex gap-2 text-xs text-ink-3">${ic('info', 'size-4')}בכלי הסקירה נבחר מבנה חלקי (בר צד אחד).</p>`}
+      <p class="mb-2 mt-5 text-sm font-bold">עמוד קטגוריה</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">פריסת עמוד קטגוריה</legend>
+        ${[
+          { id: 'top', label: 'סינון למעלה', note: 'ברירת מחדל · צ׳יפים מעל התוכן, ברוחב מלא' },
+          { id: 'side', label: 'V2 · בר ניווט ימני', note: 'בדסקטופ: רשימת כל הקטגוריות מימין, עם תתי־הקטגוריות של הקטגוריה הפתוחה וסימון העמוד הפעיל. גם בעמודי תת־קטגוריה' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-catlayout" value="${o.id}" class="sr-only" data-theme="catLayout" ${(get().config.catLayout === 'side' ? 'side' : 'top') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;gap:3px;padding:5px 8px;grid-template-columns:${o.id === 'side' ? '1fr 2.6fr' : '1fr'};grid-template-rows:${o.id === 'side' ? '1fr' : '5px 1fr'}">
+              ${o.id === 'side' ? '<span style="border-radius:2px;background:#b9c2d6;order:0"></span><span style="border-radius:2px;background:#18285f;order:-1"></span>' : '<span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#18285f"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
       <p class="mb-2 mt-5 text-sm font-bold">עמוד מוצר</p>
       <fieldset class="space-y-2">
         <legend class="sr-only">רוחב בלוק הרכישה בעמוד מוצר</legend>

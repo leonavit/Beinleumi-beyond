@@ -772,3 +772,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.69: the full footer wordmark is the default (`footerLogo: 'full'`, listed as "V2 · לוגו מלא מעל הפוטר"); the peeking one is now "V3 · לוגו מבצבץ מעל הפוטר". themeVer 25 moves saved states to full.
 - v7.70: footer bottom row on mobile — the legal links first, "© 2026 Beyond" under them, both centred (tablet / desktop unchanged).
 - v7.71: bank-style login (default) — removed the line under the button ("לקוח/ה בלי גישה לאתר הבנק? הרשמה עם טלפון נייד"); registration with a phone number stays in the V2 popup.
+
+## v7.72 — Category page: right navigation bar option
+- Theme Options → הגדרות פריסה → "עמוד קטגוריה" (`catLayout`): "סינון למעלה" (default, unchanged) or "V2 · בר ניווט ימני". On desktop (≥1024px) category and sub-category pages get a sticky right-hand navigation of all categories; the open category expands to its first level (sub-categories / the mall's groups / the food & shows filters) and, in the mall, the open group expands to its sub-categories. The current page is the filled item (aria-current="page"); its parents are bold in the brand colour. The chip bar is hidden there. Below 1024px nothing changes.

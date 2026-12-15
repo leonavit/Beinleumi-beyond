@@ -1,5 +1,5 @@
 // Category, collection, product and search pages.
-import { category, inCategory, productsOf, collectionsOf, inSub, byId, search, options, fromPrice, perfDate, collectionItems, cleanLabel } from '../lib/data.js';
+import { categories, category, inCategory, productsOf, collectionsOf, inSub, byId, search, options, fromPrice, perfDate, collectionItems, cleanLabel } from '../lib/data.js';
 import { get } from '../lib/state.js';
 import { toast } from '../lib/ui.js';
 import { e, ic, money } from '../lib/utils.js';
@@ -57,12 +57,47 @@ const bindSort = (makeUrl) => document.querySelector('[data-sort]')?.addEventLis
 export function categoryPage({ params, query }) {
   const c = category(params.slug);
   if (!c) return { html: notFound() };
-  if (c.groups) return groupedCategory(c, query);
   // Old ?sub= links in a category whose sub-categories are pages: open that sub-category page.
-  const col = query.sub && collectionsOf(c.slug).find((x) => x.title === query.sub);
+  const col = !c.groups && query.sub && collectionsOf(c.slug).find((x) => x.title === query.sub);
   if (col) return collectionPage({ params: { id: col.id } });
-  return standardCategory(c, query);
+  const page = c.groups ? groupedCategory(c, query) : standardCategory(c, query);
+  return withSideNav(page, { cat: c.slug, group: query.group, sub: query.sub });
 }
+
+/*
+ * Theme Options → הגדרות פריסה → עמוד קטגוריה → "V2 · בר ניווט ימני" (catLayout: 'side').
+ * Desktop (≥1024px): a right-hand navigation of all categories; the open category shows its first level
+ * (sub-categories / product groups / filters) and, in the mall, the open group's sub-categories. The current page is
+ * marked (aria-current="page"), its parents are highlighted. The chip bar is hidden there (the sidebar replaces it).
+ * Below 1024px the page is the same as the default layout.
+ */
+const sideOn = () => get().config.catLayout === 'side';
+function sideNav({ cat, group, sub, col }) {
+  const link = (href, label, current, cls = '') => `<a href="${href}" class="cat-side__link ${cls}" ${current ? 'aria-current="page"' : ''}>${label}</a>`;
+  const children = (c) => {
+    if (c.groups) {
+      return c.groups.map((g) => {
+        const open = g.id === group;
+        const cols = open ? collectionsOf(c.slug).filter((x) => x.group === g.id) : [];
+        return `<li>${link(`#/category/${c.slug}?group=${g.id}`, e(g.name), open && !col, open ? 'is-open' : '')}
+          ${cols.length ? `<ul class="cat-side__sub cat-side__sub--3">${cols.map((x) => `<li>${link(`#/collection/${x.id}`, e(x.title), x.id === col)}</li>`).join('')}</ul>` : ''}</li>`;
+      }).join('');
+    }
+    const cols = collectionsOf(c.slug);
+    if (cols.length) return cols.map((x) => `<li>${link(`#/collection/${x.id}`, e(x.title), x.id === col)}</li>`).join('');
+    return c.subs.map((s) => `<li>${link(`#/category/${c.slug}?sub=${encodeURIComponent(s)}`, e(s), s === sub)}</li>`).join('');
+  };
+  return `<aside class="cat-side" aria-label="ניווט קטגוריות"><nav><ul class="cat-side__list">
+    ${categories.map((c) => {
+      const open = c.slug === cat;
+      return `<li class="${open ? 'is-open' : ''}">
+        ${link(`#/category/${c.slug}`, `${brandIcon(c.icon, 'size-6 shrink-0')}<span>${e(c.name)}</span>`, open && !group && !sub && !col, 'cat-side__top')}
+        ${open ? `<ul class="cat-side__sub">${children(c)}</ul>` : ''}
+      </li>`;
+    }).join('')}
+  </ul></nav></aside>`;
+}
+const withSideNav = (page, ctx) => (sideOn() ? { ...page, html: `<div class="cat-side-layout">${sideNav(ctx)}<div class="min-w-0">${page.html}</div></div>` } : page);
 
 /*
  * One category page template for every category (dev handoff: a single "category page" template).
@@ -74,7 +109,7 @@ export function categoryPage({ params, query }) {
  * Parts with no data are simply left out; there are no carousels on category pages.
  */
 const chipBar = (label, items, activeId, href) => items.length > 1 ? `
-  <nav class="mb-6" aria-label="${label}"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+  <nav class="cat-chips mb-6" aria-label="${label}"><ul class="hscroll -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
     ${items.map(({ id, name, count }) => `<li class="shrink-0"><a href="${href(id)}" ${id === activeId ? 'aria-current="page"' : ''} class="chip aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:text-ink-inverse">${e(name)}<span class="text-xs opacity-60">${count}</span></a></li>`).join('')}
   </ul></nav>` : '';
 const tileSection = (id, title, tiles) => `
@@ -155,7 +190,7 @@ export function collectionPage({ params, query = {} }) {
       ${grid(items)}
     </section>` : `<div class="mt-8">${emptyState({ icon: 'package-search', title: 'המוצרים של תת-קטגוריה זו ייטענו מהמערכת', text: 'קובץ הקטלוג כולל את דף הנחיתה של תת-הקטגוריה בלבד. בגרסת הייצור יוצגו כאן המוצרים שלה, עם מיון כמו בשאר הקטגוריות.' })}</div>`}
     ${siblings.length ? `<section class="section-gap" data-embla aria-labelledby="sib">${sectionHeading({ title: group ? `עוד ב${group.name}` : `עוד ב${c.name}`, href: `#/category/${c.slug}${group ? `?group=${group.id}` : ''}`, controls: true, id: 'sib' })}${productCarousel(siblings)}</section>` : ''}`;
-  return { html, after: () => bindSort(url) };
+  return withSideNav({ html, after: () => bindSort(url) }, { cat: c.slug, group: group?.id, col: p.id });
 }
 
 /* ======================= PRODUCT ======================= */
