@@ -749,6 +749,7 @@ export function initThemeOptions() {
   const root = qs('#theme-root');
   root.innerHTML = `
     <button type="button" class="theme-gear" data-theme-open aria-label="הגדרות תבנית" aria-expanded="false" aria-controls="theme-panel">${ic('settings', 'size-6')}</button>
+    <button type="button" class="version-fab" data-version-toggle aria-pressed="false">1</button>
     <div id="theme-panel" class="theme-panel hidden" aria-hidden="true">
       <div class="theme-panel__backdrop" data-theme-close></div>
       <aside class="theme-panel__sheet" role="dialog" aria-modal="true" aria-labelledby="theme-title">
@@ -774,6 +775,7 @@ export function initThemeOptions() {
     </div>`;
   renderBlocks();
   renderVersions();
+  syncVersionFab();
 
   root.addEventListener('submit', (ev) => {
     if (!ev.target.matches('[data-version-form]')) return;
@@ -809,6 +811,7 @@ export function initThemeOptions() {
       renderVersions(); if (v) toast(`הגרסה "${v.name}" נמחקה`);
       return;
     }
+    if (ev.target.closest('[data-version-toggle]')) { toggleVersion(); return; }
     if (ev.target.closest('[data-theme-open]')) openPanel(true);
     else if (ev.target.closest('[data-theme-close]')) openPanel(false);
     else if (ev.target.closest('[data-theme-reset]')) {
@@ -828,6 +831,28 @@ export function initThemeOptions() {
     if (ev.key === 'Escape' && !qs('#theme-panel').classList.contains('hidden')) openPanel(false);
   });
   refreshIcons(root);
+}
+
+/* Floating 1 / 2 button (under the notes button): switches between the defaults (1) and the saved version (2) —
+ * "beyond -002" if it exists (the browser's own copy first), otherwise the first saved version. */
+const toggleTarget = () => { const list = loadVersions(); return list.find((v) => v.name.trim() === 'beyond -002' && !v.builtin) || list.find((v) => v.name.trim() === 'beyond -002') || list[0]; };
+export function syncVersionFab() {
+  const b = qs('[data-version-toggle]'); if (!b) return;
+  const v = toggleTarget();
+  b.hidden = !v;
+  if (!v) return;
+  const two = matchesCurrent(v);
+  b.textContent = two ? '2' : '1';
+  b.setAttribute('aria-pressed', String(two));
+  b.setAttribute('aria-label', two ? `גרסה 2 פעילה ("${v.name}") · מעבר לברירת המחדל` : `ברירת המחדל פעילה (1) · מעבר לגרסה "${v.name}"`);
+  b.title = b.getAttribute('aria-label');
+}
+function toggleVersion() {
+  const v = toggleTarget(); if (!v) return;
+  const two = matchesCurrent(v);
+  set((s) => { Object.assign(s.config, THEME_DEFAULTS, two ? {} : v.config); }, 'config');
+  renderBlocks(); renderVersions(); syncVersionFab();
+  toast(two ? '1 · ברירת המחדל' : `2 · הגרסה "${v.name}"`);
 }
 
 /* Loading a saved version → it is applied, the panel closes and a simple popup lists what this version changes compared
