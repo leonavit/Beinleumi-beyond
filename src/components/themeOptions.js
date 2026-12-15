@@ -808,55 +808,70 @@ export function initThemeOptions() {
   refreshIcons(root);
 }
 
-/* Loading a saved version → it is applied, the panel closes and a popup lists what this version changes compared with
- * the defaults (setting: default → this version), read from the panel's own labels, before browsing on. */
-function diffFromDefaults(cfg) {
+/* Loading a saved version → it is applied, the panel closes and a simple popup lists what this version changes compared
+ * with the defaults: one plain line per change, with the same illustration as in the panel. */
+const SIMPLE = {
+  slider: { full: 'סליידר ראשי ברוחב 100%', default: 'סליידר ראשי קלאסי' },
+  container: { full: 'רוחב תוכן מלא', 1600: 'רוחב תוכן 1600px', 1440: 'רוחב תוכן 1440px' },
+  slots: { both: 'שלוש עמודות עם באנרים בצדדים', none: 'תוכן בלבד, בלי באנרים בצדדים' },
+  catLayout: { side: 'בר ניווט קטגוריות בעמודי קטגוריה', top: 'סינון קטגוריות מעל התוכן' },
+  productPanel: { default: 'בלוק רכישה רגיל בעמוד מוצר', wide: 'בלוק רכישה רחב בעמוד מוצר' },
+  related: { band: 'מוצרים דומים על רצועת רקע בהירה', inline: 'מוצרים דומים בלי רקע' },
+  nav: { default: 'ניווט קלאסי', v2: 'ניווט עם חלוקה בין אישי לכללי', v3: 'ניווט עליון ליד הלוגו' },
+  navSubs: { on: 'תתי קטגוריות בתפריט', off: 'בלי תתי קטגוריות בתפריט' },
+  megaMenu: { on: 'מגה מניו לקטגוריות', off: 'בלי מגה מניו' },
+  drawerCats: { list: 'רשימת קטגוריות בתפריט הנייד', tiles: 'בלוקי קטגוריות בתפריט הנייד' },
+  favs: { on: 'הוספה למועדפים', off: 'בלי הוספה למועדפים' },
+  auth: { on: 'התחברות והרשמה', off: 'בלי התחברות והרשמה' },
+  authStyle: { popup: 'פופאפ התחברות בעיצוב שונה', bank: 'פופאפ התחברות כמו באתר הבנק' },
+  notes: { on: 'הערות בקליק ימני', off: 'בלי הערות בקליק ימני' },
+  corners: { square: 'ללא פינות מעוגלות', rounded: 'פינות מעוגלות' },
+  radius: { lg: 'פינות מעוגלות גדולות', md: 'פינות מעוגלות בינוניות', sm: 'פינות מעוגלות קטנות' },
+  border: { default: 'מסגרת כרטיסים עדינה', v2: 'מסגרת כרטיסים כהה יותר' },
+  mobCarousel: { default: 'שני פריטים בקרוסלות בנייד', peek: 'קרוסלות בנייד עם הצצה' },
+  mallMobile: { grid: 'קניון המוצרים בנייד: בלוק בכל שורה', carousel: 'קניון המוצרים בנייד: קרוסלה' },
+  pageBg: { none: 'רקע לבן לאתר', all: 'רקע גרדיאנט בכל האתר', contact: 'רקע גרדיאנט רק בצור קשר' },
+  footerLogo: { off: 'בלי לוגו מעל הפוטר', full: 'לוגו מונפש בתחתית, מלא ללא הסתרה', on: 'לוגו מונפש בתחתית, מבצבץ מאחורי הפוטר' },
+  footerSmallLogo: { on: 'לוגו לבן קטן בתוך הפוטר', off: 'בלי לוגו קטן בפוטר' },
+  footerBg: { beyond: 'רקע מיוחד בתחתית כמו באתר ביונד', plain: 'פוטר בכחול אחיד' },
+  logoBg: { on: 'לוגו ברקע העמוד', off: 'בלי לוגו ברקע' },
+  btnGrad: { default: 'כפתורים בגרדיאנט קלאסי', v2: 'כפתורים בגרדיאנט הלוגו', outline: 'כפתורים עם מסגרת גרדיאנט' },
+  headingFx: { none: 'כותרות בלי הנפשה', fadeUp: 'כותרות מונפשות' },
+  colCard: { default: 'כרטיסי תתי קטגוריה עם כותרת על לבן', v2: 'כרטיסי תתי קטגוריה עם תמונה מלאה' },
+  mallBg: { default: 'קניון המוצרים: תמונות מוצר', v2: 'קניון המוצרים: תמונות אווירה', orig: 'קניון המוצרים: תמונות אווירה (מקורי)', v3: 'קניון המוצרים: באנרים בצבעי המותג' },
+  catIcons: { static: 'אייקוני קטגוריות סטטיים', lottie: 'אייקוני קטגוריות מונפשים' },
+  homeCard: { compact: 'כרטיסים קומפקטיים בדף הבית', full: 'כרטיסים מלאים בדף הבית' },
+  headings: { start: 'כותרות מיושרות לימין', center: 'כותרות במרכז' },
+  carouselCount: { on: 'כמות פריטים ליד הכותרות', off: 'בלי כמות פריטים ליד הכותרות' },
+};
+function versionChanges(cfg) {
   const body = qs('[data-theme-body]');
   const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
-  const optLabel = (input) => text(input?.closest('label')?.querySelector('.font-bold')) || input?.value || '';
   return Object.keys(THEME_DEFAULTS).filter((k) => (cfg[k] ?? THEME_DEFAULTS[k]) !== THEME_DEFAULTS[k]).map((k) => {
-    const val = cfg[k]; const def = THEME_DEFAULTS[k];
+    const val = cfg[k];
     const inputs = [...body.querySelectorAll(`[data-theme="${k}"]`)];
-    const first = inputs[0];
-    const section = text(first?.closest('.theme-block')?.querySelector('summary .font-bold')) || 'הגדרות נוספות';
-    if (first?.type === 'checkbox') {
-      const onOff = (v) => (v === 'on' ? 'מופעל' : 'כבוי');
-      return { section, name: optLabel(first), from: onOff(def), to: onOff(val) };
-    }
-    const fs = first?.closest('fieldset');
-    let name = '';
-    for (let p = fs?.previousElementSibling; p && !name; p = p.previousElementSibling) if (p.matches('p.font-bold, p.text-sm.font-bold')) name = text(p);
-    name ||= text(fs?.querySelector('legend')) || k;
-    const lab = (v) => optLabel(inputs.find((i) => i.value === v)) || v;
-    return { section, name, from: lab(def), to: lab(val) };
+    const input = inputs.find((i) => i.type === 'checkbox' || i.value === val) || inputs[0];
+    // illustration: the option's own preview in the panel, or the panel block's icon for on / off settings
+    const art = input?.closest('label')?.querySelector('.theme-preview')?.outerHTML
+      || `<span class="grid size-full place-items-center rounded-md bg-sunken text-primary">${input?.closest('.theme-block')?.querySelector('summary > span')?.innerHTML || ic('settings', 'size-5')}</span>`;
+    const label = SIMPLE[k]?.[val] || `${text(input?.closest('label')?.querySelector('.font-bold')).replace(/^V\d[^·]*·\s*/, '')}`;
+    return { art, label };
   });
 }
 function showVersionChanges(v) {
-  const diff = diffFromDefaults(v.config);
+  const list = versionChanges(v.config);
   openPanel(false);
-  if (!diff.length) { toast(`נטענה הגרסה "${v.name}" · זהה לברירת המחדל`); return; }
-  const groups = {};
-  diff.forEach((d) => (groups[d.section] ||= []).push(d));
+  if (!list.length) { toast(`נטענה הגרסה "${v.name}" · זהה לברירת המחדל`); return; }
   openModal({
-    id: 'theme-diff', size: 'lg', center: true,
-    title: `הגרסה "${e(v.name)}" · ${diff.length} שינויים מברירת המחדל`,
-    body: `
-      <p class="mb-4 text-sm text-ink-2">הגרסה נטענה. אלה ההגדרות שבהן היא שונה מברירת המחדל (מברירת המחדל ← לערך המודגש בגרסה):</p>
-      ${Object.entries(groups).map(([sec, list]) => `
-        <section class="mb-4">
-          <h3 class="mb-2 text-sm font-bold text-primary">${e(sec)}</h3>
-          <ul class="divide-y divide-line rounded-md border border-line">
-            ${list.map((d) => `<li class="grid gap-1 px-3 py-2 text-sm sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4">
-              <span class="font-semibold">${e(d.name)}</span>
-              <span class="flex flex-wrap items-center gap-1.5 text-ink-2"><span>${e(d.from)}</span>${ic('arrow-left', 'size-3.5 shrink-0')}<span class="font-bold text-primary">${e(d.to)}</span></span>
-            </li>`).join('')}
-          </ul>
-        </section>`).join('')}
-      <p class="text-xs text-ink-3">אפשר לחזור לברירת המחדל בכל רגע מהגדרות התבנית.</p>`,
+    id: 'theme-diff', size: 'md', center: true,
+    title: `מה שונה בגרסה "${e(v.name)}"`,
+    sub: `${list.length} שינויים מברירת המחדל`,
+    body: `<ul class="version-changes">${list.map((d) => `<li><span class="version-changes__art" aria-hidden="true">${d.art}</span><span>${e(d.label)}</span></li>`).join('')}</ul>`,
     footer: `<button type="button" class="btn btn-secondary" data-diff-panel>${ic('settings', 'size-4')}להגדרות התבנית</button>
       <button type="button" class="btn btn-primary" data-diff-go>המשך לגלישה באתר</button>`,
   });
   const box = document.getElementById('modal-root');
+  refreshIcons(box);
   box.querySelector('[data-diff-go]')?.addEventListener('click', () => closeModal());
   box.querySelector('[data-diff-panel]')?.addEventListener('click', () => { closeModal(); openPanel(true); });
 }
