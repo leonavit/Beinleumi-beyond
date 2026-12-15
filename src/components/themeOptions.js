@@ -881,11 +881,16 @@ function showVersionChanges(v) {
 const VERSIONS_KEY = 'beyond-theme-versions';
 /* Built-in versions ship with the site (every browser sees them, they can't be deleted). Browser-saved ones come after. */
 const BUILTIN_VERSIONS = [
-  { id: 'builtin-v2', name: 'גרסה 2', builtin: true, saved: '2026-12-15T19:15:00Z',
+  { id: 'builtin-beyond-002', name: 'beyond -002', builtin: true, saved: '2026-12-15T19:15:00Z',
     config: { slider: 'full', corners: 'square', footerLogo: 'full', footerBg: 'beyond', catLayout: 'side', authStyle: 'popup' } },
 ];
 const storedVersions = () => { try { return JSON.parse(localStorage.getItem(VERSIONS_KEY)) || []; } catch { return []; } };
-const loadVersions = () => [...BUILTIN_VERSIONS.map((v) => ({ ...v, config: { ...THEME_DEFAULTS, ...v.config } })), ...storedVersions()];
+// A browser-saved version with the same name as a built-in one replaces it (one entry per name).
+const loadVersions = () => {
+  const stored = storedVersions();
+  const names = new Set(stored.map((v) => v.name.trim()));
+  return [...BUILTIN_VERSIONS.filter((v) => !names.has(v.name)).map((v) => ({ ...v, config: { ...THEME_DEFAULTS, ...v.config } })), ...stored];
+};
 const saveVersions = (list) => { try { localStorage.setItem(VERSIONS_KEY, JSON.stringify(list.filter((v) => !v.builtin))); } catch { toast('לא ניתן לשמור בדפדפן הזה'); } };
 const snapshot = () => Object.fromEntries(Object.keys(THEME_DEFAULTS).map((k) => [k, get().config[k] ?? THEME_DEFAULTS[k]]));
 const matchesCurrent = (v) => Object.keys(THEME_DEFAULTS).every((k) => (v.config[k] ?? THEME_DEFAULTS[k]) === (get().config[k] ?? THEME_DEFAULTS[k]));
