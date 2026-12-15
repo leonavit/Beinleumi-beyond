@@ -882,7 +882,7 @@ const VERSIONS_KEY = 'beyond-theme-versions';
 /* Built-in versions ship with the site (every browser sees them, they can't be deleted). Browser-saved ones come after. */
 const BUILTIN_VERSIONS = [
   { id: 'builtin-beyond-002', name: 'beyond -002', builtin: true, saved: '2026-12-15T19:15:00Z',
-    config: { slider: 'full', corners: 'square', footerLogo: 'full', footerBg: 'beyond', catLayout: 'side', authStyle: 'popup' } },
+    config: { slider: 'full', corners: 'square', footerLogo: 'on', footerBg: 'beyond', catLayout: 'side', authStyle: 'popup' } },
 ];
 const storedVersions = () => { try { return JSON.parse(localStorage.getItem(VERSIONS_KEY)) || []; } catch { return []; } };
 // A browser-saved version with the same name as a built-in one replaces it (one entry per name).
