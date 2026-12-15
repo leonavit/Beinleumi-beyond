@@ -2,7 +2,7 @@
 // Settings are grouped into blocks. To add a setting: add a block to BLOCKS (render + bind) and its default to THEME_DEFAULTS.
 import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
-import { refreshIcons, toast } from '../lib/ui.js';
+import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
 export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'top', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
@@ -789,10 +789,7 @@ export function initThemeOptions() {
     }
     if (ev.target.closest('[data-theme-open]')) openPanel(true);
     else if (ev.target.closest('[data-theme-close]')) openPanel(false);
-    else if (ev.target.closest('[data-theme-reset]')) {
-      set((s) => { Object.assign(s.config, THEME_DEFAULTS); }, 'config');
-      renderBlocks(); renderVersions(); toast('הגדרות התבנית אופסו');
-    }
+    else if (ev.target.closest('[data-theme-reset]')) confirmReset();
   });
   root.addEventListener('change', (ev) => {
     const key = ev.target.dataset.theme;
@@ -806,6 +803,63 @@ export function initThemeOptions() {
     if (ev.key === 'Escape' && !qs('#theme-panel').classList.contains('hidden')) openPanel(false);
   });
   refreshIcons(root);
+}
+
+/* Reset → first a popup listing what this version changes compared with the defaults (setting: current → default),
+ * read from the panel's own labels; resetting happens only from the popup. Nothing to reset → just a toast. */
+function diffFromDefaults() {
+  const body = qs('[data-theme-body]');
+  const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+  const optLabel = (input) => text(input?.closest('label')?.querySelector('.font-bold')) || input?.value || '';
+  return Object.keys(THEME_DEFAULTS).filter((k) => (get().config[k] ?? THEME_DEFAULTS[k]) !== THEME_DEFAULTS[k]).map((k) => {
+    const cur = get().config[k]; const def = THEME_DEFAULTS[k];
+    const inputs = [...body.querySelectorAll(`[data-theme="${k}"]`)];
+    const first = inputs[0];
+    const section = text(first?.closest('.theme-block')?.querySelector('summary .font-bold')) || 'הגדרות נוספות';
+    if (first?.type === 'checkbox') {
+      const onOff = (v) => (v === 'on' ? 'מופעל' : 'כבוי');
+      return { section, name: optLabel(first), from: onOff(cur), to: onOff(def) };
+    }
+    const fs = first?.closest('fieldset');
+    let name = '';
+    for (let p = fs?.previousElementSibling; p && !name; p = p.previousElementSibling) if (p.matches('p.font-bold, p.text-sm.font-bold')) name = text(p);
+    name ||= text(fs?.querySelector('legend')) || k;
+    const lab = (v) => optLabel(inputs.find((i) => i.value === v)) || v;
+    return { section, name, from: lab(cur), to: lab(def) };
+  });
+}
+function confirmReset() {
+  const diff = diffFromDefaults();
+  if (!diff.length) { toast('הגדרות התבנית כבר בברירת המחדל'); return; }
+  const active = loadVersions().find(matchesCurrent);
+  const groups = {};
+  diff.forEach((d) => (groups[d.section] ||= []).push(d));
+  openPanel(false);
+  openModal({
+    id: 'theme-diff', size: 'lg', center: true,
+    title: `איפוס לברירת המחדל · ${diff.length} שינויים`,
+    body: `
+      <p class="mb-4 text-sm text-ink-2">${active ? `בגרסה <b>"${e(active.name)}"</b>` : 'בהגדרות הנוכחיות'} יש ${diff.length} הגדרות ששונות מברירת המחדל. באיפוס הן יחזרו לערך המודגש:</p>
+      ${Object.entries(groups).map(([sec, list]) => `
+        <section class="mb-4">
+          <h3 class="mb-2 text-sm font-bold text-primary">${e(sec)}</h3>
+          <ul class="divide-y divide-line rounded-md border border-line">
+            ${list.map((d) => `<li class="grid gap-1 px-3 py-2 text-sm sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4">
+              <span class="font-semibold">${e(d.name)}</span>
+              <span class="flex flex-wrap items-center gap-1.5 text-ink-2"><span class="line-through decoration-ink-3/60">${e(d.from)}</span>${ic('arrow-left', 'size-3.5 shrink-0')}<span class="font-semibold text-ink">${e(d.to)}</span></span>
+            </li>`).join('')}
+          </ul>
+        </section>`).join('')}
+      ${active ? '<p class="text-xs text-ink-3">הגרסה השמורה לא נמחקת: אפשר לטעון אותה שוב מהגדרות התבנית.</p>' : '<p class="text-xs text-ink-3">כדי לשמור את ההגדרות הנוכחיות לפני האיפוס, שמרו אותן כגרסה בהגדרות התבנית.</p>'}`,
+    footer: `<button type="button" class="btn btn-secondary" data-diff-cancel>ביטול</button>
+      <button type="button" class="btn btn-primary" data-diff-reset>${ic('rotate-ccw', 'size-4')}איפוס לברירת המחדל</button>`,
+  });
+  const box = document.getElementById('modal-root');
+  box.querySelector('[data-diff-cancel]')?.addEventListener('click', () => { closeModal(); openPanel(true); });
+  box.querySelector('[data-diff-reset]')?.addEventListener('click', () => {
+    set((s) => { Object.assign(s.config, THEME_DEFAULTS); }, 'config');
+    closeModal(); renderBlocks(); renderVersions(); toast('הגדרות התבנית אופסו');
+  });
 }
 
 /* Saved versions: named snapshots of every Theme Option (the THEME_DEFAULTS keys), kept in this browser.
