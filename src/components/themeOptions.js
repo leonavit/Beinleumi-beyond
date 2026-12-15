@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'top', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -253,11 +253,11 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">פריסת עמוד קטגוריה</legend>
         ${[
-          { id: 'top', label: 'סינון למעלה', note: 'ברירת מחדל · צ׳יפים מעל התוכן, ברוחב מלא' },
-          { id: 'side', label: 'V2 · בר ניווט ימני', note: 'בדסקטופ: רשימת כל הקטגוריות מימין, עם תתי־הקטגוריות של הקטגוריה הפתוחה וסימון העמוד הפעיל. גם בעמודי תת־קטגוריה' },
+          { id: 'side', label: 'בר ניווט ימני', note: 'ברירת מחדל · בדסקטופ: רשימת כל הקטגוריות מימין, עם תתי־הקטגוריות של הקטגוריה הפתוחה וסימון העמוד הפעיל. גם בעמודי תת־קטגוריה' },
+          { id: 'top', label: 'V2 · סינון למעלה', note: 'צ׳יפים מעל התוכן, ברוחב מלא' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-catlayout" value="${o.id}" class="sr-only" data-theme="catLayout" ${(get().config.catLayout === 'side' ? 'side' : 'top') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-catlayout" value="${o.id}" class="sr-only" data-theme="catLayout" ${(get().config.catLayout === 'top' ? 'top' : 'side') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;gap:3px;padding:5px 8px;grid-template-columns:${o.id === 'side' ? '1fr 2.6fr' : '1fr'};grid-template-rows:${o.id === 'side' ? '1fr' : '5px 1fr'}">
               ${o.id === 'side' ? '<span style="border-radius:2px;background:#b9c2d6;order:0"></span><span style="border-radius:2px;background:#18285f;order:-1"></span>' : '<span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#18285f"></span>'}
             </span></span>
@@ -814,7 +814,7 @@ const SIMPLE = {
   slider: { full: 'סליידר ראשי ברוחב 100%', default: 'סליידר ראשי קלאסי' },
   container: { full: 'רוחב תוכן מלא', 1600: 'רוחב תוכן 1600px', 1440: 'רוחב תוכן 1440px' },
   slots: { both: 'שלוש עמודות עם באנרים בצדדים', none: 'תוכן בלבד, בלי באנרים בצדדים' },
-  catLayout: { side: 'בר ניווט קטגוריות בעמודי קטגוריה', top: 'סינון קטגוריות מעל התוכן' },
+  catLayout: { side: 'בר ניווט קטגוריות בעמודי קטגוריה', top: 'סינון קטגוריות מעל התוכן, בלי בר ניווט' },
   productPanel: { default: 'בלוק רכישה רגיל בעמוד מוצר', wide: 'בלוק רכישה רחב בעמוד מוצר' },
   related: { band: 'מוצרים דומים על רצועת רקע בהירה', inline: 'מוצרים דומים בלי רקע' },
   nav: { default: 'ניווט קלאסי', v2: 'ניווט עם חלוקה בין אישי לכללי', v3: 'ניווט עליון ליד הלוגו' },

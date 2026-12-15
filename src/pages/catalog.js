@@ -65,13 +65,13 @@ export function categoryPage({ params, query }) {
 }
 
 /*
- * Theme Options → הגדרות פריסה → עמוד קטגוריה → "V2 · בר ניווט ימני" (catLayout: 'side').
+ * Theme Options → הגדרות פריסה → עמוד קטגוריה → "בר ניווט ימני" (catLayout: 'side', the default).
  * Desktop (≥1024px): a right-hand navigation of all categories; the open category shows its first level
  * (sub-categories / product groups / filters) and, in the mall, the open group's sub-categories. The current page is
  * marked (aria-current="page"), its parents are highlighted. The chip bar is hidden there (the sidebar replaces it).
  * Below 1024px the page is the same as the default layout.
  */
-const sideOn = () => get().config.catLayout === 'side';
+const sideOn = () => get().config.catLayout !== 'top'; // right navigation bar is the default since v7.83
 function sideNav({ cat, group, sub, col }) {
   const link = (href, label, current, cls = '') => `<a href="${href}" class="cat-side__link ${cls}" ${current ? 'aria-current="page"' : ''}>${label}</a>`;
   const children = (c) => {
