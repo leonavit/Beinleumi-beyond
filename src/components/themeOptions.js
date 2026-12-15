@@ -867,13 +867,8 @@ function showVersionChanges(v) {
     title: `מה שונה בגרסה "${e(v.name)}"`,
     sub: `${list.length} שינויים מברירת המחדל`,
     body: `<ul class="version-changes">${list.map((d) => `<li><span class="version-changes__art" aria-hidden="true">${d.art}</span><span>${e(d.label)}</span></li>`).join('')}</ul>`,
-    footer: `<button type="button" class="btn btn-secondary" data-diff-panel>${ic('settings', 'size-4')}להגדרות התבנית</button>
-      <button type="button" class="btn btn-primary" data-diff-go>המשך לגלישה באתר</button>`,
   });
-  const box = document.getElementById('modal-root');
-  refreshIcons(box);
-  box.querySelector('[data-diff-go]')?.addEventListener('click', () => closeModal());
-  box.querySelector('[data-diff-panel]')?.addEventListener('click', () => { closeModal(); openPanel(true); });
+  refreshIcons(document.getElementById('modal-root'));
 }
 
 /* Saved versions: named snapshots of every Theme Option (the THEME_DEFAULTS keys), kept in this browser.

@@ -792,3 +792,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.87: full-width hero slider — inner shadow `inset 0 4px 5px rgba(189,208,225,.76)` on a layer above the slides.
 - v7.88: the hero inner shadow moved to the bottom edge (`inset 0 -4px 5px …`).
 - v7.89: the hero shadow is now outside, under the slider (`box-shadow: 0 4px 5px rgba(189,208,225,.76)`), instead of an inner shadow.
+- v7.90: the saved-version changes popup has no footer buttons — it closes with × / Esc / a click outside.
