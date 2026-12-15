@@ -734,3 +734,9 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
   .version-fab { top: auto; bottom: 6rem; transform: none; }
   .theme-gear { top: auto; bottom: .5rem; }
 }
+
+/* Mobile: the hero's white block holds the slides and the dots, so the shadow goes under that whole block, not across it above the dots */
+@media (max-width: 767px) {
+  .hero-full .embla { box-shadow: none; }
+  .hero-full [data-module="hero"] { box-shadow: 0 4px 5px rgba(189, 208, 225, .76) !important; }
+}
