@@ -761,7 +761,7 @@ export function initThemeOptions() {
     if (!name) return;
     const list = loadVersions();
     const snap = snapshot();
-    const i = list.findIndex((v) => v.name === name);
+    const i = list.findIndex((v) => v.name === name && !v.builtin);
     const entry = { id: i >= 0 ? list[i].id : `v${Date.now()}`, name, saved: new Date().toISOString(), config: snap };
     if (i >= 0) list[i] = entry; else list.unshift(entry);
     saveVersions(list);
@@ -879,8 +879,14 @@ function showVersionChanges(v) {
 /* Saved versions: named snapshots of every Theme Option (the THEME_DEFAULTS keys), kept in this browser.
  * Loading one applies it in a single step; options added after it was saved fall back to their defaults. */
 const VERSIONS_KEY = 'beyond-theme-versions';
-const loadVersions = () => { try { return JSON.parse(localStorage.getItem(VERSIONS_KEY)) || []; } catch { return []; } };
-const saveVersions = (list) => { try { localStorage.setItem(VERSIONS_KEY, JSON.stringify(list)); } catch { toast('לא ניתן לשמור בדפדפן הזה'); } };
+/* Built-in versions ship with the site (every browser sees them, they can't be deleted). Browser-saved ones come after. */
+const BUILTIN_VERSIONS = [
+  { id: 'builtin-v2', name: 'גרסה 2', builtin: true, saved: '2026-12-15T19:15:00Z',
+    config: { slider: 'full', corners: 'square', footerLogo: 'full', footerBg: 'beyond', catLayout: 'side', authStyle: 'popup' } },
+];
+const storedVersions = () => { try { return JSON.parse(localStorage.getItem(VERSIONS_KEY)) || []; } catch { return []; } };
+const loadVersions = () => [...BUILTIN_VERSIONS.map((v) => ({ ...v, config: { ...THEME_DEFAULTS, ...v.config } })), ...storedVersions()];
+const saveVersions = (list) => { try { localStorage.setItem(VERSIONS_KEY, JSON.stringify(list.filter((v) => !v.builtin))); } catch { toast('לא ניתן לשמור בדפדפן הזה'); } };
 const snapshot = () => Object.fromEntries(Object.keys(THEME_DEFAULTS).map((k) => [k, get().config[k] ?? THEME_DEFAULTS[k]]));
 const matchesCurrent = (v) => Object.keys(THEME_DEFAULTS).every((k) => (v.config[k] ?? THEME_DEFAULTS[k]) === (get().config[k] ?? THEME_DEFAULTS[k]));
 
@@ -896,11 +902,11 @@ function renderVersions() {
         const cur = matchesCurrent(v);
         return `<li class="flex items-center gap-1 rounded-md border ${cur ? 'border-primary bg-sunken' : 'border-line'} ps-3 pe-1 py-1">
           <span class="min-w-0 flex-1">
-            <span class="block truncate text-sm font-semibold">${e(v.name)}${cur ? ' <span class="text-xs font-normal text-ink-2">· פעילה</span>' : ''}</span>
+            <span class="block truncate text-sm font-semibold">${e(v.name)}${v.builtin ? ' <span class="text-xs font-normal text-ink-2">· מובנית</span>' : ''}${cur ? ' <span class="text-xs font-normal text-ink-2">· פעילה</span>' : ''}</span>
             <span class="block text-xs text-ink-3">${fmt(v.saved)}</span>
           </span>
           <button type="button" class="btn btn-secondary shrink-0 px-2.5 py-1 text-xs" data-version-load="${v.id}" ${cur ? 'disabled' : ''}>טעינה</button>
-          <button type="button" class="icon-btn shrink-0" data-version-del="${v.id}" aria-label="מחיקת הגרסה ${e(v.name)}">${ic('trash-2', 'size-4')}</button>
+          ${v.builtin ? '' : `<button type="button" class="icon-btn shrink-0" data-version-del="${v.id}" aria-label="מחיקת הגרסה ${e(v.name)}">${ic('trash-2', 'size-4')}</button>`}
         </li>`;
       }).join('')}
     </ul>` : '';
