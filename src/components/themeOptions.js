@@ -72,8 +72,9 @@ export const pageBgMode = () => (['none', 'contact'].includes(get().config.pageB
 export const FOOTER_LOGOS = [
   { id: 'off', label: 'ללא', note: 'הפוטר מתחיל ישר אחרי התוכן' },
   { id: 'on', label: 'V2 · לוגו מבצבץ מעל הפוטר', note: 'ברירת מחדל · המילה BEYOND מעל הפוטר, 65% ממנה גלויים והחלק התחתון מסתתר מאחוריו' },
+  { id: 'full', label: 'V3 · לוגו מלא מעל הפוטר', note: 'המילה BEYOND גלויה כולה, עם מרווח מעל הפוטר. האותיות עולות מקו בלתי נראה באותה הנפשה' },
 ];
-export const footerLogoMode = () => (get().config.footerLogo === 'off' ? 'off' : 'on');
+export const footerLogoMode = () => (['off', 'full'].includes(get().config.footerLogo) ? get().config.footerLogo : 'on');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
@@ -515,6 +516,7 @@ const BLOCKS = [
             <input type="radio" name="theme-footerlogo" value="${o.id}" class="sr-only" data-theme="footerLogo" ${footerLogoMode() === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
               ${o.id === 'on' ? '<span style="display:block;text-align:center;font-weight:800;letter-spacing:.08em;font-size:15px;line-height:1;margin-bottom:-6px;color:#c98a7a">BEYOND</span>' : ''}
+              ${o.id === 'full' ? '<span style="display:block;text-align:center;font-weight:800;letter-spacing:.08em;font-size:13px;line-height:1;margin-bottom:5px;color:#c98a7a">BEYOND</span>' : ''}
               <span style="display:block;height:40%;background:#18285f;position:relative"></span>
             </span></span>
             <span class="min-w-0 flex-1">

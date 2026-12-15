@@ -763,3 +763,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - Theme Options → הגדרות עיצוב → "רקע הפוטר" (`footerBg`): "כחול אחיד" (default) or "V2 · רקע ביונד" — the footer image of bynd.co.il (`/cms-resources/Themes/fibi/images/footer-bg.png`, original in `scripts/source/bynd-footer-bg.png`, served as `src/assets/footer-bg-beyond.webp`, minus a 4px off-colour strip on its left edge) on #0f286b, sized like there: desktop `bottom / 100% 70vh repeat-x`, mobile `bottom / 100% 200px repeat-x` (100% instead of 100vw so the scrollbar doesn't shift it).
 - v7.63: footer 100px taller on tablet / desktop (padding under the copyright row); mobile unchanged.
 - v7.64: footer spacing balanced — on tablet / desktop 96px above the column headings and 96px below the copyright row (same total height as v7.63). The copyright and legal links are solid white (were 60% white); links underline on hover.
+
+## v7.65 — Footer wordmark: full option
+- Theme Options → לוגו מעל הפוטר: new "V3 · לוגו מלא מעל הפוטר" (`footerLogo: 'full'`). The whole BEYOND wordmark shows above the footer with a gap under it (clamp 1.25–2.5rem); the footer's top margin grows to fit. Same GSAP letter entrance — the wordmark box clips the letters, so they rise from an invisible line instead of from behind the footer. Default stays V2 (65% visible).
