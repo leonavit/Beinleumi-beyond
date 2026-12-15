@@ -775,3 +775,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.72 — Category page: right navigation bar option
 - Theme Options → הגדרות פריסה → "עמוד קטגוריה" (`catLayout`): "סינון למעלה" (default, unchanged) or "V2 · בר ניווט ימני". On desktop (≥1024px) category and sub-category pages get a sticky right-hand navigation of all categories; the open category expands to its first level (sub-categories / the mall's groups / the food & shows filters) and, in the mall, the open group expands to its sub-categories. The current page is the filled item (aria-current="page"); its parents are bold in the brand colour. The chip bar is hidden there. Below 1024px nothing changes.
+- v7.73: right navigation bar scrollbar in the site blue (thin, rounded thumb, transparent track).
