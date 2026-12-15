@@ -804,3 +804,6 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.97: the version switch reads "V1" / "V2" (was 1 / 2).
 - v7.98: mobile — the full-width hero's shadow moved from under the slides (it cut across the white block above the dots) to under the whole hero block.
 - v7.99: the drop-down search bar is the mobile default (`mobSearch: 'bar'`, "בר חיפוש נפתח"); the separate search page is "V2 · עמוד חיפוש". themeVer 27 moves saved states to the bar. "beyond -002" doesn't set it, so both V1 and V2 get the bar.
+
+## v8.00 — Shared review notes outside Claude (Firebase)
+- Outside claude.ai (GitHub Pages, local preview) the review notes are stored in Firebase project "beyond" (`beyond-f4e36`, Firestore collection `notes`) and update live for everyone; inside the claude.ai artifact they keep using the artifact db. Same code path (`connectDb` gets a small wrapper with the artifact db's interface); the Firebase SDK is loaded only when needed. Only the note fields listed in `FIELDS` are written — the Firestore rules allow exactly those, in `notes` only (rules text in the chat of 16.12.2026). The web config values in notes.js are public by design; access is governed by the rules.

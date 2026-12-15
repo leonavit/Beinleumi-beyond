@@ -47,10 +47,31 @@ function selectorOf(el) {
 const find = (sel) => { try { return sel ? document.querySelector(sel) : null; } catch { return null; } };
 
 /* ---------- storage ---------- */
+/* Shared notes outside claude.ai (GitHub Pages, local): Firebase project "beyond" (Firestore, collection `notes`), wrapped
+ * in the same small interface as the artifact db. Firestore rules allow only the `notes` collection and these fields. */
+const FIREBASE = {
+  apiKey: 'AIzaSyB9J865jtggZVFQfKzNwA59tV1EqKssI_g',
+  authDomain: 'beyond-f4e36.firebaseapp.com',
+  projectId: 'beyond-f4e36',
+  storageBucket: 'beyond-f4e36.firebasestorage.app',
+  messagingSenderId: '1057357300788',
+  appId: '1:1057357300788:web:8eac257fab65295d09b661',
+};
+const FIELDS = ['id', 'text', 'author', 'scope', 'status', 'path', 'title', 'selector', 'ox', 'oy', 'px', 'py', 'snippet', 'device', 'ctx', 'ctxTitle', 'general', 'createdAt', 'editedAt'];
+const cleanForFirestore = (d) => Object.fromEntries(FIELDS.filter((k) => d[k] !== undefined && d[k] !== null).map((k) => [k, d[k]]));
+async function firebaseDb() {
+  const [{ initializeApp }, fs] = await Promise.all([import('firebase/app'), import('firebase/firestore')]);
+  const store = fs.getFirestore(initializeApp(FIREBASE));
+  return {
+    shared: 'firebase',
+    collection: (name) => ({ onSnapshot: (cb, err) => fs.onSnapshot(fs.collection(store, name), { includeMetadataChanges: false }, cb, err) }),
+    doc: (path) => ({ set: (d) => fs.setDoc(fs.doc(store, path), cleanForFirestore(d)), delete: () => fs.deleteDoc(fs.doc(store, path)) }),
+  };
+}
 async function connectDb() {
   try {
-    if (!window.claude?.use) return;
-    db = await window.claude.use('db');
+    // claude.ai artifact → its own shared db; anywhere else (GitHub Pages) → Firebase
+    db = window.claude?.use ? await window.claude.use('db') : await firebaseDb();
     if (!db) return;
     unsub = db.collection('notes').onSnapshot((snap) => {
       if (snap.metadata?.fromCache && !snap.docs.length) return; // nothing known yet — keep the local copy
