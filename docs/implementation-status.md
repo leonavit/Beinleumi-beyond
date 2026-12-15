@@ -770,3 +770,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.67: the bank-style login card is now the default login (`authStyle: 'bank'`, listed first as "כמו אתר הבנק"); the phone + OTP popup with tabs is the secondary option "V2 · פופאפ לקוח קיים / הרשמה". themeVer 24 moves saved states to the bank card.
 - v7.68: footer wordmark V3 — the D was cut on the right (the box clipped everything with overflow:hidden); now only the bottom edge clips (clip-path). Gap under the wordmark halved (clamp .625–1.25rem).
 - v7.69: the full footer wordmark is the default (`footerLogo: 'full'`, listed as "V2 · לוגו מלא מעל הפוטר"); the peeking one is now "V3 · לוגו מבצבץ מעל הפוטר". themeVer 25 moves saved states to full.
+- v7.70: footer bottom row on mobile — the legal links first, "© 2026 Beyond" under them, both centred (tablet / desktop unchanged).
