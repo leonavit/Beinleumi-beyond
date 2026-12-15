@@ -119,7 +119,7 @@ function fieldError(form, name, msg) {
 
 /* Theme Options → חשבון משתמש → סגנון התחברות → "כמו אתר הבנק": a dark card with user code + password,
    built like the bank's own login, in Beyond's colours. Simulation — any code and password are accepted. */
-export const authStyle = () => (get().config.authStyle === 'bank' ? 'bank' : 'popup');
+export const authStyle = () => (get().config.authStyle === 'popup' ? 'popup' : 'bank'); // bank-style card is the default since v7.67
 const bankField = (name, label, hint, type = 'text', auto = '') => `
   <div class="bank-field" data-field="${name}">
     <input id="au-${name}" name="${name}" type="${type}" placeholder=" " required aria-required="true" ${auto ? `autocomplete="${auto}"` : ''} aria-describedby="au-${name}-hint au-${name}-err" />

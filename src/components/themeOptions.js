@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'popup', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'on', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -373,11 +373,11 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">סגנון חלון ההתחברות</legend>
         ${[
-          { id: 'popup', label: 'פופאפ לקוח קיים / הרשמה', note: 'ברירת מחדל · טלפון נייד וקוד חד־פעמי' },
-          { id: 'bank', label: 'V2 · כמו אתר הבנק', note: 'כרטיס כהה עם קוד משתמש וסיסמה, במבנה של ההתחברות באתר הבנק. הרשמה עם טלפון נייד נשארת כקישור' },
+          { id: 'bank', label: 'כמו אתר הבנק', note: 'ברירת מחדל · כרטיס כהה עם קוד משתמש וסיסמה, במבנה של ההתחברות באתר הבנק. הרשמה עם טלפון נייד נשארת כקישור' },
+          { id: 'popup', label: 'V2 · פופאפ לקוח קיים / הרשמה', note: 'טלפון נייד וקוד חד־פעמי, עם לשוניות כניסה והרשמה' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-authstyle" value="${o.id}" class="sr-only" data-theme="authStyle" ${(get().config.authStyle === 'bank' ? 'bank' : 'popup') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-authstyle" value="${o.id}" class="sr-only" data-theme="authStyle" ${(get().config.authStyle === 'popup' ? 'popup' : 'bank') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;align-content:center;gap:4px;padding:6px 10px;${o.id === 'bank' ? 'background:#18285f' : ''}">
               <span style="height:3px;border-radius:2px;background:${o.id === 'bank' ? '#fbbc2c' : '#b9c2d6'}"></span>
               <span style="height:3px;border-radius:2px;background:${o.id === 'bank' ? '#8592ab' : '#b9c2d6'}"></span>

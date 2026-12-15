@@ -47,7 +47,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 23,
+    themeVer: 24,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -87,6 +87,7 @@ function load() {
     if (s.config && s.config.themeVer < 21) Object.assign(s.config, { drawerCats: 'tiles', themeVer: 21 }); // v7.32: category tiles are the mobile menu default
     if (s.config && s.config.themeVer < 22) Object.assign(s.config, { productPanel: 'wide', themeVer: 22 }); // v7.54: wide product purchase panel is the default
     if (s.config && s.config.themeVer < 23) Object.assign(s.config, { footerSmallLogo: 'off', themeVer: 23 }); // v7.57: small white footer logo hidden by default
+    if (s.config && s.config.themeVer < 24) Object.assign(s.config, { authStyle: 'bank', themeVer: 24 }); // v7.67: bank-style login is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }
