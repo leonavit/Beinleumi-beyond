@@ -688,3 +688,7 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 .version-changes__art { flex: none; width: 4.5rem; height: 3rem; display: grid; overflow: hidden; border-radius: .375rem; }
 .version-changes__art .theme-preview, .version-changes__art .theme-preview__screen { width: 100%; height: 100%; }
 .modal-sub { margin-top: .125rem; font-size: .875rem; color: var(--color-ink-3); }
+
+/* Right navigation bar: the product grid is narrower, so columns follow its own width (cards at least ~250px,
+   so the price and "לפרטים" stay on one line) — 4 a row on common desktops instead of 5. */
+@media (min-width: 1024px) { .cat-side-layout .prod-grid { grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); } }

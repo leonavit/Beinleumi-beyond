@@ -32,7 +32,7 @@ const sortItems = (items, k) => [...items].sort({
   nobuy: (a, b) => rank(a, isNoBuy) - rank(b, isNoBuy) || a.order - b.order,
 }[k] || ((a, b) => a.order - b.order));
 
-const GRID = 'grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
+const GRID = 'prod-grid grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5';
 const TILE_GRID = 'grid grid-cols-2 gap-3 sm:gap-[var(--gap-grid)] sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6';
 
 function grid(items, empty) {

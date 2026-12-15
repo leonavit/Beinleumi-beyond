@@ -784,3 +784,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.79: built-in saved version "גרסה 2" ships with the site (`BUILTIN_VERSIONS` in themeOptions.js): full-width hero slider, square corners, full footer wordmark, Beyond footer background, right category navigation bar, phone / OTP login popup. It shows in every browser, marked "מובנית", and can't be deleted; browser-saved versions follow it.
 - v7.80: the built-in version is "beyond -002" (was mistakenly named "גרסה 2"). If this browser already has its own saved "beyond -002", only that one is listed.
 - v7.81: built-in "beyond -002" uses the footer wordmark V3 (peeking, `footerLogo: 'on'`).
+- v7.82: with the right navigation bar, the product grid sizes its columns by its own width (cards ≥ 15.5rem) — 4 a row instead of 5 on wide screens, so the price and the "לפרטים" button stay on one line.
