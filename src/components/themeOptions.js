@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'page', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -369,11 +369,11 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">חיפוש במובייל</legend>
         ${[
-          { id: 'page', label: 'עמוד חיפוש', note: 'ברירת מחדל · אייקון החיפוש פותח עמוד חיפוש נפרד' },
-          { id: 'bar', label: 'V2 · בר חיפוש נפתח', note: 'אייקון החיפוש פותח בר מתחת להאדר בהנפשה מלמעלה למטה, עם השלמה אוטומטית של תוצאות: תמונה ושם פריט' },
+          { id: 'bar', label: 'בר חיפוש נפתח', note: 'ברירת מחדל · אייקון החיפוש פותח בר מתחת להאדר בהנפשה מלמעלה למטה, עם השלמה אוטומטית של תוצאות: תמונה ושם פריט' },
+          { id: 'page', label: 'V2 · עמוד חיפוש', note: 'אייקון החיפוש פותח עמוד חיפוש נפרד' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-mobsearch" value="${o.id}" class="sr-only" data-theme="mobSearch" ${(get().config.mobSearch === 'bar' ? 'bar' : 'page') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-mobsearch" value="${o.id}" class="sr-only" data-theme="mobSearch" ${(get().config.mobSearch === 'page' ? 'page' : 'bar') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;align-content:start;gap:3px;padding:4px 8px">
               <span style="height:5px;border-radius:2px;background:#18285f"></span>
               ${o.id === 'bar'

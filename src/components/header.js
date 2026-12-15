@@ -37,7 +37,7 @@ const PERSONAL = ['#/wallet', '#/orders', '#/favorites', '#/messages', '#/profil
 const menu = () => (favsOn() ? MENU.flatMap((m) => (m[0] === '#/orders' ? [m, ['#/favorites', 'heart', 'המועדפים שלי']] : [m])) : MENU);
 const navV2 = () => ['v2', 'v3'].includes(get().config.nav); // V3 keeps V2's personal/general split
 const navV3 = () => get().config.nav === 'v3';
-const mSearchBar = () => get().config.mobSearch === 'bar'; // Theme Options → הגדרות ניווט → חיפוש · מובייל → V2
+const mSearchBar = () => get().config.mobSearch !== 'page'; // Theme Options → הגדרות ניווט → חיפוש · מובייל (bar = default since v7.99)
 
 /** Second level of a category: sub-categories, groups (mall) or collections. Shared with the footer. */
 export const subLinks = (c) => {

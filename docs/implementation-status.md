@@ -803,3 +803,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.96: edge buttons reordered — the 1 / 2 version switch on top, notes in the middle, the Theme Options gear at the bottom (desktop and mobile).
 - v7.97: the version switch reads "V1" / "V2" (was 1 / 2).
 - v7.98: mobile — the full-width hero's shadow moved from under the slides (it cut across the white block above the dots) to under the whole hero block.
+- v7.99: the drop-down search bar is the mobile default (`mobSearch: 'bar'`, "בר חיפוש נפתח"); the separate search page is "V2 · עמוד חיפוש". themeVer 27 moves saved states to the bar. "beyond -002" doesn't set it, so both V1 and V2 get the bar.
