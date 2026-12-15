@@ -771,3 +771,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.68: footer wordmark V3 — the D was cut on the right (the box clipped everything with overflow:hidden); now only the bottom edge clips (clip-path). Gap under the wordmark halved (clamp .625–1.25rem).
 - v7.69: the full footer wordmark is the default (`footerLogo: 'full'`, listed as "V2 · לוגו מלא מעל הפוטר"); the peeking one is now "V3 · לוגו מבצבץ מעל הפוטר". themeVer 25 moves saved states to full.
 - v7.70: footer bottom row on mobile — the legal links first, "© 2026 Beyond" under them, both centred (tablet / desktop unchanged).
+- v7.71: bank-style login (default) — removed the line under the button ("לקוח/ה בלי גישה לאתר הבנק? הרשמה עם טלפון נייד"); registration with a phone number stays in the V2 popup.

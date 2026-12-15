@@ -617,8 +617,6 @@ html[data-footerlogo="full"] #footer-root .footer-wordmark { display: block; cli
 [dir="rtl"] .bank-cta { background: linear-gradient(270deg, #fbbc2c, #fde7a6); }
 .bank-cta:hover { filter: brightness(1.04); }
 .bank-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.bank-alt { margin-top: -1.25rem; text-align: center; font-size: .875rem; color: #d6dcea; }
-.bank-alt button { color: #fbbc2c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 639px) { .modal-bank > div:first-child { padding: 1.25rem 1.25rem .25rem; } .modal-bank > div:nth-child(2) { padding: .75rem 1.25rem 1.5rem; } .modal-bank h2 { font-size: 1.25rem; } .modal-bank .modal-sub { font-size: .875rem; white-space: nowrap; } .modal-bank__avatar { width: 3.25rem; height: 3.25rem; } }
 
 /* Theme Options → לוגו לבן קטן בתוך הפוטר (off by default) */

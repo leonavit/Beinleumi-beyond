@@ -139,7 +139,6 @@ function openBankAuth({ onDone } = {}) {
         ${bankField('ucode', 'קוד משתמש', 'קוד המשתמש שאיתו נכנסים לאתר הבנק ולאפליקציה', 'text', 'username')}
         ${bankField('upass', 'סיסמה', 'הסיסמה של אתר הבנק. Beyond לא שומר אותה', 'password', 'current-password')}
         <button class="bank-cta">המשך לאתר Beyond</button>
-        <p class="bank-alt">לקוח/ה בלי גישה לאתר הבנק? <button type="button" data-bank-register>הרשמה עם טלפון נייד</button></p>
       </form>`,
   });
   const f = qs('[data-bank-form]');
@@ -147,7 +146,6 @@ function openBankAuth({ onDone } = {}) {
   f.addEventListener('click', (ev) => {
     const h = ev.target.closest('[data-bank-help]');
     if (h) { const hint = document.getElementById(h.getAttribute('aria-controls')); const open = hint.hidden; hint.hidden = !open; h.setAttribute('aria-expanded', String(open)); return; }
-    if (ev.target.closest('[data-bank-register]')) { closeModal(); openAuth({ tab: 'register', onDone, style: 'popup' }); }
   });
   f.addEventListener('input', (ev) => { if (ev.target.name && ev.target.getAttribute('aria-invalid') === 'true') fieldError(f, ev.target.name, ''); });
   qs('[data-bank-forgot]')?.addEventListener('click', (ev) => { ev.preventDefault(); toast('שחזור קוד משתמש וסיסמה נעשה באתר הבנק', { sim: true, icon: 'info' }); });
