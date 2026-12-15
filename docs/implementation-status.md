@@ -800,3 +800,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.93: the mall flip icon loops while the pointer is on the tile (`data-lottie-loop`), finishing its current turn after the pointer leaves.
 - v7.94: the 1 / 2 button — switching to 2 opens the same "מה שונה בגרסה …" popup as loading the version from the panel; back to 1 is a toast.
 - v7.95: Theme Options header — the "לאתר ב־GitHub Pages" link is hidden when the site itself runs on github.io.
+- v7.96: edge buttons reordered — the 1 / 2 version switch on top, notes in the middle, the Theme Options gear at the bottom (desktop and mobile).

@@ -726,3 +726,11 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 .version-fab[aria-pressed="true"] { background: linear-gradient(135deg, #f6b43c, #e0787a 55%, #6b4a7a); }
 .version-fab[hidden] { display: none; }
 @media (max-width: 767px) { .version-fab { width: 2.5rem; height: 2.5rem; top: auto; bottom: .5rem; font-size: 1.0625rem; } }
+
+/* Edge buttons, top to bottom: 1 / 2 versions · notes · Theme Options (v7.96: gear and version switch swapped) */
+.version-fab { top: 50%; transform: translateY(-50%); }
+.theme-gear { top: calc(50% + 6rem); transform: none; }
+@media (max-width: 767px) {
+  .version-fab { top: auto; bottom: 6rem; transform: none; }
+  .theme-gear { top: auto; bottom: .5rem; }
+}
