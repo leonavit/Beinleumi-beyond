@@ -747,6 +747,7 @@ let timer;
 
 export function initThemeOptions() {
   const root = qs('#theme-root');
+  if (location.hostname.endsWith('github.io')) document.documentElement.dataset.host = 'gh'; // GitHub Pages: no Theme Options gear on mobile (CSS)
   root.innerHTML = `
     <button type="button" class="theme-gear" data-theme-open aria-label="הגדרות תבנית" aria-expanded="false" aria-controls="theme-panel">${ic('settings', 'size-6')}</button>
     <button type="button" class="version-fab" data-version-toggle aria-pressed="false">V1</button>

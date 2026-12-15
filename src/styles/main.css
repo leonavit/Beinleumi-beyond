@@ -740,3 +740,6 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
   .hero-full .embla { box-shadow: none; }
   .hero-full [data-module="hero"] { box-shadow: 0 4px 5px rgba(189, 208, 225, .76) !important; }
 }
+
+/* GitHub Pages on mobile: no Theme Options gear (the V1 / V2 switch and notes stay) */
+@media (max-width: 767px) { html[data-host="gh"] .theme-gear { display: none; } }
