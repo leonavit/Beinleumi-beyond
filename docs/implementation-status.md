@@ -761,3 +761,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.62 — Footer background option
 - Theme Options → הגדרות עיצוב → "רקע הפוטר" (`footerBg`): "כחול אחיד" (default) or "V2 · רקע ביונד" — the footer image of bynd.co.il (`/cms-resources/Themes/fibi/images/footer-bg.png`, original in `scripts/source/bynd-footer-bg.png`, served as `src/assets/footer-bg-beyond.webp`, minus a 4px off-colour strip on its left edge) on #0f286b, sized like there: desktop `bottom / 100% 70vh repeat-x`, mobile `bottom / 100% 200px repeat-x` (100% instead of 100vw so the scrollbar doesn't shift it).
+- v7.63: footer 100px taller on tablet / desktop (padding under the copyright row); mobile unchanged.
