@@ -799,3 +799,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v7.92: floating 1 / 2 button under the notes button: toggles between the defaults ("1", navy) and the saved version ("2", brand gradient) — "beyond -002" (the browser's own copy first, else the built-in one), otherwise the first saved version. A toast says which is active; no changes popup on this quick switch. Hidden when there's no saved version.
 - v7.93: the mall flip icon loops while the pointer is on the tile (`data-lottie-loop`), finishing its current turn after the pointer leaves.
 - v7.94: the 1 / 2 button — switching to 2 opens the same "מה שונה בגרסה …" popup as loading the version from the panel; back to 1 is a toast.
+- v7.95: Theme Options header — the "לאתר ב־GitHub Pages" link is hidden when the site itself runs on github.io.
