@@ -766,3 +766,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v7.65 — Footer wordmark: full option
 - Theme Options → לוגו מעל הפוטר: new "V3 · לוגו מלא מעל הפוטר" (`footerLogo: 'full'`). The whole BEYOND wordmark shows above the footer with a gap under it (clamp 1.25–2.5rem); the footer's top margin grows to fit. Same GSAP letter entrance — the wordmark box clips the letters, so they rise from an invisible line instead of from behind the footer. Default stays V2 (65% visible).
+- v7.66: the show / hide pins control moved from the screen edge into the notes panel header: an icon without background plus "הסתר" / "חשוף" (eye-off / eye), beside the close button. The notes bubble is alone on the edge again.

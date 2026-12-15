@@ -314,7 +314,10 @@ function panelHtml() {
   return `
     <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
       <h2 class="h3">הערות (${notes.length}${open !== notes.length ? ` · ${open} פתוחות` : ''})</h2>
-      <button type="button" class="icon-btn" data-notes-close aria-label="סגירה">${ic('x')}</button>
+      <div class="flex items-center gap-1">
+        <button type="button" class="notes-eye-btn" data-notes-eye aria-pressed="${pinsHidden()}" title="${pinsHidden() ? 'הצגת הבועות על העמוד' : 'הסתרת הבועות מהעמוד'}">${ic(pinsHidden() ? 'eye' : 'eye-off', 'size-4')}${pinsHidden() ? 'חשוף' : 'הסתר'}</button>
+        <button type="button" class="icon-btn" data-notes-close aria-label="סגירה">${ic('x')}</button>
+      </div>
     </div>
     <div class="flex flex-wrap gap-2 border-b border-line px-5 py-3">
       <button type="button" class="btn btn-secondary btn-sm" data-notes-export ${notes.length ? '' : 'disabled'}>${ic('download', 'size-4')}ייצוא ל־CSV</button>
@@ -346,16 +349,6 @@ function renderPanel() {
   if (b) b.textContent = notes.filter((n) => n.status !== 'done').length || '';
   const fab = document.getElementById('notes-fab');
   if (fab) fab.hidden = !on();
-  const eye = document.getElementById('notes-eye');
-  if (eye) {
-    eye.hidden = !on();
-    const hidden = pinsHidden();
-    eye.setAttribute('aria-pressed', String(hidden));
-    eye.setAttribute('aria-label', hidden ? 'הצגת הבועות על העמוד' : 'הסתרת הבועות מהעמוד');
-    eye.title = eye.getAttribute('aria-label');
-    eye.innerHTML = ic(hidden ? 'eye-off' : 'eye', 'size-4');
-    refreshIcons(eye);
-  }
 }
 function openPanel(show) {
   const p = document.getElementById('notes-panel');
@@ -368,7 +361,7 @@ function openPanel(show) {
 export function initNotes() {
   notes = loadLocal(); sortNotes();
   document.body.insertAdjacentHTML('beforeend', `
-    <div class="notes-dock"><button type="button" id="notes-eye" class="notes-eye" aria-pressed="false"></button><button type="button" id="notes-fab" class="notes-fab" aria-label="הערות" aria-expanded="false" aria-controls="notes-panel">${ic('message-square-text', 'size-5')}<span data-notes-count class="notes-fab__count empty:hidden"></span></button></div>
+    <div class="notes-dock"><button type="button" id="notes-fab" class="notes-fab" aria-label="הערות" aria-expanded="false" aria-controls="notes-panel">${ic('message-square-text', 'size-5')}<span data-notes-count class="notes-fab__count empty:hidden"></span></button></div>
     <div id="notes-panel" class="notes-panel" hidden><div class="notes-panel__backdrop" data-notes-close></div><aside class="notes-panel__body" role="dialog" aria-label="הערות"></aside></div>`);
   refreshIcons(document.getElementById('notes-fab'));
 
@@ -410,7 +403,7 @@ export function initNotes() {
   document.addEventListener('click', (ev) => {
     const pin = ev.target.closest('[data-note-pin]');
     if (pin) { ev.preventDefault(); if (!justDragged) openPin(pin.dataset.notePin, pin); return; }
-    if (ev.target.closest('#notes-eye')) {
+    if (ev.target.closest('[data-notes-eye]')) {
       localStorage.setItem(HIDE, pinsHidden() ? '0' : '1');
       closeCompose(); renderPins(); renderPanel();
       toast(pinsHidden() ? 'הבועות הוסתרו · ההערות שמורות' : 'הבועות מוצגות');
