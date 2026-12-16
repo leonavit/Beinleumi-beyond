@@ -747,3 +747,9 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 
 /* GitHub Pages on mobile: no Theme Options gear (the V1 / V2 switch and notes stay) */
 @media (max-width: 767px) { html[data-host="gh"] .theme-gear { display: none; } }
+
+/* Desktop header search suggestions (Theme Options → חיפוש · דסקטופ → V2) */
+.dsearch__list { position: absolute; top: calc(100% + .5rem); inset-inline-start: auto; inset-inline-end: 0; z-index: 70; width: min(30rem, 90vw); max-height: min(70vh, 34rem);
+  padding: .375rem 0 .625rem; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: 0 18px 40px -12px rgb(24 40 95 / .35); }
+.dsearch__list .msearch__item { padding-inline: 1rem; }
+.dsearch__list .msearch__all { margin-inline: 1rem; }

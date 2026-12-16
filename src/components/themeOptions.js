@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', deskSearch: 'none', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -358,6 +358,26 @@ const BLOCKS = [
               ${o.id === 'tiles'
                 ? '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'
                 : '<span style="border-radius:2px;background:#18285f"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span><span style="border-radius:2px;background:#b9c2d6"></span>'}
+            </span></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-bold">${o.label}</span>
+              <span class="block text-sm text-ink-2">${o.note}</span>
+            </span>
+            <span class="theme-option__check">${ic('check', 'size-4')}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="mb-2 mt-5 text-sm font-bold">חיפוש · דסקטופ</p>
+      <fieldset class="space-y-2">
+        <legend class="sr-only">חיפוש בדסקטופ</legend>
+        ${[
+          { id: 'none', label: 'שדה חיפוש רגיל', note: 'ברירת מחדל · Enter פותח את עמוד החיפוש' },
+          { id: 'suggest', label: 'V2 · השלמה אוטומטית', note: 'בזמן ההקלדה נפתחת מתחת לשדה רשימת תוצאות עם תמונה ושם פריט, כמו בחיפוש במובייל' },
+        ].map((o) => `
+          <label class="theme-option">
+            <input type="radio" name="theme-desksearch" value="${o.id}" class="sr-only" data-theme="deskSearch" ${(get().config.deskSearch === 'suggest' ? 'suggest' : 'none') === o.id ? 'checked' : ''}>
+            <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:grid;align-content:start;gap:3px;padding:5px 8px">
+              <span style="height:6px;border-radius:999px;border:1px solid #18285f;background:#fff;margin-inline-start:30%"></span>
+              ${o.id === 'suggest' ? '<span style="margin-inline-start:30%;display:grid;gap:2px;padding:2px;border-radius:2px;background:#fff;box-shadow:0 1px 3px rgb(24 40 95/.3)"><span style="display:flex;gap:2px"><span style="width:6px;height:6px;border-radius:1px;background:#b9c2d6"></span><span style="flex:1;height:2px;margin-top:2px;background:#b9c2d6"></span></span><span style="display:flex;gap:2px"><span style="width:6px;height:6px;border-radius:1px;background:#b9c2d6"></span><span style="flex:1;height:2px;margin-top:2px;background:#b9c2d6"></span></span></span>' : ''}
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
@@ -871,6 +891,7 @@ const SIMPLE = {
   navSubs: { on: 'תתי קטגוריות בתפריט', off: 'בלי תתי קטגוריות בתפריט' },
   megaMenu: { on: 'מגה מניו לקטגוריות', off: 'בלי מגה מניו' },
   drawerCats: { list: 'רשימת קטגוריות בתפריט הנייד', tiles: 'בלוקי קטגוריות בתפריט הנייד' },
+  deskSearch: { suggest: 'השלמה אוטומטית בחיפוש בדסקטופ', none: 'חיפוש רגיל בדסקטופ' },
   mobSearch: { bar: 'בר חיפוש נפתח בנייד עם השלמה אוטומטית', page: 'עמוד חיפוש נפרד בנייד' },
   favs: { on: 'הוספה למועדפים', off: 'בלי הוספה למועדפים' },
   auth: { on: 'התחברות והרשמה', off: 'בלי התחברות והרשמה' },
