@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', deskSearch: 'none', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'flush', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', deskSearch: 'none', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'flush', footerSmallLogo: 'off', footerBg: 'animated', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -600,12 +600,12 @@ const BLOCKS = [
       <fieldset class="space-y-2">
         <legend class="sr-only">רקע הפוטר</legend>
         ${[
-          { id: 'plain', label: 'כחול אחיד', note: 'ברירת מחדל · צבע המותג' },
+          { id: 'animated', label: 'גרדיאנט מונפש', note: 'ברירת מחדל · כחול ביונד, ובתחתית, בעיקר משמאל, כתמי ורוד, אפרסק וזהב (דגומים מהרקע) שנעים לאט ב־GSAP' },
           { id: 'beyond', label: 'V2 · רקע ביונד', note: 'כמו באתר bynd.co.il: כחול #0f286b עם הילה בגווני ורוד וזהב בתחתית' },
-          { id: 'animated', label: 'V3 · גרדיאנט מונפש', note: 'כחול ביונד, ובתחתית, בעיקר משמאל, כתמי ורוד, אפרסק וזהב (דגומים מהרקע) שנעים לאט ב־GSAP' },
+          { id: 'plain', label: 'V3 · כחול אחיד', note: 'צבע המותג' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-footerbg" value="${o.id}" class="sr-only" data-theme="footerBg" ${(['beyond', 'animated'].includes(get().config.footerBg) ? get().config.footerBg : 'plain') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-footerbg" value="${o.id}" class="sr-only" data-theme="footerBg" ${(['beyond', 'plain'].includes(get().config.footerBg) ? get().config.footerBg : 'animated') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
               <span style="display:block;height:55%;${o.id === 'beyond' ? 'background:radial-gradient(60% 50% at 10% 100%,#f39a88,transparent 70%),radial-gradient(50% 40% at 45% 100%,#c9a23c,transparent 70%),#0f286b' : o.id === 'animated' ? 'background:radial-gradient(45% 55% at 18% 105%,#ed908c,transparent 70%),radial-gradient(40% 45% at 45% 110%,#c49351,transparent 70%),radial-gradient(30% 50% at 4% 70%,#775477,transparent 70%),#0f286b' : 'background:#18285f'}"></span>
             </span></span>

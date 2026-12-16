@@ -201,7 +201,7 @@ function applyContainer() {
   document.documentElement.dataset.pagebg = pageBgMode();
   document.documentElement.dataset.ppanel = productPanelMode();
   document.documentElement.dataset.footerlogo = footerLogoMode();
-  document.documentElement.dataset.footbg = ['beyond', 'animated'].includes(get().config.footerBg) ? get().config.footerBg : 'plain';
+  document.documentElement.dataset.footbg = ['beyond', 'plain'].includes(get().config.footerBg) ? get().config.footerBg : 'animated'; // animated = default since v8.11
   syncFooterAurora();
   document.documentElement.dataset.footsmall = get().config.footerSmallLogo === 'on' ? 'on' : 'off';
   syncVersionFab();
