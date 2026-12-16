@@ -97,7 +97,9 @@ const hasMarket = (p) => p.market && p.price && p.market > p.price;
 export const itemCard = (p, variant = 'full') => {
   if (p.kind === 'collection') return collectionCard(p);
   const price = priceLabel(p);
-  const title = `<h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>`;
+  // the 2-line reserve keeps narrow cards aligned; wide cards (≥ 17rem, e.g. 4 a row beside the category sidebar) drop it,
+  // and the price row stays at the bottom (mt-auto), so short titles / descriptions don't leave holes
+  const title = `<h3 class="line-clamp-2 min-h-[2.75em] font-semibold leading-snug @[17rem]:min-h-0"><a href="#/product/${p.id}" class="focus-ring rounded-sm after:absolute after:inset-0 after:content-['']">${e(p.title)}</a></h3>`;
   // "מימוש באתר בית העסק" is emphasised (bold, brand colour, no icon — the card opens the product page, not the business site); 12px keeps it on one line.
   const priceEl = price ? `<span class="whitespace-nowrap text-lg">${price}</span>`
     : p.ext === 'buy' ? `<span class="whitespace-nowrap text-xs font-semibold text-primary">${noPriceText(p)}</span>`
@@ -121,7 +123,7 @@ export const itemCard = (p, variant = 'full') => {
     ${pimg(p)}${favButton(p)}
     <div class="flex flex-1 flex-col p-4">
       ${title}
-      <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3">${hasMarket(p) ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</span>` : e(p.short || '')}</p>
+      <p class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm text-ink-3 @[17rem]:min-h-0">${hasMarket(p) ? `<span class="whitespace-nowrap"><span class="hidden @[15rem]:inline">שווי שוק </span><span class="line-through">${money(p.market)}</span>${marketBadge(p)}</span>` : e(p.short || '')}</p>
       <div class="mt-auto flex flex-col items-stretch gap-2 pt-3 @[15rem]:flex-row @[15rem]:items-center @[15rem]:justify-between @[15rem]:gap-3">
         ${priceEl}
         ${/* client request: one CTA on every item card — "לפרטים" in the brand (gradient-border) button */ ''}<span class="btn btn-brand btn-sm w-full justify-center px-5 @[15rem]:w-auto" aria-hidden="true">לפרטים${ic('chevron-left', 'size-4')}</span>
