@@ -775,3 +775,10 @@ html[data-footbg="animated"] .site-footer > :not(.footer-aurora):not(.footer-wor
 .footer-aurora::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #0f286b 0%, #0f286b 45%, rgb(15 40 107 / .5) 68%, transparent 88%); }
 /* mobile: the footer is tall, so the glow lives in its last 340px only */
 @media (max-width: 767px) { .footer-aurora { inset: auto 0 0 0; height: 340px; } }
+
+/* v8.12 Button Shimmer (GSAP) on the hero CTA — see src/lib/btnShimmer.js */
+.btn-shimmer { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shimmer__glint { position: absolute; inset-block: -20%; inset-inline-start: 0; width: 45%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.15) 30%, rgba(255,255,255,.85) 50%, rgba(255,255,255,.15) 70%, transparent 100%);
+  transform: skewX(-20deg); }
+.btn-shimmer > :not(.btn-shimmer__glint) { position: relative; }

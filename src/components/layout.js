@@ -50,7 +50,7 @@ export const heroCarousel = (campaigns, { full = false } = {}) => `
             ${c.eyebrow ? `<p class="mb-1.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold md:mb-3 md:text-sm ${onImg && dark ? 'bg-white/10 text-accent ring-1 ring-white/20' : 'bg-accent/15 text-primary'}">${ic('sparkles', 'size-3.5')}${e(c.eyebrow)}</p>` : ''}
             <h2 class="text-[1.4rem] font-bold leading-tight ${onImg && dark ? 'text-white' : 'text-primary'} md:text-[2.6rem]">${e(c.title)}</h2>
             <p class="mt-1.5 ${onImg && dark ? 'text-white/80' : 'text-ink-2'} md:mt-2">${e(c.text)}</p>
-            <div><a href="${c.href}" class="btn btn-primary ${cls} rounded-full px-6">${e(c.cta)}${ic('chevron-left', 'size-4')}</a></div>`;
+            <div><a href="${c.href}" class="btn btn-primary hero-cta ${cls} rounded-full px-6">${e(c.cta)}${ic('chevron-left', 'size-4')}</a></div>`;
           return `
           <div class="embla__slide w-full" role="group" aria-roledescription="slide" aria-label="${i + 1} מתוך ${campaigns.length}">
             <div class="relative aspect-[16/9] overflow-hidden bg-sunken md:aspect-[21/7] md:rounded-2xl">

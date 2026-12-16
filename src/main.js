@@ -6,6 +6,7 @@ import { initLottieIcons } from './lib/lottieIcons.js';
 import { initTileVideos } from './components/cards.js';
 import { initAutoHover } from './lib/autoHover.js';
 import { initHeadingFx } from './lib/headingFx.js';
+import { initBtnShimmer } from './lib/btnShimmer.js';
 import { initScrollFade } from './lib/scrollFade.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
@@ -92,6 +93,7 @@ function render({ keepScroll = false } = {}) {
   initTileVideos(main);
   initAutoHover(main);
   initHeadingFx(main);
+  initBtnShimmer(document);
   initScrollFade(main);
   initMallFlip();
   out.after?.();
