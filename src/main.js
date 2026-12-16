@@ -13,6 +13,7 @@ import { legalPage } from './pages/legal.js';
 import { renderHeader, syncHeader, personalSidebar, accountSidebar, ACCOUNT_PATHS, bindDrawerEsc } from './components/header.js';
 import { footer } from './components/layout.js';
 import { initFooterWordmark } from './lib/footerWordmark.js';
+import { syncFooterAurora } from './lib/footerAurora.js';
 import { initMallFlip } from './lib/mallFlip.js';
 import { initReview } from './components/reviewToolbar.js';
 import { initNotes, refreshNotes } from './lib/notes.js';
@@ -200,7 +201,8 @@ function applyContainer() {
   document.documentElement.dataset.pagebg = pageBgMode();
   document.documentElement.dataset.ppanel = productPanelMode();
   document.documentElement.dataset.footerlogo = footerLogoMode();
-  document.documentElement.dataset.footbg = get().config.footerBg === 'beyond' ? 'beyond' : 'plain';
+  document.documentElement.dataset.footbg = ['beyond', 'animated'].includes(get().config.footerBg) ? get().config.footerBg : 'plain';
+  syncFooterAurora();
   document.documentElement.dataset.footsmall = get().config.footerSmallLogo === 'on' ? 'on' : 'off';
   syncVersionFab();
 }
@@ -212,6 +214,7 @@ function boot() {
   qs('#footer-root').innerHTML = footer();
   refreshIcons(qs('#footer-root'));
   initFooterWordmark(qs('#footer-root'));
+  syncFooterAurora();
   initGlobalUI();
   initThemeOptions();
   initNotes();

@@ -766,3 +766,12 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
 .opt-limit { display: inline-block; margin-inline-start: .5rem; padding: 0 .5rem; border-radius: 999px; background: var(--color-sunken, #f1f4f9); color: var(--color-ink-2); font-size: .75rem; font-weight: 600; line-height: 1.6; vertical-align: 1px; }
 .opt-limit-hit { display: flex; align-items: center; gap: .375rem; margin-top: .5rem; color: #9a5b00; font-size: .8125rem; font-weight: 600; }
 .opt-limit-hit[hidden] { display: none; }
+
+/* Theme Options → רקע הפוטר → V3 · גרדיאנט מונפש: navy footer, soft moving colour blobs at the bottom (lib/footerAurora.js) */
+html[data-footbg="animated"] .site-footer { background: #0f286b; position: relative; isolation: isolate; }
+html[data-footbg="animated"] .site-footer > :not(.footer-aurora):not(.footer-wordmark) { position: relative; z-index: 1; }
+.footer-aurora { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.footer-aurora > span { position: absolute; border-radius: 50%; filter: blur(clamp(40px, 6vw, 90px)); will-change: transform; }
+.footer-aurora::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, #0f286b 0%, #0f286b 45%, rgb(15 40 107 / .5) 68%, transparent 88%); }
+/* mobile: the footer is tall, so the glow lives in its last 340px only */
+@media (max-width: 767px) { .footer-aurora { inset: auto 0 0 0; height: 340px; } }

@@ -602,11 +602,12 @@ const BLOCKS = [
         ${[
           { id: 'plain', label: 'כחול אחיד', note: 'ברירת מחדל · צבע המותג' },
           { id: 'beyond', label: 'V2 · רקע ביונד', note: 'כמו באתר bynd.co.il: כחול #0f286b עם הילה בגווני ורוד וזהב בתחתית' },
+          { id: 'animated', label: 'V3 · גרדיאנט מונפש', note: 'כחול ביונד, ובתחתית, בעיקר מימין, כתמי ורוד, אפרסק וזהב (דגומים מהרקע) שנעים לאט ב־GSAP' },
         ].map((o) => `
           <label class="theme-option">
-            <input type="radio" name="theme-footerbg" value="${o.id}" class="sr-only" data-theme="footerBg" ${(get().config.footerBg === 'beyond' ? 'beyond' : 'plain') === o.id ? 'checked' : ''}>
+            <input type="radio" name="theme-footerbg" value="${o.id}" class="sr-only" data-theme="footerBg" ${(['beyond', 'animated'].includes(get().config.footerBg) ? get().config.footerBg : 'plain') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
-              <span style="display:block;height:55%;${o.id === 'beyond' ? 'background:radial-gradient(60% 50% at 10% 100%,#f39a88,transparent 70%),radial-gradient(50% 40% at 45% 100%,#c9a23c,transparent 70%),#0f286b' : 'background:#18285f'}"></span>
+              <span style="display:block;height:55%;${o.id === 'beyond' ? 'background:radial-gradient(60% 50% at 10% 100%,#f39a88,transparent 70%),radial-gradient(50% 40% at 45% 100%,#c9a23c,transparent 70%),#0f286b' : o.id === 'animated' ? 'background:radial-gradient(45% 55% at 82% 105%,#ed908c,transparent 70%),radial-gradient(40% 45% at 55% 110%,#c49351,transparent 70%),radial-gradient(30% 50% at 96% 70%,#775477,transparent 70%),#0f286b' : 'background:#18285f'}"></span>
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
@@ -905,7 +906,7 @@ const SIMPLE = {
   pageBg: { none: 'רקע לבן לאתר', all: 'רקע גרדיאנט בכל האתר', contact: 'רקע גרדיאנט רק בצור קשר' },
   footerLogo: { off: 'בלי לוגו מעל הפוטר', full: 'לוגו מונפש בתחתית, מלא ללא הסתרה', on: 'לוגו מונפש בתחתית, מבצבץ מאחורי הפוטר', flush: 'לוגו מונפש בתחתית, מלא וצמוד לפוטר' },
   footerSmallLogo: { on: 'לוגו לבן קטן בתוך הפוטר', off: 'בלי לוגו קטן בפוטר' },
-  footerBg: { beyond: 'רקע מיוחד בתחתית כמו באתר ביונד', plain: 'פוטר בכחול אחיד' },
+  footerBg: { beyond: 'רקע מיוחד בתחתית כמו באתר ביונד', animated: 'פוטר בגרדיאנט מונפש', plain: 'פוטר בכחול אחיד' },
   logoBg: { on: 'לוגו ברקע העמוד', off: 'בלי לוגו ברקע' },
   btnGrad: { default: 'כפתורים בגרדיאנט קלאסי', v2: 'כפתורים בגרדיאנט הלוגו', outline: 'כפתורים עם מסגרת גרדיאנט' },
   headingFx: { none: 'כותרות בלי הנפשה', fadeUp: 'כותרות מונפשות' },
