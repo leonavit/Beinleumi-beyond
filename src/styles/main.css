@@ -753,3 +753,11 @@ html[data-footbg="beyond"] .site-footer { background: url('../assets/footer-bg-b
   padding: .375rem 0 .625rem; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: 0 18px 40px -12px rgb(24 40 95 / .35); }
 .dsearch__list .msearch__item { padding-inline: 1rem; }
 .dsearch__list .msearch__all { margin-inline: 1rem; }
+
+/* Benefit details table (product.info) — label / value rows with thin separators, like the client's benefit pages */
+.info-table dl { border-top: 1px solid var(--color-line); }
+.info-table__row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: .625rem 0; border-bottom: 1px solid var(--color-line); line-height: 1.7; }
+.info-table__row dt { font-weight: 700; color: var(--color-ink); }
+.info-table__row dd { color: var(--color-ink-2); }
+.info-table__demo { display: inline-block; margin-inline-start: .25rem; padding: 0 .375rem; border-radius: 999px; background: var(--color-sunken, #f1f4f9); color: var(--color-ink-3); font-size: .6875rem; line-height: 1.5; vertical-align: 1px; }
+@media (max-width: 479px) { .info-table__row { grid-template-columns: 1fr; gap: .125rem; } }

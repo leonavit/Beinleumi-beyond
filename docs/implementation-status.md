@@ -811,3 +811,7 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v8.02: footer wordmark — new "V4 · לוגו מלא צמוד לפוטר" (`footerLogo: 'flush'`): the full wordmark with no gap, standing right on the footer's top edge (same rise animation, clipped at that edge).
 - v8.03: Theme Options → הגדרות ניווט → "חיפוש · דסקטופ" (`deskSearch`): "שדה חיפוש רגיל" (default) or "V2 · השלמה אוטומטית" — the header search field opens the same suggestions as the mobile bar (categories + items with image and name, "לכל התוצאות", arrow keys / Enter / Esc) in a panel under the field. Shared code: `attachSuggest()` in header.js.
 - v8.04: desktop search suggestions panel centred under the search field (was aligned to its left edge).
+
+## v8.05 — Benefit details table (demo)
+- Product page: a product can carry `info: { rows: [{ label, value | link, href, action, demo }], note }`, shown as "פרטים נוספים" under "על ההטבה" — label / value rows with thin lines, like the details table on some client benefit pages (validity, opening days, hours, notes, location, phone, website, terms, legal note). Rows marked `demo` show a small "להמחשה" tag; "תקנון" opens a popup; a `#` link shows a toast.
+- Demo: Ijump – פארק טרמפולינות – חיפה (leisure-114656). Address, hours, age rules, socks and notes are from public listings (karamel.co.il); validity, phone and website are illustrative.

@@ -1,7 +1,7 @@
 // Category, collection, product and search pages.
 import { categories, category, inCategory, productsOf, collectionsOf, inSub, byId, search, options, fromPrice, perfDate, collectionItems, cleanLabel } from '../lib/data.js';
 import { get } from '../lib/state.js';
-import { toast } from '../lib/ui.js';
+import { toast, openModal } from '../lib/ui.js';
 import { e, ic, money } from '../lib/utils.js';
 import { productCarousel, sectionHeading, emptyState, errorState, skeletonGrid } from '../components/common.js';
 import { listingCard, collectionCard, pimg } from '../components/cards.js';
@@ -325,6 +325,25 @@ function fillDesc(p) {
   });
 }
 
+/* Benefit details table (product.info: { rows: [{ label, value | link, href, action, demo }], note }) — the label / value
+ * list some client benefits carry (validity, opening hours, location, phone, terms…). demo = illustrative value. */
+function infoTable(p) {
+  if (!p.info?.rows?.length) return '';
+  const val = (r) => {
+    if (r.action === 'terms') return `<button type="button" class="btn-link" data-info-terms>${e(r.link)}</button>`;
+    if (r.href) return `<a href="${e(r.href)}" ${r.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn-link" ${r.href === '#' ? 'data-info-demo' : ''}>${e(r.link || r.value)}</a>`;
+    // time ranges and phone numbers read left to right inside the Hebrew text
+    return e(r.value).replace(/(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}|\d{2,3}-\d{6,7})/g, '<bdi dir="ltr">$1</bdi>');
+  };
+  return `<section class="info-table mt-6 rounded-xl bg-surface p-5 ring-1 ring-line md:p-6" aria-labelledby="info-h">
+    <h2 id="info-h" class="h3">פרטים נוספים</h2>
+    <dl class="mt-3">
+      ${p.info.rows.map((r) => `<div class="info-table__row"><dt>${e(r.label)}</dt><dd>${val(r)}${r.demo ? ' <span class="info-table__demo">להמחשה</span>' : ''}</dd></div>`).join('')}
+    </dl>
+    ${p.info.note ? `<p class="mt-4 text-sm text-ink-2">${e(p.info.note)}</p>` : ''}
+  </section>`;
+}
+
 /* Product photo gallery (product.gallery: [{ img, credit, source }]): swipeable slides, arrows, dots, thumbnails and a counter. */
 function gallery(p) {
   const n = p.gallery.length;
@@ -417,6 +436,7 @@ export function productPage({ params }) {
           ${p.ext && !(p.ext === 'buy' && !options(p).length) ? `<div class="mt-4 max-w-md">${extLink(p, '')}<p class="mt-1.5 text-xs text-ink-3">${ic('info', 'inline size-3.5 align-[-2px]')} קישור להמחשה — בגרסת הייצור יוביל לאתר בית העסק</p></div>` : ''}
           ${longDesc ? `<button type="button" class="btn-link mt-3 text-sm" data-more-desc aria-expanded="false">קריאת התיאור המלא${ic('chevron-down', 'size-4 transition-transform')}</button>` : ''}
         </section>
+        ${infoTable(p)}
       </div>
     </div>
 
@@ -429,7 +449,12 @@ export function productPage({ params }) {
         <button class="btn btn-primary px-6" data-action="add-cart" data-id="${p.id}" data-buy tabindex="-1">הוספה לסל</button>
       </div>
     </div>` : ''}`;
-  return { html, bottom: band && relatedHtml ? `<div class="related-band"><div class="container-x py-8 md:py-10">${relatedHtml}</div></div>` : '', after: () => { bindProduct(p); fillDesc(p); bindGallery(p); } };
+  return { html, bottom: band && relatedHtml ? `<div class="related-band"><div class="container-x py-8 md:py-10">${relatedHtml}</div></div>` : '', after: () => {
+    bindProduct(p); fillDesc(p); bindGallery(p);
+    document.querySelector('[data-info-terms]')?.addEventListener('click', () => openModal({ id: 'terms', title: `תקנון · ${p.title}`, size: 'md',
+      body: '<p class="text-sm text-ink-2">כאן יוצג תקנון ההטבה של בית העסק, כפי שהוא מופיע באתר המועדון.</p><p class="mt-2 text-xs text-ink-3">תוכן להמחשה בלבד.</p>' }));
+    document.querySelectorAll('[data-info-demo]').forEach((a) => a.addEventListener('click', (ev) => { ev.preventDefault(); toast('קישור להמחשה · בגרסת הייצור יוביל לאתר בית העסק', { sim: true, icon: 'info' }); }));
+  } };
 }
 
 function bindProduct() {
