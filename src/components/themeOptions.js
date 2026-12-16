@@ -73,8 +73,9 @@ export const FOOTER_LOGOS = [
   { id: 'off', label: 'ללא', note: 'הפוטר מתחיל ישר אחרי התוכן' },
   { id: 'full', label: 'V2 · לוגו מלא מעל הפוטר', note: 'ברירת מחדל · המילה BEYOND גלויה כולה, עם מרווח מעל הפוטר. האותיות עולות מקו בלתי נראה' },
   { id: 'on', label: 'V3 · לוגו מבצבץ מעל הפוטר', note: 'המילה BEYOND מעל הפוטר, 65% ממנה גלויים והחלק התחתון מסתתר מאחוריו' },
+  { id: 'flush', label: 'V4 · לוגו מלא צמוד לפוטר', note: 'המילה BEYOND גלויה כולה ויושבת בדיוק על הקו העליון של הפוטר, בלי מרווח' },
 ];
-export const footerLogoMode = () => (['off', 'on'].includes(get().config.footerLogo) ? get().config.footerLogo : 'full');
+export const footerLogoMode = () => (['off', 'on', 'flush'].includes(get().config.footerLogo) ? get().config.footerLogo : 'full');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
@@ -558,6 +559,7 @@ const BLOCKS = [
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
               ${o.id === 'on' ? '<span style="display:block;text-align:center;font-weight:800;letter-spacing:.08em;font-size:15px;line-height:1;margin-bottom:-6px;color:#c98a7a">BEYOND</span>' : ''}
               ${o.id === 'full' ? '<span style="display:block;text-align:center;font-weight:800;letter-spacing:.08em;font-size:13px;line-height:1;margin-bottom:5px;color:#c98a7a">BEYOND</span>' : ''}
+              ${o.id === 'flush' ? '<span style="display:block;text-align:center;font-weight:800;letter-spacing:.08em;font-size:13px;line-height:.78;margin-bottom:0;color:#c98a7a">BEYOND</span>' : ''}
               <span style="display:block;height:40%;background:#18285f;position:relative"></span>
             </span></span>
             <span class="min-w-0 flex-1">
@@ -880,7 +882,7 @@ const SIMPLE = {
   mobCarousel: { default: 'שני פריטים בקרוסלות בנייד', peek: 'קרוסלות בנייד עם הצצה' },
   mallMobile: { grid: 'קניון המוצרים בנייד: בלוק בכל שורה', carousel: 'קניון המוצרים בנייד: קרוסלה' },
   pageBg: { none: 'רקע לבן לאתר', all: 'רקע גרדיאנט בכל האתר', contact: 'רקע גרדיאנט רק בצור קשר' },
-  footerLogo: { off: 'בלי לוגו מעל הפוטר', full: 'לוגו מונפש בתחתית, מלא ללא הסתרה', on: 'לוגו מונפש בתחתית, מבצבץ מאחורי הפוטר' },
+  footerLogo: { off: 'בלי לוגו מעל הפוטר', full: 'לוגו מונפש בתחתית, מלא ללא הסתרה', on: 'לוגו מונפש בתחתית, מבצבץ מאחורי הפוטר', flush: 'לוגו מונפש בתחתית, מלא וצמוד לפוטר' },
   footerSmallLogo: { on: 'לוגו לבן קטן בתוך הפוטר', off: 'בלי לוגו קטן בפוטר' },
   footerBg: { beyond: 'רקע מיוחד בתחתית כמו באתר ביונד', plain: 'פוטר בכחול אחיד' },
   logoBg: { on: 'לוגו ברקע העמוד', off: 'בלי לוגו ברקע' },
