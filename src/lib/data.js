@@ -86,7 +86,8 @@ export function options(p) {
     ...o,
     tierLabel: TIER_LABEL[o.tier] || '',
     name: [cleanLabel(o.variant), TIER_LABEL[o.tier]].filter(Boolean).join(' · ') || 'מחיר להזמנה',
-    max: 6,
+    max: p.variantMax || 6,
+    gmax: p.variantMax || 0, // product.variantMax: at most this many per option (club + reduced together)
   }));
 }
 export const optionById = (p, id) => options(p).find((o) => o.id === id);

@@ -197,7 +197,7 @@ export function collectionPage({ params, query = {} }) {
 const stepper = (o) => `
   <div class="flex items-center gap-1 rounded-full border border-line-strong bg-surface p-0.5" role="group" aria-label="כמות — ${e(o.name)}">
     <button type="button" class="focus-ring grid size-8 place-items-center rounded-full hover:bg-sunken disabled:opacity-30 disabled:hover:bg-transparent" data-step="1" data-for="${o.id}" aria-label="הוספה">${ic('plus', 'size-4')}</button>
-    <output class="w-6 text-center font-semibold tabular-nums" data-opt="${o.id}" data-price="${o.price}" data-max="${o.max}" data-qty="0" aria-live="polite">0</output>
+    <output class="w-6 text-center font-semibold tabular-nums" data-opt="${o.id}" data-price="${o.price}" data-max="${o.max}" ${o.gmax ? `data-group="${e(o.variant || '')}" data-gmax="${o.gmax}"` : ''} data-qty="0" aria-live="polite">0</output>
     <button type="button" class="focus-ring grid size-8 place-items-center rounded-full hover:bg-sunken disabled:opacity-30 disabled:hover:bg-transparent" data-step="-1" data-for="${o.id}" aria-label="הפחתה" disabled>${ic('minus', 'size-4')}</button>
   </div>`;
 
@@ -218,7 +218,7 @@ const extLink = (p, cls = 'mt-4') => `
 const optionList = (list) => `
     <ul class="divide-y divide-line">
       ${groups(list).map(([variant, rows]) => `<li class="px-5 py-4">
-        ${variant ? `<p class="mb-2 font-semibold leading-snug">${e(cleanLabel(variant))}</p>` : ''}
+        ${variant ? `<p class="mb-2 font-semibold leading-snug">${e(cleanLabel(variant))}${rows[0].gmax ? `<span class="opt-limit">עד ${rows[0].gmax} בהזמנה</span>` : ''}</p>` : ''}
         <ul class="space-y-2">
           ${rows.map((o) => `<li class="flex items-center gap-3">
             <p class="min-w-0 flex-1 text-sm ${variant ? 'text-ink-2' : 'font-semibold text-ink'}">${e(o.tierLabel || (variant ? 'מחיר' : 'מחיר להזמנה'))}
@@ -226,6 +226,7 @@ const optionList = (list) => `
             ${stepper(o)}
           </li>`).join('')}
         </ul>
+        ${rows[0].gmax ? `<p class="opt-limit-hit" data-limit-hit="${e(variant || '')}" hidden>${ic('info', 'size-3.5 shrink-0')}הגעת לכמות המרבית לאפשרות זו (${rows[0].gmax})</p>` : ''}
       </li>`).join('')}
     </ul>`;
 
@@ -479,9 +480,16 @@ function bindProduct() {
     const total = outs.reduce((a, o) => a + +o.dataset.qty * +o.dataset.price, 0);
     const count = outs.reduce((a, o) => a + +o.dataset.qty, 0);
     document.querySelectorAll('[data-options] [data-opt]').forEach((o) => { o.dataset.qty = qty[o.dataset.opt]; o.textContent = qty[o.dataset.opt]; });
+    // per-option limit (product.variantMax): club + reduced of the same option together
+    const inGroup = (g) => outs.filter((x) => x.dataset.group === g).reduce((a, x) => a + +x.dataset.qty, 0);
     document.querySelectorAll('[data-step]').forEach((b) => {
       const o = first.querySelector(`[data-opt="${b.dataset.for}"]`);
-      b.disabled = b.dataset.step === '-1' ? +o.dataset.qty <= 0 : +o.dataset.qty >= +o.dataset.max;
+      const full = o.dataset.gmax && inGroup(o.dataset.group) >= +o.dataset.gmax;
+      b.disabled = b.dataset.step === '-1' ? +o.dataset.qty <= 0 : (+o.dataset.qty >= +o.dataset.max || !!full);
+    });
+    document.querySelectorAll('[data-limit-hit]').forEach((h) => {
+      const g = h.dataset.limitHit; const max = +(outs.find((x) => x.dataset.group === g)?.dataset.gmax || 0);
+      h.hidden = !(max && inGroup(g) >= max);
     });
     document.querySelectorAll('[data-total], [data-total-mini]').forEach((t) => (t.innerHTML = money(total)));
     document.querySelectorAll('[data-count], [data-count-mini]').forEach((t) => (t.textContent = count ? `(${count} פריטים)` : ''));
