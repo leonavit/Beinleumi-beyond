@@ -810,3 +810,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v8.01: on GitHub Pages (github.io), the Theme Options gear is hidden on mobile (`html[data-host="gh"]`); the V1 / V2 switch and the notes button stay. Desktop and the claude.ai artifact unchanged.
 - v8.02: footer wordmark — new "V4 · לוגו מלא צמוד לפוטר" (`footerLogo: 'flush'`): the full wordmark with no gap, standing right on the footer's top edge (same rise animation, clipped at that edge).
 - v8.03: Theme Options → הגדרות ניווט → "חיפוש · דסקטופ" (`deskSearch`): "שדה חיפוש רגיל" (default) or "V2 · השלמה אוטומטית" — the header search field opens the same suggestions as the mobile bar (categories + items with image and name, "לכל התוצאות", arrow keys / Enter / Esc) in a panel under the field. Shared code: `attachSuggest()` in header.js.
+- v8.04: desktop search suggestions panel centred under the search field (was aligned to its left edge).
