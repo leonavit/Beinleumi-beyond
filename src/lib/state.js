@@ -24,7 +24,7 @@ const defaults = () => ({
     auth: 'on',             // off | on — simulated login/registration with OTP (Theme Options → חשבון משתמש)
     carouselCount: 'on',    // on (default) | off — item count in brackets after carousel titles (Theme Options)
     footerSmallLogo: 'off', // off | on — small white BEYOND logo inside the footer (Theme Options)
-    footerLogo: 'full',     // off | full | on — BEYOND wordmark above the footer: full (default since v7.69) or peeking (Theme Options)
+    footerLogo: 'flush',    // off | flush | full | on — BEYOND wordmark above the footer: flush (default since v8.07), full with a gap, or peeking (Theme Options)
     productPanel: 'wide', // default | wide (wide is the default since v7.54) — product page purchase panel 380 / 530px on xl (Theme Options → הגדרות פריסה)
     pageBg: 'all',          // none | all | contact — #e5ecf5 → #fff page gradient (Theme Options)
     logoBg: 'off',          // off | on — faded BEYOND wordmark behind the categories block + mega menu
@@ -47,7 +47,7 @@ const defaults = () => ({
     related: 'inline',     // inline | band — product page related carousels (Theme Options → הגדרות עמוד מוצר)
     catIcons: 'lottie',    // static | lottie — home category icons (Theme Options → הגדרות עיצוב)
     homeCard: 'full',       // compact | full — carousel card variant (Theme Options → הגדרות עיצוב)      // start | center — carousel heading alignment (Theme Options → הגדרות עיצוב)           // lg | md | sm — Theme Options → הגדרות עיצוב → בורדר רדיוס     // rounded | square — Theme Options → הגדרות עיצוב         // default | v2 (personal links in a header user menu) — Theme Options
-    themeVer: 27,
+    themeVer: 28,
     uiState: 'normal',      // normal | loading | empty | error
   },
 });
@@ -91,6 +91,7 @@ function load() {
     if (s.config && s.config.themeVer < 25) Object.assign(s.config, { footerLogo: 'full', themeVer: 25 }); // v7.69: full footer wordmark is the default
     if (s.config && s.config.themeVer < 26) Object.assign(s.config, { catLayout: 'side', themeVer: 26 }); // v7.83: right navigation bar on category pages is the default
     if (s.config && s.config.themeVer < 27) Object.assign(s.config, { mobSearch: 'bar', themeVer: 27 }); // v7.99: drop-down search bar is the mobile default
+    if (s.config && s.config.themeVer < 28) Object.assign(s.config, { footerLogo: 'flush', themeVer: 28 }); // v8.07: full wordmark standing on the footer is the default
     return { ...d, ...s, config: { ...d.config, ...s.config, modules: { ...d.config.modules, ...(s.config?.modules || {}) } } };
   } catch { return defaults(); }
 }

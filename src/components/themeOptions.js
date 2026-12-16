@@ -4,7 +4,7 @@ import { get, set } from '../lib/state.js';
 import { e, ic, qs } from '../lib/utils.js';
 import { refreshIcons, toast, openModal, closeModal } from '../lib/ui.js';
 
-export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', deskSearch: 'none', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'full', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
+export const THEME_DEFAULTS = { slider: 'default', container: '1600', slots: 'none', nav: 'v3', corners: 'rounded', radius: 'md', headings: 'center', homeCard: 'full', catIcons: 'lottie', related: 'inline', navSubs: 'off', border: 'v2', mallBg: 'v2', colCard: 'v2', headingFx: 'fadeUp', btnGrad: 'outline', mobCarousel: 'peek', mallMobile: 'carousel', drawerCats: 'tiles', mobSearch: 'bar', deskSearch: 'none', megaMenu: 'on', logoBg: 'off', pageBg: 'all', footerLogo: 'flush', footerSmallLogo: 'off', footerBg: 'plain', carouselCount: 'on', productPanel: 'wide', catLayout: 'side', favs: 'on', auth: 'on', authStyle: 'bank', notes: 'on' };
 
 /* Container widths offered in the layout block. `css` is the max-width token applied to .container-x. */
 export const LAYOUTS = [
@@ -71,11 +71,11 @@ export const pageBgMode = () => (['none', 'contact'].includes(get().config.pageB
 /* BEYOND wordmark peeking above the footer: the top 65% shows, the rest hides behind the footer block. */
 export const FOOTER_LOGOS = [
   { id: 'off', label: 'ללא', note: 'הפוטר מתחיל ישר אחרי התוכן' },
-  { id: 'full', label: 'V2 · לוגו מלא מעל הפוטר', note: 'ברירת מחדל · המילה BEYOND גלויה כולה, עם מרווח מעל הפוטר. האותיות עולות מקו בלתי נראה' },
+  { id: 'flush', label: 'לוגו מלא צמוד לפוטר', note: 'ברירת מחדל · המילה BEYOND גלויה כולה ויושבת בדיוק על הקו העליון של הפוטר, בלי מרווח' },
+  { id: 'full', label: 'V2 · לוגו מלא מעל הפוטר', note: 'המילה BEYOND גלויה כולה, עם מרווח מעל הפוטר. האותיות עולות מקו בלתי נראה' },
   { id: 'on', label: 'V3 · לוגו מבצבץ מעל הפוטר', note: 'המילה BEYOND מעל הפוטר, 65% ממנה גלויים והחלק התחתון מסתתר מאחוריו' },
-  { id: 'flush', label: 'V4 · לוגו מלא צמוד לפוטר', note: 'המילה BEYOND גלויה כולה ויושבת בדיוק על הקו העליון של הפוטר, בלי מרווח' },
 ];
-export const footerLogoMode = () => (['off', 'on', 'flush'].includes(get().config.footerLogo) ? get().config.footerLogo : 'full');
+export const footerLogoMode = () => (['off', 'on', 'full'].includes(get().config.footerLogo) ? get().config.footerLogo : 'flush');
 export const borderMode = () => (get().config.border === 'default' ? 'default' : 'v2');
 /* Buy-button gradient (design block). V2 = colours sampled from the BEYOND wordmark, left → right. */
 export const BTN_GRADS = [
