@@ -1,7 +1,7 @@
 /*
  * Theme Options → רקע הפוטר → "V3 · גרדיאנט מונפש" (footerBg: 'animated').
  * An animated gradient footer in the spirit of GSAP's "Animated Gradient Background": the footer stays brand navy
- * (#0f286b, sampled from bynd.co.il's footer-bg.png) and only its bottom — mostly the bottom right — has soft blurred
+ * (#0f286b, sampled from bynd.co.il's footer-bg.png) and only its bottom — mostly the bottom left — has soft blurred
  * colour blobs that drift and breathe. Colours are sampled from that image: salmon #f09885, rose #ed908c, peach #e9977b,
  * gold #c49351 / #b59240, mauve #775477, slate #505259.
  * Paused while the footer is off screen; still (one frame) with prefers-reduced-motion.
@@ -29,8 +29,8 @@ export function syncFooterAurora() {
   if (!layer) {
     layer = document.createElement('div');
     layer.className = 'footer-aurora'; layer.setAttribute('aria-hidden', 'true');
-    // RTL page: "left" is set in physical px so the glow sits in the bottom right on every layout
-    layer.innerHTML = BLOBS.map(([c, x, y, w, h, o]) => `<span style="background:${c};left:${x - w / 2}%;bottom:${y}%;width:${w}%;height:${h}%;opacity:${o}"></span>`).join('');
+    // x is measured from the right edge and mirrored: the glow sits in the bottom LEFT, as in the original image
+    layer.innerHTML = BLOBS.map(([c, x, y, w, h, o]) => `<span style="background:${c};left:${100 - x - w / 2}%;bottom:${y}%;width:${w}%;height:${h}%;opacity:${o}"></span>`).join('');
     footer.prepend(layer);
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

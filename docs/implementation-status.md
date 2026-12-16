@@ -821,3 +821,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 
 ## v8.09 — Animated gradient footer option
 - Theme Options → רקע הפוטר → "V3 · גרדיאנט מונפש" (`footerBg: 'animated'`), `src/lib/footerAurora.js`: in the spirit of GSAP's Animated Gradient Background — the footer is brand navy #0f286b and only its bottom, mostly the bottom right, has six blurred colour blobs (sampled from bynd.co.il's footer-bg.png: #ed908c, #f09885, #e9977b, #c49351, #b59240, #775477) that drift, scale and rotate slowly (GSAP, yoyo, random values refreshed each cycle). A navy fade from the top keeps most of the footer blue and the text readable. Paused off screen; still with reduced motion.
+- v8.10: the animated footer glow moved to the bottom left (as in the original image), not the bottom right.

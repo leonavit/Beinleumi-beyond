@@ -602,12 +602,12 @@ const BLOCKS = [
         ${[
           { id: 'plain', label: 'כחול אחיד', note: 'ברירת מחדל · צבע המותג' },
           { id: 'beyond', label: 'V2 · רקע ביונד', note: 'כמו באתר bynd.co.il: כחול #0f286b עם הילה בגווני ורוד וזהב בתחתית' },
-          { id: 'animated', label: 'V3 · גרדיאנט מונפש', note: 'כחול ביונד, ובתחתית, בעיקר מימין, כתמי ורוד, אפרסק וזהב (דגומים מהרקע) שנעים לאט ב־GSAP' },
+          { id: 'animated', label: 'V3 · גרדיאנט מונפש', note: 'כחול ביונד, ובתחתית, בעיקר משמאל, כתמי ורוד, אפרסק וזהב (דגומים מהרקע) שנעים לאט ב־GSAP' },
         ].map((o) => `
           <label class="theme-option">
             <input type="radio" name="theme-footerbg" value="${o.id}" class="sr-only" data-theme="footerBg" ${(['beyond', 'animated'].includes(get().config.footerBg) ? get().config.footerBg : 'plain') === o.id ? 'checked' : ''}>
             <span class="theme-preview" aria-hidden="true"><span class="theme-preview__screen" style="display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
-              <span style="display:block;height:55%;${o.id === 'beyond' ? 'background:radial-gradient(60% 50% at 10% 100%,#f39a88,transparent 70%),radial-gradient(50% 40% at 45% 100%,#c9a23c,transparent 70%),#0f286b' : o.id === 'animated' ? 'background:radial-gradient(45% 55% at 82% 105%,#ed908c,transparent 70%),radial-gradient(40% 45% at 55% 110%,#c49351,transparent 70%),radial-gradient(30% 50% at 96% 70%,#775477,transparent 70%),#0f286b' : 'background:#18285f'}"></span>
+              <span style="display:block;height:55%;${o.id === 'beyond' ? 'background:radial-gradient(60% 50% at 10% 100%,#f39a88,transparent 70%),radial-gradient(50% 40% at 45% 100%,#c9a23c,transparent 70%),#0f286b' : o.id === 'animated' ? 'background:radial-gradient(45% 55% at 18% 105%,#ed908c,transparent 70%),radial-gradient(40% 45% at 45% 110%,#c49351,transparent 70%),radial-gradient(30% 50% at 4% 70%,#775477,transparent 70%),#0f286b' : 'background:#18285f'}"></span>
             </span></span>
             <span class="min-w-0 flex-1">
               <span class="block font-bold">${o.label}</span>
