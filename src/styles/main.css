@@ -782,3 +782,46 @@ html[data-footbg="animated"] .site-footer > :not(.footer-aurora):not(.footer-wor
   background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.15) 30%, rgba(255,255,255,.85) 50%, rgba(255,255,255,.15) 70%, transparent 100%);
   transform: skewX(-20deg); }
 .btn-shimmer > :not(.btn-shimmer__glint) { position: relative; }
+
+/* v8.13 Device preview: button under the gear (desktop) → iPhone 18 Pro Max → iPad → normal. See src/lib/devicePreview.js */
+.device-fab { position: fixed; inset-inline-end: 0; top: calc(50% + 9.75rem); z-index: 60; display: grid; place-items: center; width: 3rem; height: 3rem;
+  border-start-start-radius: .75rem; border-end-start-radius: .75rem; background: #fff; color: var(--color-primary); box-shadow: 0 4px 14px rgb(24 40 95 / .25);
+  transition: width .2s ease, background-color .2s ease; }
+.device-fab:hover, .device-fab:focus-visible { width: 3.5rem; }
+.device-fab:focus-visible { outline: 2px solid #fbbc2c; outline-offset: 2px; }
+.device-fab[aria-pressed="true"] { background: var(--color-primary); color: #fff; }
+@media (max-width: 767px) { .device-fab { display: none; } }
+html[data-framed] .theme-gear, html[data-framed] .version-fab, html[data-framed] .notes-dock, html[data-framed] .device-fab, html[data-framed] #note-pins { display: none !important; }
+html[data-framed] { scrollbar-width: none; }
+html[data-framed]::-webkit-scrollbar { display: none; }
+html.device-preview-on { overflow: hidden; }
+.device-stage { position: fixed; inset: 0; z-index: 58; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  background: radial-gradient(120% 90% at 50% 10%, #2b3c74 0%, #121c3e 55%, #0a1128 100%); animation: device-in .35s ease both; }
+@keyframes device-in { from { opacity: 0; } }
+.device-holder { position: relative; }
+.device { --b: 14px; --r: 72px; position: absolute; top: 0; left: 0; transform-origin: top left; transform: scale(var(--s, 1));
+  width: calc(var(--w) + var(--b) * 2); height: calc(var(--h) + var(--b) * 2); padding: var(--b); border-radius: var(--r);
+  background: #0b0b0d; box-shadow: 0 0 0 2px #6d6a66, 0 0 0 4px #2a2927, inset 0 0 0 1px #3a3936, 0 40px 80px rgb(0 0 0 / .55); }
+.device--tablet { --b: 22px; --r: 44px; }
+.device__screen { position: relative; overflow: hidden; width: var(--w); height: var(--h); border-radius: calc(var(--r) - var(--b)); background: #fff; display: flex; flex-direction: column; }
+.device__screen iframe { display: block; width: 100%; border: 0; flex: none; background: #fff; }
+.device__status { direction: ltr; flex: none; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 50px; color: #000; font: 600 17px/1 -apple-system, "SF Pro Text", system-ui, sans-serif; background: #fff; }
+.device__status--tablet { height: 24px; padding: 0 22px; font-size: 12px; }
+.device__icons { display: flex; align-items: center; gap: 6px; }
+.device__icons svg { fill: currentColor; }
+.device__island { position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 999px; background: #000; z-index: 2; }
+.device__cam { position: absolute; top: 7px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #1d2433; z-index: 2; }
+.device__home { position: absolute; bottom: 8px; left: 50%; width: 150px; height: 5px; margin-left: -75px; border-radius: 999px; background: rgb(0 0 0 / .8); z-index: 2; pointer-events: none; }
+.device__btn { position: absolute; width: 4px; border-radius: 2px; background: linear-gradient(90deg, #4a4845, #8b8782); }
+.device--phone .device__btn--action { left: -6px; top: 190px; height: 34px; }
+.device--phone .device__btn--vol1 { left: -6px; top: 250px; height: 62px; }
+.device--phone .device__btn--vol2 { left: -6px; top: 326px; height: 62px; }
+.device--phone .device__btn--power { right: -6px; top: 270px; height: 100px; }
+.device--phone .device__btn--cam { right: -6px; top: 560px; height: 70px; }
+.device--tablet .device__btn--action, .device--tablet .device__btn--cam { display: none; }
+.device--tablet .device__btn--power { top: -6px; right: 80px; width: 60px; height: 4px; }
+.device--tablet .device__btn--vol1 { right: -6px; top: 90px; height: 50px; }
+.device--tablet .device__btn--vol2 { right: -6px; top: 150px; height: 50px; }
+.device-caption { color: rgb(255 255 255 / .75); font-size: .875rem; }
+.device-caption b { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .device-stage { animation: none; } }

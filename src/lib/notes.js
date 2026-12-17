@@ -57,7 +57,10 @@ const FIREBASE = {
   messagingSenderId: '1057357300788',
   appId: '1:1057357300788:web:8eac257fab65295d09b661',
 };
-const FIELDS = ['id', 'text', 'author', 'scope', 'status', 'path', 'title', 'selector', 'ox', 'oy', 'px', 'py', 'snippet', 'device', 'ctx', 'ctxTitle', 'general', 'createdAt', 'editedAt'];
+const FIELDS = ['id', 'text', 'author', 'scope', 'status', 'path', 'title', 'selector', 'ox', 'oy', 'px', 'py', 'snippet', 'device', 'ctx', 'ctxTitle', 'general', 'createdAt', 'editedAt', 'version'];
+// The site version (V1 / V2 floating switch) the note was written on. Firestore rules must list 'version'; until they do, the note is saved without it.
+const siteVersion = () => { const b = document.querySelector('[data-version-toggle]'); return b && !b.hidden && b.textContent.trim() === 'V2' ? 'V2' : 'V1'; };
+const verTag = (n) => (n.version ? ` · <span class="note-tag">${n.version}</span>` : '');
 const cleanForFirestore = (d) => Object.fromEntries(FIELDS.filter((k) => d[k] !== undefined && d[k] !== null).map((k) => [k, d[k]]));
 async function firebaseDb() {
   const [{ initializeApp }, fs] = await Promise.all([import('firebase/app'), import('firebase/firestore')]);
@@ -65,7 +68,7 @@ async function firebaseDb() {
   return {
     shared: 'firebase',
     collection: (name) => ({ onSnapshot: (cb, err) => fs.onSnapshot(fs.collection(store, name), { includeMetadataChanges: false }, cb, err) }),
-    doc: (path) => ({ set: (d) => fs.setDoc(fs.doc(store, path), cleanForFirestore(d)), delete: () => fs.deleteDoc(fs.doc(store, path)) }),
+    doc: (path) => ({ set: (d) => fs.setDoc(fs.doc(store, path), cleanForFirestore(d)).catch((err) => { if (d.version === undefined) throw err; const { version: _v, ...rest } = d; return fs.setDoc(fs.doc(store, path), cleanForFirestore(rest)); }), delete: () => fs.deleteDoc(fs.doc(store, path)) }),
   };
 }
 async function connectDb() {
@@ -205,7 +208,7 @@ function openCompose({ x, y, target, edit, general }) {
     const author = box.querySelector('[data-note-author]').value.trim();
     if (edit) { put({ ...edit, text, author, scope, editedAt: Date.now() }); closeCompose(); toast('ההערה עודכנה'); return; }
     localStorage.setItem(NAME, author);
-    put({ ...draft, id: uid(), text, author, scope, status: 'open', createdAt: Date.now() });
+    put({ ...draft, id: uid(), text, author, scope, version: siteVersion(), status: 'open', createdAt: Date.now() });
     closeCompose();
     if (general) renderPanel();
     toast(db ? 'ההערה נשמרה' : 'ההערה נשמרה בדפדפן הזה · אפשר לייצא ל־CSV מחלון ההערות');
@@ -271,7 +274,7 @@ function openPin(id, btn) {
   box.setAttribute('aria-label', 'הערה');
   box.innerHTML = `
     <p class="whitespace-pre-wrap text-sm">${esc(n.text)}</p>
-    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')}${n.editedAt ? ' · נערכה' : ''} · ${scopeLabel(n.scope)}</p>
+    <p class="mt-2 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleString('he-IL')}${n.editedAt ? ' · נערכה' : ''} · ${scopeLabel(n.scope)}${n.version ? ` · ${n.version}` : ''}</p>
     <p class="mt-1 text-xs text-ink-3">אפשר לגרור את המספר למקום אחר</p>
     <div class="mt-3 flex justify-end gap-2">
       <button type="button" class="btn btn-ghost btn-sm" data-note-del>מחיקה</button>
@@ -290,7 +293,7 @@ function openPin(id, btn) {
 }
 
 /* ---------- panel: all notes, CSV export / import ---------- */
-const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['scope', 'עבור'], ['ctxTitle', 'פופאפ'], ['ctx', 'ctx'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
+const COLS = [['id', 'מזהה'], ['status', 'סטטוס'], ['text', 'הערה'], ['author', 'כותב'], ['title', 'עמוד'], ['path', 'כתובת'], ['scope', 'עבור'], ['version', 'גרסה'], ['ctxTitle', 'פופאפ'], ['ctx', 'ctx'], ['device', 'מכשיר'], ['snippet', 'טקסט באזור'], ['createdAt', 'תאריך'], ['selector', 'selector'], ['ox', 'ox'], ['oy', 'oy'], ['px', 'px'], ['py', 'py']];
 const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 function toCsv() {
   const rows = notes.map((n) => COLS.map(([k]) => (k === 'createdAt' ? new Date(n.createdAt).toISOString() : k === 'status' ? (n.status === 'done' ? 'טופל' : 'פתוח') : k === 'scope' ? scopeLabel(n.scope) : n[k])).map(csvCell).join(','));
@@ -335,7 +338,7 @@ const noteItem = (n, i) => `
             <li class="rounded-md border border-line p-3 text-sm ${n.status === 'done' ? 'opacity-60' : ''}">
               <div class="flex items-start gap-2">${n.general ? `<span class="note-pin note-pin--static note-pin--general ${n.status === 'done' ? 'is-done' : ''}" aria-hidden="true">${i + 1}</span>` : `<button type="button" class="note-pin note-pin--static note-pin--locate ${n.status === 'done' ? 'is-done' : ''}" data-notes-locate="${esc(n.id)}" aria-label="הצגת הערה ${i + 1} באתר" title="מעבר להערה באתר">${i + 1}</button>`}
                 <p class="min-w-0 flex-1 whitespace-pre-wrap ${n.status === 'done' ? 'line-through' : ''}">${esc(n.text)}</p></div>
-              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')}${n.general ? '' : ` · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}`}</p>
+              <p class="mt-1 text-xs text-ink-3">${esc(n.author || 'ללא שם')} · ${new Date(n.createdAt).toLocaleDateString('he-IL')}${verTag(n)}${n.general ? '' : ` · <span class="note-tag">${scopeLabel(n.scope)}</span>${showsHere(n) ? '' : ' · לא מוצגת בתצוגה הזו'}`}</p>
               <div class="mt-2 flex gap-3 text-xs">
                 <button type="button" class="btn-link" data-notes-toggle="${esc(n.id)}">${n.status === 'done' ? 'פתיחה מחדש' : 'סימון כטופל'}</button>
                 <button type="button" class="btn-link" data-notes-edit="${esc(n.id)}">עריכה</button>

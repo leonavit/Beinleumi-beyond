@@ -7,6 +7,7 @@ import { initTileVideos } from './components/cards.js';
 import { initAutoHover } from './lib/autoHover.js';
 import { initHeadingFx } from './lib/headingFx.js';
 import { initBtnShimmer } from './lib/btnShimmer.js';
+import { initDevicePreview } from './lib/devicePreview.js';
 import { initScrollFade } from './lib/scrollFade.js';
 import { refreshIcons, initCarousels, initGlobalUI, openModal, closeModal, toast, simulated, closePopovers } from './lib/ui.js';
 import { initSkeletons, attachSkeletons } from './lib/skeleton.js';
@@ -219,6 +220,7 @@ function boot() {
   syncFooterAurora();
   initGlobalUI();
   initThemeOptions();
+  initDevicePreview();
   initNotes();
   initSkeletons();
   watchHeader();
