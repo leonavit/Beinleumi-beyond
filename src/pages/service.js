@@ -13,7 +13,7 @@ export function contactPage({ query }) {
   const html = `
     ${backTitle('צור קשר', 'נשמח לעמוד לשירותכם')}
     <div class="mx-auto max-w-3xl">
-      <form class="card p-5 md:p-6" data-contact-form novalidate>
+      <form class="card anim-fadeInDown p-5 md:p-6" data-contact-form novalidate>
         <div class="grid gap-5 md:grid-cols-2">
           ${field({ name: 'name', label: 'שם מלא', value: `${user.firstName} ${user.lastName}`, required: true, autocomplete: 'name' })}
           ${field({ name: 'cphone', label: 'טלפון', type: 'tel', required: true, autocomplete: 'tel', placeholder: '050-1234567' })}
@@ -23,7 +23,7 @@ export function contactPage({ query }) {
         </div>
         <div class="mt-6 flex flex-wrap items-center gap-3"><button class="btn btn-primary">שליחה</button>${simNote('השליחה מדומה')}</div>
       </form>
-      <div class="card hidden p-8 text-center" data-contact-ok role="status" tabindex="-1">
+      <div class="card anim-fadeInDown hidden p-8 text-center" data-contact-ok role="status" tabindex="-1">
         <span class="mx-auto grid size-14 place-items-center rounded-full bg-ink text-ink-inverse">${ic('check', 'size-7')}</span>
         <h2 class="h2 mt-4">הפנייה התקבלה</h2>
         <p class="mt-2 text-ink-2">נחזור אליכם בהקדם. ניתן לעקוב בעמוד "הפניות שלי".</p>

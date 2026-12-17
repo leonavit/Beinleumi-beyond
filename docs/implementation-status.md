@@ -833,3 +833,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v8.19: device preview button now toggles only phone ↔ normal (tablet removed). Login popup animation changed to animate.css `fadeInDown` (1s).
 - v8.20: the login popup leaves with animate.css `fadeOutUp` (0.6s) before it is removed (`closeModal` in ui.js); the backdrop fades out and stops catching clicks. Reduced motion: closes at once.
 - v8.21: after entering user code + password (bank style) or the OTP (popup style), the login popup leaves with animate.css `zoomOutUp` (1s); closing without signing in keeps `fadeOutUp`.
+- v8.22: the contact form (#/contact) enters with animate.css `fadeInDown` (1s, `.anim-fadeInDown`); the "הפנייה התקבלה" card too after sending. Off for reduced motion.
