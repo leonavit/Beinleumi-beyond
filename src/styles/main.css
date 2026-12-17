@@ -835,3 +835,12 @@ html.device-preview-on { overflow: hidden; }
 .modal-auth { animation: fadeInDown 1s both; }
 [data-modal-backdrop]:has(> .modal-auth) { animation: auth-backdrop-in .4s ease both; }
 @media (prefers-reduced-motion: reduce) { .modal-auth, [data-modal-backdrop]:has(> .modal-auth) { animation: none; } }
+
+/* v8.20 Login popup leaves with animate.css "fadeOutUp" (0.6s); the backdrop fades out and no longer catches clicks. */
+@keyframes fadeOutUp {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translate3d(0, -100%, 0); }
+}
+@keyframes auth-backdrop-out { to { background-color: rgb(0 0 0 / 0); } }
+.modal-auth.is-leaving { animation: fadeOutUp .6s both; }
+[data-modal-backdrop].is-leaving { animation: auth-backdrop-out .6s ease both; pointer-events: none; }

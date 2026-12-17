@@ -50,7 +50,16 @@ export function openModal({ title, body, footer = '', size = 'md', id = 'modal',
 export function closeModal() {
   const root = qs('#modal-root');
   if (!root.innerHTML) return;
-  root.innerHTML = '';
+  // v8.20: the login popup leaves with fadeOutUp (animate.css) before it is removed. A modal opened meanwhile replaces it, and the delayed clear then skips.
+  const leaving = root.querySelector('.modal-auth:not(.is-leaving)');
+  if (leaving && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const backdrop = leaving.closest('[data-modal-backdrop]');
+    leaving.classList.add('is-leaving');
+    backdrop.classList.add('is-leaving');
+    const done = () => { if (root.contains(backdrop)) root.innerHTML = ''; };
+    leaving.addEventListener('animationend', done, { once: true });
+    setTimeout(done, 1100);
+  } else root.innerHTML = '';
   document.body.style.overflow = '';
   lastFocus?.focus?.();
 }

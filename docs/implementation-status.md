@@ -831,3 +831,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v8.17: the login popup (both styles) enters with animate.css `backInDown` (1s; keyframes in main.css, `.modal-auth`); the dim backdrop fades in. Off for reduced motion.
 - v8.18: login popup animation changed to animate.css `bounceInDown` (1s).
 - v8.19: device preview button now toggles only phone ↔ normal (tablet removed). Login popup animation changed to animate.css `fadeInDown` (1s).
+- v8.20: the login popup leaves with animate.css `fadeOutUp` (0.6s) before it is removed (`closeModal` in ui.js); the backdrop fades out and stops catching clicks. Reduced motion: closes at once.
