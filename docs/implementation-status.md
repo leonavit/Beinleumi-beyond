@@ -829,3 +829,4 @@ Per the client's request (Lior, marketing): align with the look of bynd.co.il. G
 - v8.15: every product option is limited to 3 per order (`ORDER_MAX` in `src/lib/data.js`; club + reduced of the same option together; shows per performance + option). Plus buttons lock at the limit and the limit message shows. `product.variantMax` still overrides.
 - v8.16: gallery demo on a show too: שלמה ארצי (shows-269890) has 3 photos (catalog image + 2 photos the client supplied, square-cropped to `public/catalog/gal-shows-269890-{2,3}-800.webp`). The photo credit line is hidden when a gallery photo has no credit.
 - v8.17: the login popup (both styles) enters with animate.css `backInDown` (1s; keyframes in main.css, `.modal-auth`); the dim backdrop fades in. Off for reduced motion.
+- v8.18: login popup animation changed to animate.css `bounceInDown` (1s).
