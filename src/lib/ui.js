@@ -47,18 +47,20 @@ export function openModal({ title, body, footer = '', size = 'md', id = 'modal',
   const focusable = qsa('button, [href], input, select, textarea', root);
   (focusable[1] || focusable[0])?.focus();
 }
-export function closeModal() {
+export function closeModal({ exit } = {}) {
   const root = qs('#modal-root');
   if (!root.innerHTML) return;
   // v8.20: the login popup leaves with fadeOutUp (animate.css) before it is removed. A modal opened meanwhile replaces it, and the delayed clear then skips.
-  const leaving = root.querySelector('.modal-auth:not(.is-leaving)');
+  if (root.querySelector('.modal-auth.is-leaving')) return; // already closing (e.g. a re-render after sign-in calls closeModal again)
+  const leaving = root.querySelector('.modal-auth');
   if (leaving && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const backdrop = leaving.closest('[data-modal-backdrop]');
     leaving.classList.add('is-leaving');
+    if (exit === 'zoomOutUp') leaving.classList.add('is-leaving--zoom'); // v8.21: after a successful sign-in
     backdrop.classList.add('is-leaving');
     const done = () => { if (root.contains(backdrop)) root.innerHTML = ''; };
     leaving.addEventListener('animationend', done, { once: true });
-    setTimeout(done, 1100);
+    setTimeout(done, exit ? 1500 : 1100);
   } else root.innerHTML = '';
   document.body.style.overflow = '';
   lastFocus?.focus?.();

@@ -154,8 +154,8 @@ function openBankAuth({ onDone } = {}) {
     const v = (n) => (f.querySelector(`[name="${n}"]`)?.value || '').trim();
     const ok = [fieldError(f, 'ucode', v('ucode') ? '' : 'יש להזין קוד משתמש'), fieldError(f, 'upass', v('upass') ? '' : 'יש להזין סיסמה')].every(Boolean);
     if (!ok) return f.querySelector('[aria-invalid="true"]')?.focus();
+    closeModal({ exit: 'zoomOutUp' }); // before set(): the re-render on 'auth' also closes the modal
     set((s) => { s.auth = { loggedIn: true, firstName: user.firstName }; }, 'auth');
-    closeModal();
     toast(`שלום ${user.firstName}, התחברת בהצלחה`, { icon: 'circle-check' });
     onDone?.();
   });
@@ -228,8 +228,8 @@ export function openAuth({ tab = 'login', onDone, style } = {}) {
         return;
       }
       clearInterval(timer);
+      closeModal({ exit: 'zoomOutUp' });
       set((s) => { s.auth = { loggedIn: true, firstName: pending.firstName }; }, 'auth');
-      closeModal();
       toast(`שלום ${pending.firstName}, התחברת בהצלחה`, { icon: 'circle-check' });
       onDone?.();
     }

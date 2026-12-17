@@ -844,3 +844,11 @@ html.device-preview-on { overflow: hidden; }
 @keyframes auth-backdrop-out { to { background-color: rgb(0 0 0 / 0); } }
 .modal-auth.is-leaving { animation: fadeOutUp .6s both; }
 [data-modal-backdrop].is-leaving { animation: auth-backdrop-out .6s ease both; pointer-events: none; }
+
+/* v8.21 After a successful sign-in the login popup leaves with animate.css "zoomOutUp" (1s) instead of fadeOutUp. */
+@keyframes zoomOutUp {
+  40% { opacity: 1; transform: scale3d(.475, .475, .475) translate3d(0, 60px, 0); animation-timing-function: cubic-bezier(.55, .055, .675, .19); }
+  to { opacity: 0; transform: scale3d(.1, .1, .1) translate3d(0, -2000px, 0); animation-timing-function: cubic-bezier(.175, .885, .32, 1); }
+}
+.modal-auth.is-leaving.is-leaving--zoom { animation: zoomOutUp 1s both; transform-origin: center bottom; }
+[data-modal-backdrop].is-leaving:has(> .is-leaving--zoom) { animation-duration: 1s; }
