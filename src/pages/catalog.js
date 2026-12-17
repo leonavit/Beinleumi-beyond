@@ -362,7 +362,7 @@ function gallery(p) {
     <div class="pgal__thumbs" role="tablist" aria-label="בחירת תמונה">
       ${p.gallery.map((g, i) => `<button type="button" role="tab" class="pgal__thumb" aria-selected="${!i}" aria-label="תמונה ${i + 1}" data-gal-go="${i}"><img src="${g.img}-800.webp" alt="" loading="lazy" decoding="async" class="size-full object-cover" /></button>`).join('')}
     </div>
-    <figcaption class="mt-1.5 text-[11px] text-ink-3" data-gal-credit>צילום: <a href="${e(p.gallery[0].source)}" target="_blank" rel="noopener" class="underline">${e(p.gallery[0].credit)}</a></figcaption>
+    <figcaption class="mt-1.5 text-[11px] text-ink-3" data-gal-credit ${p.gallery[0].credit ? '' : 'hidden'}>${p.gallery[0].credit ? `צילום: <a href="${e(p.gallery[0].source)}" target="_blank" rel="noopener" class="underline">${e(p.gallery[0].credit)}</a>` : ''}</figcaption>
   </figure>`;
 }
 function bindGallery(p) {
@@ -374,7 +374,7 @@ function bindGallery(p) {
     root.querySelector('[data-gal-count]').textContent = `${i + 1} / ${slides.length}`;
     root.querySelectorAll('[data-gal-dot]').forEach((d, k) => d.classList.toggle('is-on', k === i));
     root.querySelectorAll('[data-gal-go]').forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
-    const g = p.gallery[i]; root.querySelector('[data-gal-credit]').innerHTML = `צילום: <a href="${e(g.source)}" target="_blank" rel="noopener" class="underline">${e(g.credit)}</a>`;
+    const g = p.gallery[i]; const cap = root.querySelector('[data-gal-credit]'); cap.hidden = !g.credit; cap.innerHTML = g.credit ? `צילום: <a href="${e(g.source)}" target="_blank" rel="noopener" class="underline">${e(g.credit)}</a>` : '';
     root.querySelector('[data-gal-prev]').disabled = i === 0; root.querySelector('[data-gal-next]').disabled = i === slides.length - 1;
   };
   const go = (i) => { const k = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[k].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); show(k); };
