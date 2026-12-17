@@ -131,7 +131,7 @@ const bankField = (name, label, hint, type = 'text', auto = '') => `
 
 function openBankAuth({ onDone } = {}) {
   openModal({
-    id: 'auth', size: 'md', center: true, cls: 'modal-bank', title: 'כניסה עם קוד משתמש וסיסמה',
+    id: 'auth', size: 'md', center: true, cls: 'modal-bank modal-auth', title: 'כניסה עם קוד משתמש וסיסמה',
     lead: `<span class="modal-bank__avatar" aria-hidden="true">${ic('user-round', 'size-8')}</span>`,
     sub: 'שכחת? ניתן לשחזר <a href="#/" data-bank-forgot>באתר הבנק</a>',
     body: `
@@ -164,7 +164,7 @@ function openBankAuth({ onDone } = {}) {
 export function openAuth({ tab = 'login', onDone, style } = {}) {
   if ((style || authStyle()) === 'bank') return openBankAuth({ onDone });
   openModal({
-    id: 'auth', size: 'md', center: true, title: 'כניסה לחשבון BEYOND',
+    id: 'auth', size: 'md', center: true, cls: 'modal-auth', title: 'כניסה לחשבון BEYOND',
     body: `
       <div class="space-y-5" data-auth>
         <div data-auth-tabs>

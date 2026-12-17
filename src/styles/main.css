@@ -825,3 +825,14 @@ html.device-preview-on { overflow: hidden; }
 .device-caption { color: rgb(255 255 255 / .75); font-size: .875rem; }
 .device-caption b { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .device-stage { animation: none; } }
+
+/* v8.17 Login popup enters with animate.css "backInDown" (keyframes copied, no library): drops from above at 70% size, then grows to full size. */
+@keyframes backInDown {
+  0% { transform: translateY(-1200px) scale(.7); opacity: .7; }
+  80% { transform: translateY(0) scale(.7); opacity: .7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes auth-backdrop-in { from { background-color: rgb(0 0 0 / 0); } }
+.modal-auth { animation: backInDown 1s both; }
+[data-modal-backdrop]:has(> .modal-auth) { animation: auth-backdrop-in .4s ease both; }
+@media (prefers-reduced-motion: reduce) { .modal-auth, [data-modal-backdrop]:has(> .modal-auth) { animation: none; } }
