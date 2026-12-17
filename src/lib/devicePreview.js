@@ -1,10 +1,10 @@
 /* Device preview (floating button under the Theme Options gear, desktop only).
- * Each click moves to the next mode: phone (iPhone 18 Pro Max frame, 440×956) → tablet (iPad frame, 834×1194) → back to the normal site.
+ * Click: the site in an iPhone 18 Pro Max frame (440×956); click again: back to the normal site.
  * The site is loaded again in an iframe inside the device frame, so it gets a real narrow viewport and the real mobile/tablet breakpoints.
  * The frame is scaled to fit the window. Inside the iframe the floating tools (gear, notes, V1/V2, this button) are hidden.
  * Changing Theme Options in the outer page reloads the iframe, so the new settings show. Leaving preview keeps the page you reached inside it. */
 const KEY = 'beyond-greybox-v5';
-const MODES = ['off', 'phone', 'tablet'];
+const MODES = ['off', 'phone']; // v8.19: tablet removed from the cycle (the iPad frame is kept in DEV in case it comes back)
 const DEV = {
   phone: { w: 440, h: 956, name: 'iPhone 18 Pro Max', status: 54 },
   tablet: { w: 834, h: 1194, name: 'iPad Pro 11″', status: 24 },
@@ -15,10 +15,10 @@ export const isFramed = (() => { try { return !!window.frameElement?.hasAttribut
 const svg = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
   off: svg('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'), // shows what the next click does: phone
-  phone: svg('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/>'), // next: tablet
+  phone: svg('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'), // next: desktop
   tablet: svg('<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>'), // next: desktop
 };
-const LABEL = { off: 'תצוגת מובייל (iPhone)', phone: 'מעבר לתצוגת טאבלט', tablet: 'חזרה לתצוגה רגילה' };
+const LABEL = { off: 'תצוגת מובייל (iPhone)', phone: 'חזרה לתצוגה רגילה', tablet: 'חזרה לתצוגה רגילה' };
 const statusBar = (tablet) => `
   <div class="device__status${tablet ? ' device__status--tablet' : ''}" aria-hidden="true">
     <span class="device__time">9:41</span>

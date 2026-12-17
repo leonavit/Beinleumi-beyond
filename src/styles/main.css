@@ -826,16 +826,12 @@ html.device-preview-on { overflow: hidden; }
 .device-caption b { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .device-stage { animation: none; } }
 
-/* v8.18 Login popup enters with animate.css "bounceInDown" (keyframes copied, no library): falls from above and bounces into place. */
-@keyframes bounceInDown {
-  from, 60%, 75%, 90%, to { animation-timing-function: cubic-bezier(.215, .61, .355, 1); }
-  0% { opacity: 0; transform: translate3d(0, -3000px, 0) scaleY(3); }
-  60% { opacity: 1; transform: translate3d(0, 25px, 0) scaleY(.9); }
-  75% { transform: translate3d(0, -10px, 0) scaleY(.95); }
-  90% { transform: translate3d(0, 5px, 0) scaleY(.985); }
-  to { transform: translate3d(0, 0, 0); }
+/* v8.19 Login popup enters with animate.css "fadeInDown" (keyframes copied, no library): fades in while sliding down into place. */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translate3d(0, -100%, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes auth-backdrop-in { from { background-color: rgb(0 0 0 / 0); } }
-.modal-auth { animation: bounceInDown 1s both; }
+.modal-auth { animation: fadeInDown 1s both; }
 [data-modal-backdrop]:has(> .modal-auth) { animation: auth-backdrop-in .4s ease both; }
 @media (prefers-reduced-motion: reduce) { .modal-auth, [data-modal-backdrop]:has(> .modal-auth) { animation: none; } }
