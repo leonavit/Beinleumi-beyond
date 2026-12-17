@@ -856,3 +856,4 @@ html.device-preview-on { overflow: hidden; }
 /* v8.22 Contact form enters with animate.css "fadeInDown" (same keyframes as the login popup); so does the "received" card after sending. */
 .anim-fadeInDown { animation: fadeInDown 1s both; }
 @media (prefers-reduced-motion: reduce) { .anim-fadeInDown { animation: none; } }
+.no-enter .anim-fadeInDown { animation: none; }

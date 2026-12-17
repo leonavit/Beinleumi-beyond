@@ -84,6 +84,7 @@ function render({ keepScroll = false } = {}) {
   const main = qs('#main');
   const y = window.scrollY;
   const accountBar = !showRight && loggedIn() && ACCOUNT_PATHS.includes(path); // user-menu pages get their own right-hand nav
+  main.classList.toggle('no-enter', keepScroll); // v8.23: a re-render of the same page (login, settings) doesn't replay entrance animations
   main.innerHTML = `${out.top || ''}<div class="container-x flex gap-8 py-6 md:py-8">${showRight ? personalSidebar() : accountBar ? accountSidebar() : ''}<div class="min-w-0 flex-1">${out.html}</div></div>${out.bottom || ''}`;
   document.title = `${title} · Beyond`;
   document.documentElement.dataset.page = path.split('/')[1] || 'home'; // used by page-scoped theme options (e.g. contact background)
@@ -228,6 +229,8 @@ function boot() {
   document.addEventListener('carousel:rebuilt', (ev) => attachSkeletons(ev.detail));
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // the router owns scroll position
   window.addEventListener('hashchange', () => render());
+  // v8.23: an entrance animation plays once; drop its class when it ends so nothing (popup, focus, style change) can restart it.
+  document.addEventListener('animationend', (ev) => { if (ev.animationName === 'fadeInDown' && ev.target.classList?.contains('anim-fadeInDown')) ev.target.classList.remove('anim-fadeInDown'); });
   const navKey = () => `${get().config.nav}|${get().config.navSubs}|${get().config.megaMenu}|${get().config.drawerCats}|${get().config.catIcons}|${get().config.favs}|${get().config.auth}|${loggedIn()}`; // header re-renders when any changes
   let nav = navKey();
   subscribe((type) => {
