@@ -68,6 +68,8 @@ export const cleanLabel = (s = '') => String(s)
   .replace(/\s*-?\s*[0-9a-f]{6,}(?:-[0-9a-f]{3,}){2,}\s*/gi, ' ')
   .replace(/\s*\(\s*\d{8,}\s*\)/g, '')
   .replace(/\s{2,}/g, ' ').replace(/[\s\-–·]+$/, '').trim();
+/** Every product option: at most 3 per order (club + reduced of the same option together). product.variantMax overrides. */
+export const ORDER_MAX = 3;
 export function options(p) {
   if (p.kind !== 'product' || p.price == null) return [];
   // Shows: options belong to a performance; ids are "<perf>.<option>".
@@ -78,16 +80,19 @@ export function options(p) {
       perf: pf.id,
       tierLabel: TIER_LABEL[o.tier] || '',
       name: [perfLabel(pf), cleanLabel(o.variant), TIER_LABEL[o.tier]].filter(Boolean).join(' · '),
-      max: (o.tier === 'club' && p.clubMax) || p.maxQty || 6,
+      max: Math.min((o.tier === 'club' && p.clubMax) || p.maxQty || ORDER_MAX, ORDER_MAX),
+      gmax: ORDER_MAX,
+      group: `${pf.id}|${o.variant || ''}`,
     })));
   }
-  if (!p.opts?.length) return [{ id: 'std', name: 'מחיר להזמנה', variant: '', tier: null, price: p.price, max: 6 }];
+  if (!p.opts?.length) return [{ id: 'std', name: 'מחיר להזמנה', variant: '', tier: null, price: p.price, max: ORDER_MAX, gmax: ORDER_MAX, group: '' }];
   return p.opts.map((o) => ({
     ...o,
     tierLabel: TIER_LABEL[o.tier] || '',
     name: [cleanLabel(o.variant), TIER_LABEL[o.tier]].filter(Boolean).join(' · ') || 'מחיר להזמנה',
-    max: p.variantMax || 6,
-    gmax: p.variantMax || 0, // product.variantMax: at most this many per option (club + reduced together)
+    max: p.variantMax || ORDER_MAX,
+    gmax: p.variantMax || ORDER_MAX, // at most this many per option (club + reduced together); product.variantMax overrides
+    group: o.variant || '',
   }));
 }
 export const optionById = (p, id) => options(p).find((o) => o.id === id);

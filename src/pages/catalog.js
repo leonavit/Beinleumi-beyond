@@ -197,7 +197,7 @@ export function collectionPage({ params, query = {} }) {
 const stepper = (o) => `
   <div class="flex items-center gap-1 rounded-full border border-line-strong bg-surface p-0.5" role="group" aria-label="כמות — ${e(o.name)}">
     <button type="button" class="focus-ring grid size-8 place-items-center rounded-full hover:bg-sunken disabled:opacity-30 disabled:hover:bg-transparent" data-step="1" data-for="${o.id}" aria-label="הוספה">${ic('plus', 'size-4')}</button>
-    <output class="w-6 text-center font-semibold tabular-nums" data-opt="${o.id}" data-price="${o.price}" data-max="${o.max}" ${o.gmax ? `data-group="${e(o.variant || '')}" data-gmax="${o.gmax}"` : ''} data-qty="0" aria-live="polite">0</output>
+    <output class="w-6 text-center font-semibold tabular-nums" data-opt="${o.id}" data-price="${o.price}" data-max="${o.max}" ${o.gmax ? `data-group="${e(o.group ?? o.variant ?? '')}" data-gmax="${o.gmax}"` : ''} data-qty="0" aria-live="polite">0</output>
     <button type="button" class="focus-ring grid size-8 place-items-center rounded-full hover:bg-sunken disabled:opacity-30 disabled:hover:bg-transparent" data-step="-1" data-for="${o.id}" aria-label="הפחתה" disabled>${ic('minus', 'size-4')}</button>
   </div>`;
 
@@ -226,7 +226,7 @@ const optionList = (list) => `
             ${stepper(o)}
           </li>`).join('')}
         </ul>
-        ${rows[0].gmax ? `<p class="opt-limit-hit" data-limit-hit="${e(variant || '')}" hidden>${ic('info', 'size-3.5 shrink-0')}הגעת לכמות המרבית לאפשרות זו (${rows[0].gmax})</p>` : ''}
+        ${rows[0].gmax ? `<p class="opt-limit-hit" data-limit-hit="${e(rows[0].group ?? variant ?? '')}" hidden>${ic('info', 'size-3.5 shrink-0')}הגעת לכמות המרבית לאפשרות זו (${rows[0].gmax})</p>` : ''}
       </li>`).join('')}
     </ul>`;
 
